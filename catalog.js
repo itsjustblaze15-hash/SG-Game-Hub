@@ -9,6 +9,26 @@ const games = [
     "iPhoneSupported": false
   },
   {
+    "id": "overdrive-ii",
+    "name": "Overdrive II",
+    "subtitle": "3D · OPEN-WORLD DRIVING",
+    "description": "Drive through the city, earn money on deliveries, and customize cars at the paint shop.",
+    "cover": "assets/overdrive-ii.webp",
+    "macSupported": true,
+    "iPhoneSupported": false,
+    "play": null
+  },
+  {
+    "id": "overdrive-iii",
+    "name": "Overdrive III",
+    "subtitle": "3D · OPEN-WORLD DRIVING",
+    "description": "Drive across the city, store your cars at home, and fly the OS427 from the airport.",
+    "cover": "assets/overdrive-iii.webp",
+    "macSupported": true,
+    "iPhoneSupported": false,
+    "play": null
+  },
+  {
     "id": "tiny-hide-and-seek",
     "name": "Tiny Hide & Seek",
     "subtitle": "3D · HIDE & SEEK",
