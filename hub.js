@@ -318,6 +318,25 @@ function devices(game) {
   const group = document.createElement('span');
   group.className = 'devices';
   group.append(icon('mac', game.macSupported), icon('iphone', !!game.play));
+  const credits = game.id === 'overdrive' ? ['chatgpt', 'claude']
+    : game.id === 'police-patrol-simulator' ? ['claude']
+    : game.id === 'redwood' ? ['chatgpt'] : [];
+  for (const ai of credits) {
+    const badge = document.createElement('span');
+    badge.className = 'ai-credit ai-credit-' + ai;
+    badge.setAttribute('role', 'img');
+    badge.title = 'Made with ' + (ai === 'chatgpt' ? 'ChatGPT' : 'Claude');
+    badge.setAttribute('aria-label', badge.title);
+    const mark = document.createElement('span');
+    mark.className = 'ai-credit-mark';
+    const image = document.createElement('img');
+    image.src = 'assets/ai-' + ai + '.png';
+    image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
+    mark.append(image);
+    badge.append(mark);
+    group.append(badge);
+  }
   return group;
 }
 

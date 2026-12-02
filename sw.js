@@ -1,10 +1,11 @@
 'use strict';
 
 // Cache the hub shell, covers and the five installed arcade games as a single release.
-const CACHE = 'sg-mobile-arcade-2026120102';
+const CACHE = 'sg-mobile-arcade-2026120103';
 const ids = ['slice-master', 'highway-rush', 'color-switch', 'hole-city', 'burger-rush'];
 const scope = self.registration.scope;
 const paths = [
+  'assets/ai-chatgpt.png', 'assets/ai-claude.png',
   'assets/kitchen-riot.png', 'games/kitchen-riot/index.html',
   'assets/overdrive.png', 'assets/overdrive-ii.webp', 'assets/overdrive-iii.webp', 'assets/overdrive-iv.webp',
   'assets/tiny-hide-and-seek.png', 'games/tiny-hide-and-seek/index.html', 'games/tiny-hide-and-seek/three.module.js',

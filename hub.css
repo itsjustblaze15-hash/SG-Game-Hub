@@ -260,3 +260,9 @@ body.playing { overflow: hidden; }
 .arcade-player:has(iframe) .player-bar{display:none}
 .arcade-player:has(.waiting-for-landscape) .player-bar{display:flex}
 @media (orientation:landscape) and (max-height:550px){.arcade-details .detail-cover>img{height:100%;aspect-ratio:auto;object-fit:contain}}
+
+.ai-credit { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 26px; flex: none; }
+.ai-credit-mark { display: block; width: 22px; height: 22px; overflow: hidden; }
+.ai-credit img { display: block; width: 29px; height: 29px; max-width: none; object-fit: contain; transform: translate(-3.5px,-3.5px); }
+.ai-credit-chatgpt { filter: drop-shadow(0 0 3px #00b58a88); }
+.ai-credit-claude { filter: drop-shadow(0 0 3px #db805d88); }
