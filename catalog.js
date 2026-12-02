@@ -1,4 +1,16 @@
 const games = [
+{
+  "id": "kitchen-riot",
+  "name": "Kitchen Riot",
+  "subtitle": "3D · PICKLEBALL ARCADE",
+  "description": "Fast, colorful 3D pickleball. Play the CPU on three difficulty levels or challenge a friend in local split screen on Mac. Move, aim, charge a powerful swing or drop a soft dink. On iPhone, play directly with the thumbstick and SWING / DINK buttons; landscape recommended. First to 11, win by 2.",
+  "cover": "assets/kitchen-riot.png",
+  "macSupported": true,
+  "iPhoneSupported": true,
+  "orientation": "landscape",
+  "arcade": true,
+  "play": "games/kitchen-riot/index.html"
+},
   {
     "id": "overdrive",
     "name": "Overdrive",
