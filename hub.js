@@ -318,9 +318,7 @@ function devices(game) {
   const group = document.createElement('span');
   group.className = 'devices';
   group.append(icon('mac', game.macSupported), icon('iphone', !!game.play));
-  const credits = game.id === 'overdrive' ? ['chatgpt', 'claude']
-    : game.id === 'police-patrol-simulator' ? ['claude']
-    : game.id === 'redwood' ? ['chatgpt'] : [];
+  const credits = {"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
   for (const ai of credits) {
     const badge = document.createElement('span');
     badge.className = 'ai-credit ai-credit-' + ai;
