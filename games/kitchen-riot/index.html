@@ -78,7 +78,7 @@ h1 span{color:#c8ff3d}
     <div id="netnote"></div>
   </div>
 </div>
-<button id="gameMenu" aria-label="Return to game menu">MENU</button><div id="touchControls"><div id="stick" role="application" aria-label="Movement thumbstick"><i id="stickKnob"></i></div><button id="swingTouch" class="touchShot">SWING</button><button id="dinkTouch" class="touchShot">DINK</button></div><script type="module">
+<button id="sgLibrary" style="display:none;position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:4;background:#28164cd9;color:white;border:1px solid #ffffff66;border-radius:12px;padding:10px 14px;font:700 14px system-ui">‹ SG</button><button id="gameMenu" aria-label="Return to game menu">MENU</button><div id="touchControls"><div id="stick" role="application" aria-label="Movement thumbstick"><i id="stickKnob"></i></div><button id="swingTouch" class="touchShot">SWING</button><button id="dinkTouch" class="touchShot">DINK</button></div><script type="module">
 const THREE=(()=>{/**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -53455,6 +53455,7 @@ function moveHuman(s,dt){
 }
 
 
+if(parent!==window){$('sgLibrary').style.display='block';$('sgLibrary').onclick=()=>parent.postMessage({type:'sg-mobile-exit'},location.origin);}
 const coarse=matchMedia('(pointer:coarse), (max-width:900px)').matches;
 if(coarse){touchInput.active=true;document.querySelector('[data-m="2"]').style.display='none';$('keys1').innerHTML='<b>Move</b> with the left stick · <b>Hold SWING</b> for power, release to hit · push the stick left/right to aim · <b>DINK</b> for a soft shot.<br>Play sideways for the best view. First to 11, win by 2.';}
 else $('keys1').innerHTML='<b>WASD / arrows</b> move · mouse aims · hold <b>Space / click</b> for power, release to hit · <b>Shift</b> for a soft dink.<br>First to 11, win by 2. Two players: WASD + Space vs Arrows + Enter.';
