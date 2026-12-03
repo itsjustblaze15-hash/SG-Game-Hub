@@ -1,16 +1,27 @@
 const games = [
-{
-  "id": "kitchen-riot",
-  "name": "Kitchen Riot",
-  "subtitle": "3D · PICKLEBALL ARCADE",
-  "description": "Fast, colorful 3D pickleball. Play the CPU on three difficulty levels or challenge a friend in local split screen on Mac. Move, aim, charge a powerful swing or drop a soft dink. On iPhone, play directly with the thumbstick and SWING / DINK buttons; landscape recommended. First to 11, win by 2.",
-  "cover": "assets/kitchen-riot.png",
-  "macSupported": true,
-  "iPhoneSupported": true,
-  "orientation": "landscape",
-  "arcade": true,
-  "play": "games/kitchen-riot/index.html"
-},
+  {
+    "id": "stowaway",
+    "name": "Stowaway",
+    "subtitle": "SPACE · SOCIAL DEDUCTION",
+    "description": "Aboard the starliner Halcyon, complete tasks, watch the crew, and vote out the impostors. Play as a crewmate or sabotage the ship as an impostor. This version includes touch controls for iPhone and iPad.",
+    "cover": "assets/stowaway.png",
+    "macSupported": true,
+    "iPhoneSupported": true,
+    "orientation": "landscape",
+    "play": "games/stowaway/index.html"
+  },
+  {
+    "id": "kitchen-riot",
+    "name": "Kitchen Riot",
+    "subtitle": "3D · PICKLEBALL ARCADE",
+    "description": "Fast, colorful 3D pickleball. Play the CPU on three difficulty levels or challenge a friend in local split screen on Mac. Move, aim, charge a powerful swing or drop a soft dink. On iPhone, play directly with the thumbstick and SWING / DINK buttons; landscape recommended. First to 11, win by 2.",
+    "cover": "assets/kitchen-riot.png",
+    "macSupported": true,
+    "iPhoneSupported": true,
+    "orientation": "landscape",
+    "arcade": true,
+    "play": "games/kitchen-riot/index.html"
+  },
   {
     "id": "overdrive",
     "name": "Overdrive",
