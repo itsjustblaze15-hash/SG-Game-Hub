@@ -1,5 +1,16 @@
 const games = [
   {
+    "id": "ko",
+    "name": "KO",
+    "subtitle": "BOXING · CAREER SIM",
+    "description": "Create a fighter and build a boxing career. Train, book bouts, and climb the rankings with touch controls. Play in landscape on iPhone or iPad.",
+    "cover": "assets/ko.png",
+    "macSupported": false,
+    "iPhoneSupported": true,
+    "orientation": "landscape",
+    "play": "games/ko/index.html"
+  },
+  {
   "id": "afterburn-league",
   "name": "Afterburn League",
   "subtitle": "CAR SOCCER \u00b7 BOOST & COMPETE",

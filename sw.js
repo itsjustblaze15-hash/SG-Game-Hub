@@ -1,10 +1,11 @@
 'use strict';
 
 // Cache the hub shell, covers and the five installed arcade games as a single release.
-const CACHE = 'sg-mobile-arcade-2026120305';
+const CACHE = 'sg-mobile-arcade-2026120501';
 const ids = ['slice-master', 'highway-rush', 'color-switch', 'hole-city', 'burger-rush'];
 const scope = self.registration.scope;
 const paths = [
+  'assets/ko.png', 'games/ko/index.html',
   'assets/afterburn-league.png', 'games/afterburn-league/index.html', 'games/afterburn-league/mobile.html', 'games/afterburn-league/mac.html',
   'assets/stowaway.png', 'games/stowaway/index.html',
   'assets/ai-chatgpt.png', 'assets/ai-claude.png',

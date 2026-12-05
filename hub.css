@@ -67,6 +67,8 @@ dialog::backdrop { background: #010510cc; }
 body:has(dialog[open]) { overflow: hidden; }
 .detail-cover { position: relative; }
 .detail-cover img { display: block; width: 100%; aspect-ratio: 1.85; object-fit: cover; }
+.game-tile[data-game="ko"] .game-card > img,
+#game-cover[src="assets/ko.png"] { object-fit: contain; background: #180403; }
 .game-tile[data-game="little-garden"] .game-card > img { object-position: 5% center; }
 #game-cover[src="assets/little-garden.jpg"] { aspect-ratio: 8 / 3; }
 .close {

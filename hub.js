@@ -194,8 +194,7 @@ portraitPhone.addEventListener('change', syncPlayerOrientation);
 function canPlay(game) {
   if (!game?.play) return false;
   if (game.arcade) return arcadeDevice;
-  if (game.id !== 'little-garden') return true;
-  return isAppleMobile;
+  return game.macSupported !== false || isAppleMobile;
 }
 
 function startGame(game) {
@@ -317,8 +316,9 @@ function icon(platform, supported) {
 function devices(game) {
   const group = document.createElement('span');
   group.className = 'devices';
-  group.append(icon('mac', game.macSupported), icon('iphone', !!game.play));
-  const credits = {"afterburn-league":["claude"],"stowaway":["claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
+  if (game.id !== 'ko') group.append(icon('mac', game.macSupported));
+  group.append(icon('iphone', !!game.play));
+  const credits = {"ko":["claude"],"afterburn-league":["claude"],"stowaway":["claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
   for (const ai of credits) {
     const badge = document.createElement('span');
     badge.className = 'ai-credit ai-credit-' + ai;
@@ -352,7 +352,7 @@ function openGame(game) {
   play.disabled = !playable;
   const availability = document.querySelector('#availability');
   availability.hidden = playable || !!game.arcade;
-  availability.textContent = game.id === 'little-garden'
+  availability.textContent = game.macSupported === false
     ? 'Playable on iPhone and iPad.'
     : 'Playable in SG on Mac.';
   dialog.showModal();
