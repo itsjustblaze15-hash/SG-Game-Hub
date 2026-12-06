@@ -17,9 +17,9 @@ const phoneBuild = '2026-11-21.2';
 const repairedGames = new Set(['motor-dynasty', 'redwood', 'second-chance', 'apex-circuit', 'blacktide']);
 const phoneLayout = matchMedia('(pointer: coarse) and (max-width: 1100px), (max-height: 550px) and (max-width: 1100px)');
 const refreshHub = document.querySelector('#refresh-hub');
-const isAppleMobile = /iPhone|iPad/.test(navigator.userAgent)
-  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const arcadeDevice = window.SGAppleMobile() || window.SGMacDesktop();
+const isAppleMobile = window.SGAppleMobile();
+const isMacDesktop = window.SGMacDesktop();
+const arcadeDevice = isAppleMobile || isMacDesktop;
 
 function reloadHub(build) {
   const url = new URL(location.href);
@@ -168,7 +168,8 @@ function syncPlayerOrientation() {
   if (!playingGame) return;
   const wantsPortrait = playingGame.arcade
     ? playingGame.orientation === 'portrait' : portraitGames.has(playingGame.id);
-  const needsRotation = !wantsPortrait && portraitPhone.matches && (!playingGame.arcade || isAppleMobile);
+  const desktopBuild = isMacDesktop ? playingGame.macPlay : null;
+  const needsRotation = !desktopBuild && !wantsPortrait && portraitPhone.matches && (!playingGame.arcade || isAppleMobile);
   if (needsRotation && playingGame.arcade)
     playerFrame.firstElementChild?.contentWindow?.postMessage({type: 'sg-mobile-pause'}, location.origin);
   rotatePrompt.hidden = !needsRotation;
@@ -179,7 +180,7 @@ function syncPlayerOrientation() {
   const frame = document.createElement('iframe');
   frame.title = playingGame.name;
   const game = playingGame;
-  const source = new URL(game.play, location.href);
+  const source = new URL(desktopBuild || game.play, location.href);
   if (game.arcade || game.id === 'tiny-hide-and-seek') source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
   if (repairedGames.has(game.id)) source.searchParams.set('sg-version', phoneBuild);
   if (game.id === 'little-garden') source.searchParams.set('sg-version', document.querySelector('meta[name="sg-build"]').content);
@@ -193,7 +194,7 @@ portraitPhone.addEventListener('change', syncPlayerOrientation);
 
 function canPlay(game) {
   if (!game?.play) return false;
-  if (game.arcade) return arcadeDevice;
+  if (game.arcade || game.macPlay) return arcadeDevice;
   return game.macSupported !== false || isAppleMobile;
 }
 
@@ -316,8 +317,7 @@ function icon(platform, supported) {
 function devices(game) {
   const group = document.createElement('span');
   group.className = 'devices';
-  if (game.id !== 'ko') group.append(icon('mac', game.macSupported));
-  group.append(icon('iphone', !!game.play));
+  group.append(icon('mac', game.macSupported), icon('iphone', !!game.play));
   const credits = {"ko":["claude"],"afterburn-league":["claude"],"stowaway":["claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
   for (const ai of credits) {
     const badge = document.createElement('span');
