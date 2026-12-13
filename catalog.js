@@ -12,16 +12,16 @@ const games = [
     "macPlay": "games/ko/mac.html"
   },
   {
-  "id": "afterburn-league",
-  "name": "Afterburn League",
-  "subtitle": "CAR SOCCER \u00b7 BOOST & COMPETE",
-  "description": "Boost into car soccer in Afterburn League. Play the 3D Mac edition with keyboard controls or the touch edition on iPhone. Landscape recommended.",
-  "cover": "assets/afterburn-league.png",
-  "macSupported": true,
-  "iPhoneSupported": true,
-  "orientation": "landscape",
-  "play": "games/afterburn-league/index.html"
-},
+    "id": "afterburn-league",
+    "name": "Afterburn League",
+    "subtitle": "CAR SOCCER · BOOST & COMPETE",
+    "description": "Boost into car soccer in Afterburn League. Play the 3D Mac edition with keyboard controls or the touch edition on iPhone. Landscape recommended.",
+    "cover": "assets/afterburn-league.png",
+    "macSupported": true,
+    "iPhoneSupported": true,
+    "orientation": "landscape",
+    "play": "games/afterburn-league/index.html"
+  },
   {
     "id": "stowaway",
     "name": "Stowaway",
@@ -363,5 +363,36 @@ const games = [
     "macSupported": true,
     "iPhoneSupported": true,
     "play": "games/pitchside/mobile.html?v=smooth-1"
+  },
+  {
+    "id": "fus-xi",
+    "name": "FUS XI",
+    "subtitle": "FOOTBALL · PLAYER CAREER",
+    "description": "Build your football player career in FUS XI.",
+    "cover": "assets/sg-logo.png",
+    "macSupported": true,
+    "iPhoneSupported": false,
+    "play": null
+  },
+  {
+    "id": "echo",
+    "name": "ECHO",
+    "subtitle": "3D · TIME-TRAVEL ADVENTURE",
+    "description": "Explore a time-travel adventure in ECHO.",
+    "cover": "assets/sg-logo.png",
+    "macSupported": true,
+    "iPhoneSupported": false,
+    "play": null
+  },
+  {
+    "id": "the-collector",
+    "name": "SG: The Collector",
+    "subtitle": "3D · MULTIVERSE ADVENTURE",
+    "description": "Explore a multiverse adventure in SG: The Collector.",
+    "cover": "assets/sg-logo.png",
+    "macSupported": true,
+    "iPhoneSupported": false,
+    "play": null
   }
 ];
+
