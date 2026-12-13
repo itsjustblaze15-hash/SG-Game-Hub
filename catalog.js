@@ -369,7 +369,7 @@ const games = [
     "name": "FUS XI",
     "subtitle": "FOOTBALL · PLAYER CAREER",
     "description": "Build your football player career in FUS XI.",
-    "cover": "assets/sg-logo.png",
+    "cover": "assets/fus-xi.svg",
     "macSupported": true,
     "iPhoneSupported": false,
     "play": null
@@ -379,7 +379,7 @@ const games = [
     "name": "ECHO",
     "subtitle": "3D · TIME-TRAVEL ADVENTURE",
     "description": "Explore a time-travel adventure in ECHO.",
-    "cover": "assets/sg-logo.png",
+    "cover": "assets/echo.svg",
     "macSupported": true,
     "iPhoneSupported": false,
     "play": null
@@ -389,10 +389,9 @@ const games = [
     "name": "SG: The Collector",
     "subtitle": "3D · MULTIVERSE ADVENTURE",
     "description": "Explore a multiverse adventure in SG: The Collector.",
-    "cover": "assets/sg-logo.png",
+    "cover": "assets/the-collector.svg",
     "macSupported": true,
     "iPhoneSupported": false,
     "play": null
   }
 ];
-
