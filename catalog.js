@@ -1,4 +1,6 @@
 const games = [
+  {"id": "clash", "name": "CLASH", "subtitle": "3D · BATTLE SIMULATOR", "description": "Build armies from across the ages, command knights, tanks, mechs and dragons, and watch physics-driven battles unfold.", "cover": "assets/clash.png", "macSupported": true, "iPhoneSupported": true, "orientation": "landscape", "play": "games/clash/index.html"},
+
   {
     "id": "ko",
     "name": "KO",
