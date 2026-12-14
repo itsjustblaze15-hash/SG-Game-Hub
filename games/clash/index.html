@@ -9404,7 +9404,7 @@ function loop(tms) {
 
   const sim = G.sim;
   const speed = G.modes.speed;
-  const active = sim && sim.running && !G.paused && !G.ui.modalOpen;
+  const active = sim && sim.running && !G.paused && !G.ui.modalOpen && !(G.lan && G.lan.token && !G.lan.host);
   if (active) {
     const total = Math.min(.12, dt) * speed;
     const steps = clamp(Math.ceil(total / (1 / 30)), 1, 6);
@@ -9555,6 +9555,158 @@ window.CLASH = {
     getRig, PRESETS, applyPreset, defaultLayouts, TOUCH_BUTTONS, SPEEDS, CHAPTERS
   }
 };
+
+/* Same-Wi-Fi friendly battles. The Mac owns the simulation. */
+const LAN = { token:null, host:false, phase:null, ready:false, busy:false, setupSeen:false, remote:new Map(), resultSeen:false };
+G.lan = LAN;
+LAN.api = async function(route, data) {
+  const res=await fetch('/api/'+route+(route.includes('?')?'&':'?')+'t='+encodeURIComponent(this.token || ''), {
+    method:data===undefined?'GET':'POST', cache:'no-store',
+    headers:data===undefined?{}:{'Content-Type':'application/json'}, body:data===undefined?undefined:JSON.stringify(data),
+    signal:AbortSignal.timeout(5000)
+  });
+  const value=await res.json(); if(!res.ok)throw Error(value.error || 'Connection failed');return value;
+};
+LAN.message = function(text) { if(this.status)this.status.textContent=text; };
+LAN.config = function(names) {
+  return {mode:'sandbox', title:'Wi-Fi Friendly · Build your army', map:'grasslands',env:'clear',playerArmy:0,
+    armies:[{name:names?.[0] || 'Your army',team:0,colP:0xe25836,colS:0x541d13},{name:names?.[1] || 'Friend',team:1,colP:0x369bdf,colS:0x122c50}],allowedFactions:FACTION_ORDER};
+};
+LAN.build = function() {
+  if(this.phase!=='building' || this.ready)return;
+  G.ui.closeModal();G.deploy.start(this.config());
+  this.panel.hidden=true;this.bar.hidden=false;
+  this.message('Build Army 1, then tap Ready. Your friend builds separately.');
+};
+LAN.submit = async function() {
+  if(this.ready)return;
+  const units=G.sim.units.filter(u=>u.army===0 && u.alive).map(u=>({id:u.def.id,def:UNIT_BY_ID[u.def.id]?undefined:u.def,x:u.pos.x,z:u.pos.z,yaw:u.yaw}));
+  if(!units.length){G.ui.toast('Place some units in Army 1 first.');return;}
+  try {
+    await this.api('army',{name:this.name.value.trim() || (this.host?'Mac army':'Friend army'),units});
+    this.ready=true;this.readyButton.disabled=true;this.message('Army ready. Waiting for your friend…');
+  }catch(e){this.message(e.message);}
+};
+LAN.add = function(p) {
+  let def=UNIT_BY_ID[p.id] || p.def;
+  if(!def || (!UNIT_BY_ID[p.id] && validateCustomUnit(def)))throw Error('Unknown or invalid custom unit: '+p.id);
+  return G.sim.addUnit(def,p.army,p.x,p.z,p.yaw,false);
+};
+LAN.start = async function(armies) {
+  const cfg=this.config(armies.map(a=>a.name));cfg.title='Wi-Fi Friendly';
+  const units=armies.flatMap((a,i)=>a.units.map(p=>({...p,army:i,x:i?-p.x:p.x,z:i?-p.z:p.z,yaw:p.yaw+(i?Math.PI:0)})));
+  await this.api('start',{cfg,units});
+  this.load({cfg,units});
+};
+LAN.load = function(setup) {
+  const cfg={...setup.cfg,playerArmy:this.host?0:1};
+  G.modes.buildBattle(cfg);for(const p of setup.units)this.add(p);
+  G.modes.beginBattle(cfg,1);G.cam.frameBattle(G.sim,G.world);
+  this.phase='battle';this.setupSeen=true;this.panel.hidden=true;this.bar.hidden=false;
+  this.buildButton.hidden=true;this.readyButton.hidden=true;
+  if(!this.host){G.sim.running=false;G.sim.units.length=0;for(const a of G.sim.armies)a.units=[];}
+  this.message(this.host?'Live friendly · Mac hosts the battle':'Live friendly · Connected to Mac');
+};
+LAN.snapshot = function() {
+  const sim=G.sim;
+  return {time:sim.time,ended:sim.ended,result:sim.result || null,paused:G.paused, units:sim.units.map(u=>[
+    u.id,u.def.id,u.army,u.pos.x,u.pos.y,u.pos.z,u.yaw,u.hp,u.st,u.walkPhase,u.atkPhase,u.speedFrac,u.animT,u.turretYaw,u.turretPitch,u.recoil,u.shield,u.kills,u.dealt
+  ]),defs:Object.fromEntries(sim.units.filter(u=>!UNIT_BY_ID[u.def.id]).map(u=>[u.def.id,u.def])),
+    armies:sim.armies.map(a=>({lost:a.lost,kills:a.kills,dmg:a.dmg,strength:a.strength,power:a.power,spent:a.spent,initCount:a.initCount,morale:a.morale,powerFrac:a.powerFrac}))};
+};
+LAN.receive = function(s) {
+  if(!s)return;
+  const sim=G.sim,seen=new Set();
+  for(const row of s.units) {
+    const [id,defId,army,x,y,z,yaw,hp,st,walk,atk,speed,anim,turret,pitch,recoil,shield,kills,dealt]=row;
+    let u=this.remote.get(id);
+    if(!u){u=this.add({id:defId,def:s.defs?.[defId],army,x,z,yaw});this.remote.set(id,u);}
+    seen.add(id);u.pos.set(x,y,z);u.yaw=yaw;u.hp=hp;u.st=st;u.walkPhase=walk;u.atkPhase=atk;u.speedFrac=speed;u.animT=anim;
+    u.turretYaw=turret;u.turretPitch=pitch;u.recoil=recoil;u.shield=shield;u.kills=kills;u.dealt=dealt;
+  }
+  for(const [id,u] of this.remote)if(!seen.has(id)){
+    u.alive=false;this.remote.delete(id);
+    const i=sim.units.indexOf(u);if(i>=0)sim.units.splice(i,1);
+    const a=sim.armies[u.army].units,j=a.indexOf(u);if(j>=0)a.splice(j,1);
+    sim.fx.addRagdoll(u,null);
+  }
+  s.armies.forEach((a,i)=>Object.assign(sim.armies[i],a));sim.time=s.time;sim.running=false;
+  this.message(Date.now()-s.received>5000?'Mac paused or disconnected. Waiting…':s.paused?'Mac paused the battle':'Live friendly · Connected to Mac');
+  if(s.ended && !this.resultSeen){this.resultSeen=true;sim.ended=true;sim.result=s.result;G.modes.onBattleEnd(s.result);this.message('Battle finished · '+s.result.winner+' wins');}
+};
+LAN.tick = async function() {
+  if(!this.token || this.busy)return;this.busy=true;
+  try{
+    const s=await this.api('state?loaded='+(this.setupSeen?'1':'0'));this.host=s.role===0;
+    if(!this.phase)this.phase=s.phase;
+    if(this.host && this.phase==='building' && s.ready.every(Boolean))await this.start(s.armies);
+    if(!this.host && s.phase==='battle' && !this.setupSeen)this.load(s.setup);
+    if(this.phase==='battle'){
+      if(this.host)await this.api('snapshot',this.snapshot());else this.receive(s.snapshot);
+    }else if(this.ready)this.message(s.ready.every(Boolean)?'Starting battle…':'Army ready. Waiting for your friend…');
+  }catch(e){this.message('Connection interrupted. '+e.message);}finally{this.busy=false;}
+};
+LAN.leave = function() {
+  this.token=null;this.phase=null;this.ready=false;this.setupSeen=false;this.resultSeen=false;this.remote.clear();
+  this.panel.hidden=true;this.bar.hidden=true;this.readyButton.disabled=false;this.buildButton.hidden=false;this.readyButton.hidden=false;
+  G.modes.endBattle();G.ui.go('menu');
+  if(location.search.includes('join='))history.replaceState(null,'',location.pathname);
+};
+LAN.open = async function() {
+  if(this.token){this.panel.hidden=false;return;}
+  try{
+    const r=await this.api('create',{});this.token=r.token;this.host=true;this.phase='building';
+    this.invite.href=r.invite;this.invite.textContent=r.invite;
+    this.qr.src='/api/qr?t='+encodeURIComponent(r.token);this.qr.hidden=false;this.invite.hidden=false;
+    this.address.replaceChildren();
+    for(const ip of r.addresses){const o=document.createElement('option');o.value=ip;o.textContent=ip;this.address.append(o);}
+    this.address.hidden=r.addresses.length<2;
+    this.address.onchange=()=>{this.qr.src='/api/qr?t='+encodeURIComponent(r.token)+'&ip='+this.address.value;const u=new URL(r.invite);u.hostname=this.address.value;this.invite.href=u.href;this.invite.textContent=u.href;};
+    this.panel.hidden=false;this.message('Scan the QR on your friend’s device. Both devices must use the same Wi-Fi.');
+  }catch(e){G.ui.toast('Host a friendly from SG on Mac while connected to Wi-Fi. '+e.message);}
+};
+function initLAN(){
+  if(!G.ui || !G.deploy || !G.sim){setTimeout(initLAN,100);return;}
+  const style=document.createElement('style');style.textContent=`
+  #clash-lan[hidden],#clash-lan-bar[hidden],#clash-lan-bar button[hidden],#clash-lan img[hidden],#clash-lan a[hidden],#clash-lan select[hidden]{display:none!important}
+  #clash-lan{position:fixed;z-index:1000;inset:5vh 5vw;max-width:560px;max-height:90vh;margin:auto;overflow:auto;background:#161a23;border:1px solid #ff9948;border-radius:16px;padding:22px;box-shadow:0 0 0 100vmax #000b;color:#fff;touch-action:pan-y}
+  #clash-lan img{display:block;width:min(240px,65vw);height:auto;margin:14px auto;background:white;border:10px solid white}
+  #clash-lan a{display:block;overflow-wrap:anywhere;color:#9bd5ff;font-size:13px;margin:12px 0}
+  #clash-lan-bar{position:fixed;z-index:90;top:calc(70px + env(safe-area-inset-top,0px));right:8px;width:min(280px,65vw);background:#101724ed;border:1px solid #6c8ba7;padding:9px;border-radius:9px;font:12px system-ui;color:white;pointer-events:auto}
+  #clash-lan-bar p{margin:0 0 8px}#clash-lan-bar button{margin:3px;padding:7px;font-size:11px}
+  `;document.head.append(style);
+  const panel=document.createElement('section');panel.id='clash-lan';panel.hidden=true;
+  const title=document.createElement('h2');title.textContent='Wi-Fi Friendly';panel.append(title);
+  const desc=document.createElement('p');desc.textContent='Scan to join from iPhone, iPad or another Mac on the same Wi-Fi. Build your own army, then both press Ready. The Mac runs the battle. No internet required.';panel.append(desc);
+  LAN.qr=document.createElement('img');LAN.qr.alt='Scan to join this CLASH friendly';panel.append(LAN.qr);
+  LAN.invite=document.createElement('a');panel.append(LAN.invite);
+  LAN.address=document.createElement('select');LAN.address.setAttribute('aria-label','Mac Wi-Fi address');panel.append(LAN.address);
+  const label=document.createElement('label');label.textContent='Your army name';LAN.name=document.createElement('input');LAN.name.type='text';LAN.name.maxLength=40;LAN.name.value='My army';label.append(LAN.name);panel.append(label);
+  const build=G.ui.btn('Build my army',()=>LAN.build(),'pri');panel.append(build);
+  panel.append(G.ui.btn('Close',()=>panel.hidden=true,'sm'));
+  document.body.append(panel);LAN.panel=panel;
+  const bar=document.createElement('div');bar.id='clash-lan-bar';bar.hidden=true;
+  LAN.status=document.createElement('p');bar.append(LAN.status);
+  LAN.readyButton=G.ui.btn('Ready',()=>LAN.submit(),'pri');bar.append(LAN.readyButton);
+  LAN.buildButton=G.ui.btn('Invite / name',()=>panel.hidden=false,'sm');bar.append(LAN.buildButton);
+  bar.append(G.ui.btn('Leave',()=>LAN.leave(),'sm'));document.body.append(bar);LAN.bar=bar;
+  const entry=G.ui.btn('Wi-Fi Friendly · Scan to join',()=>LAN.open(),'pri');
+  document.querySelector('.menu-list')?.prepend(entry);
+  const originalStart=G.deploy.startBattle.bind(G.deploy);
+  G.deploy.startBattle=function(){if(LAN.token){if(LAN.phase==='building')LAN.submit();return;}return originalStart();};
+  const originalPlace=G.deploy.placeAt.bind(G.deploy);
+  G.deploy.placeAt=function(x,z,army,...rest){if(LAN.token && (LAN.ready || LAN.phase!=='building'))return 0;if(LAN.token && army!==0){G.ui.toast('Build Army 1. Your friend controls the other army.');return 0;}return originalPlace(x,z,army,...rest);};
+  const originalCanStart=G.deploy.canStart.bind(G.deploy);
+  G.deploy.canStart=()=>LAN.token?G.sim.armies[0]?.units.length>0:originalCanStart();
+  const originalRestart=G.modes.restartBattle.bind(G.modes);
+  G.modes.restartBattle=()=>{if(LAN.token){G.ui.toast('Leave this friendly and host a new room for a rematch.');return;}originalRestart();};
+  const originalPossess=G.possess.can.bind(G.possess);
+  G.possess.can=u=>LAN.token && !LAN.host?false:originalPossess(u);
+  const join=new URLSearchParams(location.search).get('join');
+  if(join){LAN.token=join;LAN.host=false;LAN.phase='building';LAN.qr.hidden=true;LAN.invite.hidden=true;LAN.address.hidden=true;panel.hidden=false;LAN.message('Joined. Build your army, then Ready.');}
+  setInterval(()=>LAN.tick(),120);
+}
+setTimeout(initLAN,100);
 
 /* ---------------- go ---------------- */
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
