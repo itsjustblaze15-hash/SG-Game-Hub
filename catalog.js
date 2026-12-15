@@ -1,4 +1,5 @@
 const games = [
+  {"id": "m5-vehicle-test", "name": "BMW M5 · Vehicle Test", "subtitle": "DRAG RACING · CUSTOM PAINT", "description": "Inspect and drive the G90 M5. Choose any paint color, test launch control and record drag times. Mac keyboard and iPhone touch controls.", "cover": "assets/m5-vehicle-test.png", "macSupported": true, "iPhoneSupported": true, "orientation": "landscape", "play": "games/m5-vehicle-test/index.html"},
   {"id": "clash", "name": "CLASH", "subtitle": "3D · BATTLE SIMULATOR", "description": "Build armies from across the ages, command knights, tanks, mechs and dragons, and watch physics-driven battles unfold.", "cover": "assets/clash.png", "macSupported": true, "iPhoneSupported": true, "orientation": "landscape", "play": "games/clash/index.html"},
 
   {
