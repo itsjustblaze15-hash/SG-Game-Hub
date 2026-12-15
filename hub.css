@@ -270,3 +270,5 @@ body.playing { overflow: hidden; }
 .ai-credit-claude { filter: drop-shadow(0 0 3px #db805d88); }
 
 .game-tile[data-game="clash"] .game-card > img, #game-cover[src="assets/clash.png"] { object-fit:cover; object-position:center; aspect-ratio:8/3; background:#101722; }
+
+.game-tile[data-game="tumble-rush"] .game-card > img, #game-cover[src="assets/tumble-rush.png"] { object-fit:contain; object-position:center; background:#198cdd; }

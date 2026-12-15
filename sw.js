@@ -1,10 +1,11 @@
 'use strict';
 
 // Cache the hub shell, covers and the five installed arcade games as a single release.
-const CACHE = 'sg-mobile-arcade-2026121402';
+const CACHE = 'sg-mobile-arcade-2026121501';
 const ids = ['slice-master', 'highway-rush', 'color-switch', 'hole-city', 'burger-rush'];
 const scope = self.registration.scope;
 const paths = [
+  'assets/tumble-rush.png', 'games/tumble-rush/index.html',
   'assets/m5-vehicle-test.png', 'games/m5-vehicle-test/index.html',
   'assets/clash.png', 'games/clash/index.html',
   'assets/fus-xi.svg', 'assets/echo.svg', 'assets/the-collector.svg',
