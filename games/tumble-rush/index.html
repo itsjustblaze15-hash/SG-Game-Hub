@@ -349,6 +349,48 @@ textarea.code{width:100%;height:120px;background:rgba(0,0,0,.4);color:#9ae66e;bo
 #rotate .ic{font-size:64px;animation:rot 2s infinite ease-in-out}
 @keyframes rot{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 
+
+
+/* Round elimination stage */
+[data-screen="results"] .dim{background:radial-gradient(ellipse at 50% 20%,#ffe9a0,#ffc164 65%,#f39471)}
+[data-screen="results"] .panel{background:transparent;border:0;box-shadow:none;overflow:visible}
+[data-screen="results"] header{justify-content:center;flex-wrap:wrap;border:0;background:transparent}
+#resTitle{font-size:clamp(24px,5vw,64px);font-weight:1000;text-align:center;color:#fff;text-shadow:0 3px 0 #49852b;background:linear-gradient(#a9ff36,#57d81c);border:6px solid #56d3ef;border-radius:18px;padding:10px 30px;box-shadow:0 6px 0 #139cc0}
+#resRound{background:#168eb6;color:white}
+[data-screen="results"] .body{overflow:visible;min-height:0;flex:1}
+[data-screen="results"] .scroll{overflow:visible;display:flex;align-items:center;justify-content:center;min-height:0}
+.resultList.eliminationBoard{width:min(1120px,100%);height:100%;max-height:560px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(3px,.7vw,9px);padding:clamp(5px,1vw,14px);background:linear-gradient(140deg,#64ddff,#0792d3);border:5px solid #7ce9ff;border-radius:18px;box-shadow:0 10px 0 #087daa,0 20px 35px #71502b40;overflow:visible}
+.elim-slot{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:linear-gradient(#2dbce8,#128dca);border:3px solid #67d6f5;border-radius:9px;box-shadow:inset 0 4px 5px #005d9c45;transition:background .4s}
+.elim-slot.safe{background:linear-gradient(#b8ff49,#52df24)}
+.elim-slot.out{background:linear-gradient(#ff83ef,#e52ce5)}
+.elim-slot.me{outline:3px solid #fff;outline-offset:-3px}
+.elim-name{position:absolute;top:3px;left:3px;right:3px;text-align:center;font-size:clamp(8px,1vw,13px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 2px #035;z-index:3}
+.elim-bean{position:relative;margin-top:12px;width:clamp(20px,3.6vw,52px);height:65%;max-height:78px;min-height:25px;background:var(--bean);border-radius:48% 48% 38% 38%;box-shadow:inset -7px -5px 0 #0002,inset 4px 2px 0 #fff3;transform-origin:50% 60%;z-index:4}
+.elim-bean:before,.elim-bean:after{content:"";position:absolute;top:45%;width:26%;height:42%;border-radius:999px;background:var(--bean);box-shadow:inset -3px -2px 0 #0002}
+.elim-bean:before{left:-19%;transform:rotate(28deg)}.elim-bean:after{right:-19%;transform:rotate(-28deg)}
+.elim-face{position:absolute;left:14%;top:18%;width:72%;height:44%;border-radius:45%;background:#fff4e9;box-shadow:0 2px 0 #0002;display:flex;align-items:center;justify-content:space-evenly}
+.elim-face:before,.elim-face:after{content:"";width:13%;height:44%;background:#21152b;border-radius:99px}
+.elim-feet{position:absolute;bottom:-8%;left:7%;width:35%;height:19%;border-radius:50%;background:var(--bean);box-shadow:clamp(10px,1.8vw,26px) 0 0 var(--bean)}
+.elim-slot.safe .elim-bean{animation:qualifyBounce .7s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.elim-bean.kicked{animation:kickOff 1.3s cubic-bezier(.35,.05,.8,.65) var(--delay) both;pointer-events:none}
+@keyframes qualifyBounce{to{transform:translateY(-5px) rotate(5deg)}}
+@keyframes kickOff{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(var(--kick),-25px) rotate(-16deg)}100%{transform:translate(var(--kick),110vh) rotate(160deg);opacity:0}}
+[data-screen="results"] footer{position:relative;z-index:10;background:#086a9ce6;border:2px solid #69ddff;border-radius:16px;margin-top:16px;color:white}
+#resNote{color:#fff;font-size:clamp(12px,1.5vw,18px);font-weight:800}
+@media(max-width:600px){.resultList.eliminationBoard{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:4px;border-width:3px}.elim-slot{border-width:2px}.elim-name{font-size:7px}.elim-bean{width:54%;height:55%;min-height:18px}#resTitle{padding:5px 12px;border-width:4px;font-size:25px}[data-screen="results"] .panel.sheet{inset:10px!important}.elim-feet{box-shadow:12px 0 0 var(--bean)}}
+
+
+.outfit-thumb{display:block;width:100%;height:150px;object-fit:contain;border-radius:14px;background:radial-gradient(ellipse at center,#7560a3,#382454);margin-bottom:10px}
+.tile.owned .outfit-thumb{opacity:1}.tile{cursor:pointer}.tile .ds{line-height:1.35}
+.large-preview{height:210px;background:radial-gradient(ellipse,#8265ad,#322047);margin:auto auto 12px}
+#outfitPreview{position:absolute;left:1%;top:17%;width:33%;height:65%;object-fit:contain;touch-action:none;cursor:grab;filter:drop-shadow(0 15px 14px #311c4660);pointer-events:auto}
+#outfitPreview:active{cursor:grabbing}
+#dlgBody{max-height:65vh;overflow:auto}#dlgBody p{margin:10px 0}
+@media(max-width:900px){#outfitPreview{width:39%;top:18%;height:60%}.outfit-thumb{height:115px}}
+@media(max-width:500px){#customize .sheet{left:34%;right:5px}#customize .stageHint{width:33%}#outfitPreview{width:33%;left:0}.outfit-thumb{height:90px}#customize header{flex-wrap:wrap}#customize h2{font-size:22px}.dressLeft{width:95px!important;min-width:0!important}.dressLeft .btn{font-size:10px;padding:8px}.grid.cos{grid-template-columns:1fr!important}}
+
+.elim-bean.has-portrait{background:transparent;box-shadow:none;width:82%;height:87%;max-height:none;margin-top:10px}.elim-bean.has-portrait:before,.elim-bean.has-portrait:after{display:none}.elim-portrait{width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media(max-height:500px){[data-screen="results"] #resTitle{font-size:30px;padding:4px 16px;border-width:4px}[data-screen="results"] header{padding:5px}[data-screen="results"] footer{padding:8px;margin-top:8px}[data-screen="results"] #resNote{font-size:11px}[data-screen="results"] .panel.sheet{inset:8px!important}.elim-name{font-size:8px}}
 </style>
 </head>
 <body>
@@ -5086,6 +5128,7 @@ const Input = {
     this.binds = Save.data.settings.keybinds || JSON.parse(JSON.stringify(DEFAULT_BINDS));
     Save.data.settings.keybinds = this.binds;
     this.canvas = canvas;
+    canvas.tabIndex = 0;
 
     window.addEventListener('keydown', e => {
       if (this.captureBind) {
@@ -5108,13 +5151,27 @@ const Input = {
     window.addEventListener('blur', () => { this.keys = {}; });
 
     if (!IS_MOBILE_BUILD) {
-      canvas.addEventListener('mousedown', () => { if (Game.state === 'play' && !Game.paused) this.requestLock(); Audio3.unlock(); });
+      canvas.addEventListener('mousedown', e => {
+        if (Game.state === 'round' && !Game.paused && e.button === 0) {
+          this._mouseDrag = true; this._mouseX = e.clientX; this._mouseY = e.clientY;
+          canvas.focus();
+          if (!Game.player || (!Game.player.qualified && !Game.player.eliminated)) this.requestLock();
+        }
+        Audio3.unlock();
+      });
+      window.addEventListener('mouseup', () => { this._mouseDrag = false; });
+      window.addEventListener('blur', () => { this._mouseDrag = false; });
       document.addEventListener('pointerlockchange', () => {
         this.pointerLocked = (document.pointerLockElement === canvas);
         Bus.emit('pointerlock', this.pointerLocked);
       });
       document.addEventListener('mousemove', e => {
-        if (this.pointerLocked) { this.lookX += e.movementX; this.lookY += e.movementY; }
+        if (Game.state !== 'round' || Game.paused) return;
+        if (this.pointerLocked) { this.lookX += e.movementX || 0; this.lookY += e.movementY || 0; }
+        else if (this._mouseDrag) {
+          this.lookX += e.clientX - this._mouseX; this.lookY += e.clientY - this._mouseY;
+        }
+        this._mouseX = e.clientX; this._mouseY = e.clientY;
       });
       canvas.addEventListener('wheel', e => { Bus.emit('zoom', Math.sign(e.deltaY)); e.preventDefault(); }, { passive: false });
     }
@@ -5130,11 +5187,13 @@ const Input = {
   requestLock() {
     if (IS_MOBILE_BUILD) return;
     if (document.pointerLockElement !== this.canvas) {
-      const p = this.canvas.requestPointerLock && this.canvas.requestPointerLock();
-      if (p && p.catch) p.catch(() => {});
+      try {
+        const p = this.canvas.requestPointerLock && this.canvas.requestPointerLock();
+        if (p && p.catch) p.catch(() => {});
+      } catch (_) { /* SG WebKit can use click-and-drag camera control. */ }
     }
   },
-  releaseLock() { if (document.pointerLockElement) document.exitPointerLock(); },
+  releaseLock() { this._mouseDrag = false; if (document.pointerLockElement) document.exitPointerLock(); },
 
   isBind(action, code) {
     const list = this.binds ? this.binds[action] : null;
@@ -6518,7 +6577,7 @@ class Agent {
 
   /* ---------- main step ---------- */
   step(world, dt, agents) {
-    if (!this.active) return;
+    if (!this.active || this.qualified) return;
     this.stateTime += dt;
     this.diveCool = Math.max(0, this.diveCool - dt);
     this.grabCool = Math.max(0, this.grabCool - dt);
@@ -6798,7 +6857,7 @@ class Agent {
     let best = null, bestD = K.GRAB_RANGE;
     for (let i = 0; i < agents.length; i++) {
       const a = agents[i];
-      if (a === this || !a.active || a.eliminated || a.grabbedBy || a.state === 'climb') continue;
+      if (a === this || !a.active || a.eliminated || a.qualified || a.grabbedBy || a.state === 'climb') continue;
       const dx = a.pos.x - this.pos.x, dz = a.pos.z - this.pos.z, dy = a.pos.y - this.pos.y;
       if (Math.abs(dy) > 1.1) continue;
       const d = Math.hypot(dx, dz);
@@ -7031,7 +7090,7 @@ class Agent {
     const r2 = this.radius * 2;
     for (let i = 0; i < agents.length; i++) {
       const a = agents[i];
-      if (a === this || !a.active || a.eliminated) continue;
+      if (a === this || !a.active || a.eliminated || a.qualified) continue;
       const dx = a.pos.x - this.pos.x, dz = a.pos.z - this.pos.z;
       const dy = a.pos.y - this.pos.y;
       if (Math.abs(dy) > this.height * 0.92) continue;
@@ -10071,7 +10130,11 @@ class Round {
     agent.state = 'celebrate';
     agent.char && agent.char.setState('celebrate');
     agent.intent.x = agent.intent.z = 0;
-    agent.frozen = false;
+    agent.frozen = true;
+    agent.releaseGrab();
+    if (agent.grabbedBy) agent.grabbedBy.releaseGrab();
+    agent.vel.set(0, 0, 0);
+    if (agent.char) agent.char.setVisible(false);
     this.lastQualifyAt = this.elapsed;
     Bus.emit('qualified', { agent, place: this.qualifiedCount, target: this.qualifyTarget });
     if (agent.isPlayer) {
@@ -11322,6 +11385,88 @@ const Progress = {
    17_ui.js : all menus and screens
    ===================================================================== */
 
+// Render the real in-game costume geometry for every preview.
+const OutfitPreview = {
+  cache: new Map(),
+  lookFor(item) {
+    const look = JSON.parse(JSON.stringify(Save.data.look));
+    if (item.kind === 'set') {
+      Object.assign(look, {hat:'none',glasses:'none',upper:'none',lower:'none',back:'none',pattern:'none',face:'classic'}, item.set.parts);
+    } else if (['color','pattern','face','hat','glasses','upper','lower','back'].includes(item.cat)) look[item.cat] = item.id;
+    return look;
+  },
+  image(look, yaw = .35, emote = null) {
+    const key = JSON.stringify([look,yaw,emote]);
+    if (this.cache.has(key)) return this.cache.get(key);
+    if (!this.renderer) {
+      this.renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+      this.renderer.setSize(320,320); this.renderer.setPixelRatio(1);
+      this.scene = new THREE.Scene();
+      this.scene.add(new THREE.HemisphereLight(0xffffff,0x65558b,2.3));
+      const keyLight = new THREE.DirectionalLight(0xffffff,2.8); keyLight.position.set(3,6,5);this.scene.add(keyLight);
+      this.camera = new THREE.PerspectiveCamera(34,1,.1,30);this.camera.position.set(0,1.65,5.7);this.camera.lookAt(0,1.15,0);
+      this.character = new Character({look,seg:20});this.scene.add(this.character.root);
+    }
+    const c = this.character; c.applyLook(look);c.root.rotation.set(0,yaw,0);c.setVisible(true);c.setLOD(0);
+    c.pose = newPose();c.target = newPose();c.setState('idle');c.emoteId = null;
+    if(emote) c.playEmote(emote);
+    for(let i=0;i<18;i++)c.update(1/30,null);
+    const bounds = new THREE.Box3().setFromObject(c.root);
+    const center = bounds.getCenter(new THREE.Vector3()), size = bounds.getSize(new THREE.Vector3());
+    const distance = Math.max(size.y,size.x) / (2 * Math.tan(17 * Math.PI / 180)) * 1.22;
+    this.camera.position.set(center.x,center.y+.08,center.z+distance);this.camera.lookAt(center);
+    this.renderer.render(this.scene,this.camera);
+    const url = this.renderer.domElement.toDataURL('image/png');
+    if(this.cache.size>180)this.cache.clear();this.cache.set(key,url);return url;
+  },
+  thumbnail(item) {
+    const image = document.createElement('img');image.className='outfit-thumb';image.alt=item.name + ' on your contestant';
+    image.src = this.image(this.lookFor(item), item.cat==='back' ? 2.6 : .35, item.cat==='emote' ? item.id : null);
+    return image;
+  },
+  describe(item) {
+    const cats = {hat:'Hat',glasses:'Face accessory',upper:'Upper costume',lower:'Lower costume',back:'Back item',color:'Body colour',face:'Faceplate',pattern:'Pattern'};
+    if(item.kind!=='set')return item.group || cats[item.cat] || item.cat;
+    return Object.entries(item.set.parts).filter(([cat,id])=>id!=='none').map(([cat,id])=>{
+      const list=cat==='color'?BODY_COLORS:cat==='face'?FACE_STYLES:COSMETICS[cat]||[];
+      const part=list.find(p=>p.id===id);return (cats[cat]||cat)+': '+(part?part.name:id);
+    }).join(' · ');
+  },
+  equip(item) {
+    const look=Save.data.look;
+    if(item.kind==='set')Object.assign(look,this.lookFor(item));
+    else if(item.cat==='emote')look.emotes[UI.emoteSlot]=item.id;
+    else if(item.cat==='title'||item.cat==='banner')Save.data.profile[item.cat]=item.id;
+    else look[item.cat]=item.id;
+    Save.queue();Game.refreshPlayerLook();UI.renderDress();
+  },
+  show(item) {
+    const origin=UI.cur, body=UI.$('#dlgBody'),row=UI.$('#dlgRow');
+    UI.$('#dlgTitle').textContent=item.name;body.replaceChildren();row.replaceChildren();
+    const image=this.thumbnail(item);image.classList.add('large-preview');body.append(image);
+    const description=document.createElement('p');description.textContent=this.describe(item);body.append(description);
+    const price=document.createElement('p');price.textContent=item.owned?'Owned · ready to equip':item.cost+' coins · Your balance: '+Save.data.profile.coins+' coins';body.append(price);
+    const hint=document.createElement('p');hint.className='tiny muted';hint.textContent='Preview only — coins are spent when you press Buy & Equip.';body.append(hint);
+    const cancel=document.createElement('button');cancel.className='btn ghost';cancel.textContent='Back';cancel.onclick=()=>UI.go(origin,true);
+    const buy=document.createElement('button');buy.className='btn primary';buy.textContent=item.owned?'Equip':Save.data.profile.coins<item.cost?'Need '+(item.cost-Save.data.profile.coins)+' more coins':'Buy & Equip · '+item.cost;
+    buy.disabled=!item.owned&&Save.data.profile.coins<item.cost;
+    buy.onclick=()=>{
+      if(!item.owned){const result=Progress.buy(item);if(!result.ok){UI.toast('⚠️',result.msg);return;}item.owned=true;}
+      this.equip(item);UI.renderShop();UI.renderTopbar();UI.go(origin,true);UI.toast('✓',item.name+' equipped');
+    };
+    row.append(cancel,buy);UI.go('dialog',true);
+  },
+  refresh() {
+    const image=document.getElementById('outfitPreview');if(!image)return;
+    this.yaw=this.yaw===undefined?.35:this.yaw;image.src=this.image(Save.data.look,this.yaw);
+    if(image._bound)return;image._bound=true;
+    let drag=false,last=0;
+    image.addEventListener('pointerdown',e=>{e.stopPropagation();drag=true;last=e.clientX;image.setPointerCapture(e.pointerId);});
+    image.addEventListener('pointermove',e=>{if(!drag)return;this.yaw+=(e.clientX-last)*.012;last=e.clientX;image.src=this.image(Save.data.look,this.yaw);});
+    image.addEventListener('pointerup',()=>drag=false);image.addEventListener('pointercancel',()=>drag=false);
+  }
+};
+
 const UI = {
   root: null, screens: {}, cur: 'loading', prev: null,
   dressCat: 'color', emoteSlot: 0, shopTab: 'sets', statTab: 'overview',
@@ -11422,6 +11567,7 @@ const UI = {
 </div>
 
 <div class="screen" data-screen="customize" id="customize">
+<img id="outfitPreview" alt="Your current contestant — drag to rotate" draggable="false">
   <div class="stageHint"><b id="stageName">Contestant</b><span>Drag here to spin · 🎲 for a random look</span></div>
   <div class="panel sheet">
     <header><h2>Dressing Room</h2>
@@ -11601,7 +11747,7 @@ const UI = {
     switch (act) {
       case 'play': Game.startShow({ mode: 'main', difficulty: Save.data.settings.difficulty || 'normal' }); break;
       case 'modes': this.go('modes'); break;
-      case 'customize': Game.enterDressingRoom(); this.go('customize'); break;
+      case 'customize': Game.enterDressingRoom(); this.renderDress(); this.go('customize'); break;
       case 'shop': this.renderShop(); this.go('shop'); break;
       case 'rewards': this.renderRewards(); this.go('rewards'); break;
       case 'challenges': this.renderChallenges(); this.go('challenges'); break;
@@ -11899,6 +12045,7 @@ const UI = {
       this.$('#dressHint').textContent = 'Drag the stage to spin your contestant';
     }
 
+    OutfitPreview.refresh();
     const grid = this.$('#dressGrid');
     grid.innerHTML = '';
     const look = Save.data.look;
@@ -11914,13 +12061,14 @@ const UI = {
       if (!owned) inner += '<div class="cost">🪙 ' + opts.cost + '</div>';
       else if (selected) inner += '<div class="cost">✓</div>';
       d.innerHTML = inner;
+      const previewItem={kind:'item',cat:opts.ownCat || this.dressCat,id,name};
+      if (!['banner','title'].includes(previewItem.cat)) {
+        d.querySelector('.swatch')?.remove();d.prepend(OutfitPreview.thumbnail(previewItem));
+      }
       d.onclick = () => {
         if (!owned) {
           const item = { kind: 'item', cat: opts.ownCat || this.dressCat, id, name, cost: opts.cost, owned: false };
-          const r = Progress.buy(item);
-          this.toast(r.ok ? '🎉' : '⚠️', r.msg);
-          if (r.ok) { this.renderDress(); this.renderTopbar(); this.renderShop(); }
-          else Audio3.sfx('ui_back');
+          OutfitPreview.show(item);
           return;
         }
         Audio3.sfx('ui_click');
@@ -12029,13 +12177,13 @@ const UI = {
       d.innerHTML = sw + '<div class="nm">' + it.name + '</div>' +
         '<div class="ds">' + (it.kind === 'set' ? 'Full costume' : it.group) + '</div>' +
         '<div class="cost">' + (it.owned ? '✓ Owned' : '🪙 ' + it.cost) + '</div>';
-      d.onclick = () => {
-        if (it.owned) { this.toast('✓', 'You already own ' + it.name + '.'); return; }
-        const r = Progress.buy(it);
-        this.toast(r.ok ? '🎉' : '⚠️', r.msg);
-        if (!r.ok) Audio3.sfx('ui_back');
-        this.renderShop(); this.renderTopbar(); this.renderDress();
-      };
+      if (!['banner','title'].includes(it.cat)) {
+        d.querySelector('.swatch')?.remove(); d.prepend(OutfitPreview.thumbnail(it));
+      }
+      d.querySelector('.ds').textContent = it.kind === 'set' ? 'Costume bundle · Preview included items' : (it.group + ' · Preview on your contestant');
+      d.setAttribute('role','button');d.tabIndex=0;
+      d.onclick = () => OutfitPreview.show(it);
+      d.onkeydown = e => {if(e.key==='Enter'||e.key===' '){e.preventDefault();OutfitPreview.show(it);}};
       grid.appendChild(d);
     }
     this.$('#sCoins').textContent = nf(Save.data.profile.coins);
@@ -12407,31 +12555,64 @@ const UI = {
 
   spectate(on, name) {
     this.$('#hSpect').style.display = on ? '' : 'none';
-    if (on) this.$('#spectName').textContent = 'Watching ' + name;
+    if (on) {
+      this.$('#spectName').textContent = 'Watching ' + name;
+      if (!this._wasSpectating) Input.releaseLock();
+    }
+    this._wasSpectating = on;
   },
 
   /* ---------- round results ---------- */
   roundResults(round, show) {
-    this.$('#resTitle').textContent = round.map.name;
-    this.$('#resRound').textContent = show.practice ? 'Practice' : 'Round ' + (show.roundIndex + 1) + '/' + show.totalRounds;
+    const token = this._resultToken = (this._resultToken || 0) + 1;
+    const rows = [...new Set(round.finishOrder.concat(round.outOrder.slice().reverse()))];
+    const survivors = rows.filter(a => a.qualified);
+    const total = rows.length;
+    const title = this.$('#resTitle'), note = this.$('#resNote'), button = this.$('#resBtn');
+    title.textContent = 'FINISHED!';
+    this.$('#resRound').textContent = 'ROUND ' + (show.roundIndex + 1) + ' / ' + show.totalRounds;
+    note.textContent = total + ' contestants · deciding who moves on…';
     const list = this.$('#resList');
-    list.innerHTML = '';
-    const rows = round.finishOrder.concat(round.outOrder.slice().reverse());
-    rows.slice(0, 40).forEach((a, i) => {
-      const d = document.createElement('div');
-      d.className = 'resultRow' + (a.isPlayer ? ' me' : '');
+    list.className = 'resultList eliminationBoard'; list.replaceChildren();
+    let remaining = total, outIndex = 0;
+    const later = (fn, ms) => setTimeout(() => {
+      if (this._resultToken === token && this.cur === 'results') fn();
+    }, ms);
+    for (const a of rows) {
+      const slot = document.createElement('div');
+      slot.className = 'elim-slot' + (a.isPlayer ? ' me' : '');
+      slot.setAttribute('aria-label', (a.isPlayer ? 'You' : a.name) + (a.qualified ? ', qualified' : ', eliminated'));
+      const label = document.createElement('span'); label.className = 'elim-name';
+      label.textContent = a.isPlayer ? 'YOU' : a.name;
+      const bean = document.createElement('div'); bean.className = 'elim-bean';
       const col = colorById(a.char ? a.char.look.color : 'coral').hex;
-      const status = a.qualified ? '<span class="st q">QUALIFIED</span>' : '<span class="st e">ELIMINATED</span>';
-      d.innerHTML = '<span class="pl">' + (a.qualified ? ordinal(a.place) : '—') + '</span>' +
-        '<span class="dot" style="background:#' + col.toString(16).padStart(6, '0') + '"></span>' +
-        '<span>' + (a.isPlayer ? 'YOU' : a.name) + '</span>' + status;
-      list.appendChild(d);
-    });
+      bean.style.setProperty('--bean', '#' + col.toString(16).padStart(6, '0'));
+      bean.style.setProperty('--kick', (a.id % 2 ? -26 : 26) + 'px');
+      bean.style.setProperty('--delay', (a.id % 5 * .08) + 's');
+      const portrait=document.createElement('img');portrait.alt='';portrait.draggable=false;
+      portrait.src=OutfitPreview.image(a.char ? a.char.look : Save.data.look,.15);
+      portrait.className='elim-portrait';bean.classList.add('has-portrait');bean.append(portrait);
+      slot.append(label, bean); list.append(slot);
+      if (a.qualified) later(() => slot.classList.add('safe'), 700);
+      else {
+        const delay = 1250 + outIndex++ * 45;
+        later(() => { slot.classList.add('out'); bean.style.setProperty('--delay', '0s'); bean.classList.add('kicked'); }, delay);
+        later(() => {
+          remaining--; note.textContent = remaining + ' CONTESTANTS REMAIN';
+          label.style.opacity = '.35';
+        }, delay + 600);
+      }
+    }
+    const doneAt = 2800 + outIndex * 45;
     const pr = round.playerResult;
-    this.$('#resNote').textContent = pr && pr.qualified
-      ? 'You qualified in ' + ordinal(pr.place) + ' place.'
-      : 'Better luck next round.';
-    this.$('#resBtn').textContent = show.isFinalRound || !(pr && pr.qualified) ? 'See Show Results' : 'Next Round';
+    button.disabled = true;
+    button.textContent = show.isFinalRound || !(pr && pr.qualified) ? 'See Show Results' : 'Next Round';
+    later(() => {
+      title.textContent = survivors.length + ' QUALIFIED!';
+      note.textContent = survivors.length + ' CONTESTANTS REMAIN' + (pr && pr.qualified ? ' · YOU QUALIFIED!' : ' · YOU WERE ELIMINATED');
+      button.disabled = false;
+      Audio3.sfx('qualify');
+    }, doneAt);
     this.go('results', true);
   },
 
@@ -13134,7 +13315,7 @@ const Game = {
     });
     Bus.on('agent_out', d => this.onAgentOut(d));
     Bus.on('round_go', () => { UI.center('GO!', 'count', 850); });
-    Bus.on('round_closing', () => UI.center(''));
+    Bus.on('round_closing', () => { UI.spectate(false); UI.center('FINISHED!', 'banner good', 2400); });
     Bus.on('round_done', () => this.onRoundDone());
     Bus.on('qualified', d => {
       if (d.agent.isPlayer) UI.center('QUALIFIED!', 'banner good', 2400);
@@ -13239,7 +13420,7 @@ const Game = {
   enterDressingRoom() {
     this.state = 'dress';
     this.dressRot = this.dressRot || 0;
-    if (this.menuChar) this.menuChar.applyLook(Save.data.look);
+    if (this.menuChar) { this.menuChar.applyLook(Save.data.look); this.menuChar.setVisible(false); }
     this.attachDressDrag();
   },
 
@@ -13262,7 +13443,7 @@ const Game = {
   },
 
   refreshPlayerLook() {
-    if (this.menuChar) this.menuChar.applyLook(Save.data.look);
+    if (this.menuChar) { this.menuChar.applyLook(Save.data.look); if(this.state==='dress')this.menuChar.setVisible(false); }
     if (this.player && this.player.char) this.player.char.applyLook(Save.data.look);
     UI.renderTopbar();
   },
@@ -13527,6 +13708,8 @@ const Game = {
     if (Input.touch) Input.touch.show(false);
     Input.releaseLock();
     Audio3.playMusic('results', 0.5);
+    UI.center('');
+    UI.clearMapIntro();
     UI.roundResults(r, this.show);
     this.showEndedBecause = playerAlive ? null : 'eliminated';
   },
@@ -13890,7 +14073,7 @@ const Game = {
 
     // player intent
     const p = this.player;
-    if (p && p.active && !p.eliminated) {
+    if (p && p.active && !p.eliminated && !p.qualified) {
       const camYaw = this.rig.yaw;
       const mx = Input.moveX, mz = Input.moveY;
       const s = Math.sin(camYaw), c = Math.cos(camYaw);
@@ -13914,7 +14097,7 @@ const Game = {
       mode: r.mode, nearFinish: r.qualifiedCount > 0, round: r
     };
     for (const a of this.agents) {
-      if (a.ai && a.active && !a.eliminated) a.ai.update(dt, ctx);
+      if (a.ai && a.active && !a.eliminated && !a.qualified) a.ai.update(dt, ctx);
     }
 
     // map logic + moving obstacles
@@ -13947,9 +14130,10 @@ const Game = {
     r.updateProgress();
 
     // camera
-    const spectating = !p || !p.active || p.eliminated;
+    const spectating = !p || !p.active || p.eliminated || p.qualified;
+    if (Input.touch) Input.touch.show(!spectating && r.state === 'running');
     if (spectating && r.state === 'running') {
-      if (!this.rig.target || !this.rig.target.active || this.rig.target.eliminated) {
+      if (!this.rig.target || !this.rig.target.active || this.rig.target.eliminated || this.rig.target.qualified) {
         const alive = r.aliveList();
         if (alive.length) { this.rig.setTarget(alive[0], true); UI.spectate(true, alive[0].name); }
       }
@@ -14000,7 +14184,7 @@ const Game = {
         else if (d > full * 1.7) lvl = 1;
         else lvl = 0;
         a.char.setLOD(lvl);
-        a.char.root.visible = d < 170 && !a.eliminated;
+        a.char.root.visible = d < 170 && !a.eliminated && !a.qualified;
       }
     }
     // cosmetic animation only for nearby contestants
@@ -14056,7 +14240,7 @@ function boot() {
     const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
     if (!gl) throw new Error('WebGL is not available in this browser.');
     Game.init();
-    window.TumbleRush = { Game, Save, UI, MAPS, MAP_LIST, Audio3, Progress, Agent, Character, Builder, PhysWorld, Show, Round, K, COSTUME_SETS, COSMETICS, version: TR.VERSION, platform: TR.PLATFORM };
+    window.TumbleRush = { Game, Save, UI, Input, OutfitPreview, MAPS, MAP_LIST, Audio3, Progress, Agent, Character, Builder, PhysWorld, Show, Round, K, COSTUME_SETS, COSMETICS, version: TR.VERSION, platform: TR.PLATFORM };
   } catch (e) {
     console.error(e);
     document.body.innerHTML = '<div style="padding:40px;font:600 16px system-ui;color:#fff;background:#1a1030;height:100%">' +
