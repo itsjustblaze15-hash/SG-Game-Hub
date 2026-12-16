@@ -181,7 +181,7 @@ function syncPlayerOrientation() {
   frame.title = playingGame.name;
   const game = playingGame;
   const source = new URL(desktopBuild || game.play, location.href);
-  if (game.arcade || game.id === 'tiny-hide-and-seek') source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
+  if (game.arcade || game.id === 'm5-vehicle-test' || game.id === 'tiny-hide-and-seek') source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
   if (repairedGames.has(game.id)) source.searchParams.set('sg-version', phoneBuild);
   if (game.id === 'little-garden' || game.id === 'stowaway') source.searchParams.set('sg-version', document.querySelector('meta[name="sg-build"]').content);
   const refreshed = new URL(location.href).searchParams.get('sg-refresh');
