@@ -1,0 +1,23 @@
+/* Applied only to the iPhone hub and its same-origin game documents. */
+/* Keep ordinary scrolling and intentional pinch-to-zoom; skip double-tap zoom. */
+:where(html.sg-iphone-touch, html.sg-iphone-touch body *) {
+  touch-action: manipulation;
+}
+html.sg-iphone-touch,
+html.sg-iphone-touch body * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.sg-iphone-touch :is(input, textarea, select, [contenteditable]:not([contenteditable="false"])),
+html.sg-iphone-touch :is([contenteditable]:not([contenteditable="false"])) * {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media (max-width: 950px) {
+  html.sg-iphone-touch :is(input, textarea, select):focus {
+    /* Safari otherwise auto-zooms focused fields with small text. */
+    font-size: max(16px, 1em);
+  }
+}

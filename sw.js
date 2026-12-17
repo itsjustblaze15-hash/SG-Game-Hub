@@ -1,7 +1,7 @@
 'use strict';
 
 // Cache the hub shell, covers and the five installed arcade games as a single release.
-const CACHE = 'sg-mobile-arcade-2026121602';
+const CACHE = 'sg-mobile-arcade-2026121603';
 const ids = ['slice-master', 'highway-rush', 'color-switch', 'hole-city', 'burger-rush'];
 const scope = self.registration.scope;
 const paths = [
@@ -16,7 +16,7 @@ const paths = [
   'assets/kitchen-riot.png', 'games/kitchen-riot/index.html',
   'assets/overdrive.png', 'assets/overdrive-ii.webp', 'assets/overdrive-iii.webp', 'assets/overdrive-iv.webp',
   'assets/tiny-hide-and-seek.png', 'games/tiny-hide-and-seek/index.html', 'games/tiny-hide-and-seek/three.module.js',
-  'index.html', 'hub.css', 'hub.js', 'catalog.js', 'manifest.webmanifest',
+  'index.html', 'hub.css', 'phone/touch.css', 'hub.js', 'catalog.js', 'manifest.webmanifest',
   'assets/sg-logo.png', 'assets/sg-180.png', 'assets/sg-192.png', 'assets/sg-512.png',
   ...['alive','apex-circuit','armor-dynasty','ben10-open-world','blacktide','eight-ball','estuary',
     'foamfall','fus','gp','little-garden','minecraft-kingdoms','motor-dynasty','pitchside',

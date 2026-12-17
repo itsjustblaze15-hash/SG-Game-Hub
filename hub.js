@@ -20,6 +20,36 @@ const refreshHub = document.querySelector('#refresh-hub');
 const isAppleMobile = window.SGAppleMobile();
 const isMacDesktop = window.SGMacDesktop();
 const arcadeDevice = isAppleMobile || isMacDesktop;
+const isIPhone = isAppleMobile && /\biPhone\b/.test(navigator.userAgent);
+const touchEditSelector = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+function applyIPhoneTouch(doc) {
+  if (!isIPhone || !doc?.head || doc.documentElement.classList.contains('sg-iphone-touch')) return;
+  if (doc !== document) {
+    const style = doc.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = document.querySelector('link[href^="phone/touch.css"]').href;
+    doc.head.prepend(style);
+  }
+  doc.documentElement.classList.add('sg-iphone-touch');
+  doc.addEventListener('contextmenu', event => {
+    if (!event.target?.closest?.(touchEditSelector)) event.preventDefault();
+  }, true);
+}
+
+function gameDisplayName(game) {
+  return isIPhone && game.id === 'm5-vehicle-test' ? 'Drag' : game.name;
+}
+
+function applyGameTouch(frame, game) {
+  if (!isIPhone) return;
+  const doc = frame.contentDocument;
+  if (!doc?.head) return; // External frames are isolated from the hub.
+  applyIPhoneTouch(doc);
+  if (game.id === 'm5-vehicle-test') doc.title = gameDisplayName(game);
+}
+
+applyIPhoneTouch(document);
 
 function reloadHub(build) {
   const url = new URL(location.href);
@@ -178,7 +208,7 @@ function syncPlayerOrientation() {
   if (needsRotation || playerFrame.firstElementChild) return;
 
   const frame = document.createElement('iframe');
-  frame.title = playingGame.name;
+  frame.title = gameDisplayName(playingGame);
   const game = playingGame;
   const source = new URL(desktopBuild || game.play, location.href);
   if (game.arcade || game.id === 'm5-vehicle-test' || game.id === 'tiny-hide-and-seek') source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
@@ -187,7 +217,10 @@ function syncPlayerOrientation() {
   const refreshed = new URL(location.href).searchParams.get('sg-refresh');
   if (refreshed) source.searchParams.set('sg-refresh', refreshed);
   frame.src = source.href;
-  frame.addEventListener('load', () => applyPhoneLayout(frame, game));
+  frame.addEventListener('load', () => {
+    applyPhoneLayout(frame, game);
+    applyGameTouch(frame, game);
+  });
   playerFrame.replaceChildren(frame);
 }
 portraitPhone.addEventListener('change', syncPlayerOrientation);
@@ -202,7 +235,7 @@ function startGame(game) {
   if (!canPlay(game) || !player.hidden) return;
   playingGame = game;
   syncPlayerOrientation();
-  document.querySelector('#player-title').textContent = game.name;
+  document.querySelector('#player-title').textContent = gameDisplayName(game);
   dialog.close();
   player.hidden = false;
   document.body.classList.add('playing');
@@ -249,7 +282,7 @@ function moveGame(fromId, toId, focusAction) {
     const control = moved?.querySelector('[data-move="' + focusAction + '"]:enabled');
     (control || moved?.querySelector('.drag-handle'))?.focus({ preventScroll: true });
   }
-  orderStatus.textContent = games.find(game => game.id === fromId).name +
+  orderStatus.textContent = gameDisplayName(games.find(game => game.id === fromId)) +
     ' moved to position ' + (to + 1) + '.';
 }
 
@@ -260,7 +293,7 @@ function moveControls(game, index) {
   handle.type = 'button';
   handle.className = 'drag-handle';
   handle.textContent = '⠿';
-  handle.setAttribute('aria-label', 'Drag ' + game.name);
+  handle.setAttribute('aria-label', 'Drag ' + gameDisplayName(game));
   handle.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     handle.setPointerCapture(event.pointerId);
@@ -290,7 +323,7 @@ function moveControls(game, index) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = glyph;
-    button.setAttribute('aria-label', 'Move ' + game.name + ' ' + label);
+    button.setAttribute('aria-label', 'Move ' + gameDisplayName(game) + ' ' + label);
     button.dataset.move = label;
     const neighbor = order[index + offset];
     button.disabled = !neighbor;
@@ -343,7 +376,7 @@ function openGame(game) {
   launcher = document.activeElement;
   document.querySelector('#game-cover').src = game.cover;
   dialog.classList.toggle('arcade-details', !!game.arcade);
-  document.querySelector('#game-title').textContent = game.name;
+  document.querySelector('#game-title').textContent = gameDisplayName(game);
   document.querySelector('#game-genre').textContent = game.subtitle;
   document.querySelector('#game-description').textContent = game.description;
   document.querySelector('#game-devices').replaceChildren(devices(game));
@@ -377,7 +410,7 @@ function gameCard(game) {
   copy.className = 'card-copy';
   const name = document.createElement('span');
   name.className = 'game-name';
-  name.textContent = game.name;
+  name.textContent = gameDisplayName(game);
   copy.append(name, devices(game));
   card.append(cover, copy);
   tile.append(card);
@@ -388,7 +421,7 @@ function gameCard(game) {
 function render() {
   const query = search.value.trim().toLocaleLowerCase();
   const results = order.map(id => games.find(game => game.id === id))
-    .filter(game => game.name.toLocaleLowerCase().includes(query));
+    .filter(game => [gameDisplayName(game), game.name].some(name => name.toLocaleLowerCase().includes(query)));
   count.textContent = results.length;
   empty.hidden = results.length !== 0;
   grid.replaceChildren(...results.map(gameCard));
