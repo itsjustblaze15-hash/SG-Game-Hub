@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M5 &amp; Mercedes-AMG G 63</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M5, Mercedes-AMG G 63 &amp; Lexus ES 300h</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--orange:#ff5c23;--edge:clamp(18px,3.3vw,68px);--glass:rgba(16,20,24,.7);--muted:#c0c7cc;color-scheme:dark}
@@ -127,18 +127,80 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
  #menu button,#cars button{white-space:nowrap}
  header .brand svg{width:34px}#chooser button,#cars button{padding:0 6px}
 }
+#hero:not(.choosing) #racePick{display:none}
+#racePick{display:flex;align-items:center;gap:10px}
+#rival{font:600 14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:white;background:#171c20e6;border:1px solid #fff3;border-radius:7px;padding:0 11px;height:46px;cursor:pointer}
+#duel{margin-bottom:6px;color:#fff;font-size:13px;font-weight:650;text-shadow:0 1px 4px #000}
+#matchup{color:#ff996f}
+#records td:nth-child(2){color:inherit;font-weight:400}
+#records .current{color:#ff885c!important;font-weight:650!important}
+@media(max-width:980px),(max-height:540px){
+ #rival{height:38px;font-size:12px;padding:0 6px}
+ #chooser button,#cars button{padding:0 9px}
+ #hero.choosing .desc{display:none}
+ #dash.hybrid .inputs{display:flex;gap:4px;margin-top:6px}
+ #dash.hybrid .k{letter-spacing:.65px}
+}
+@media(max-width:680px){
+ #chooser{flex-wrap:wrap;justify-content:center}
+ #cars{justify-content:center}
+ #chooser button,#cars button{font-size:11px;padding:0 6px}
+ #racePick{gap:6px}#rival,#choose{flex:1;min-width:0;font-size:12px}
+ #choose{gap:5px;padding:0 7px}
+ #records td,#records th{font-size:10px;letter-spacing:0}
+ #data td{font-size:11px}
+ #comparebar span{min-width:125px}#comparebar button{padding:0 9px}
+}
+@media(max-width:500px){
+ #cars{width:100%}#cars button{flex:auto}
+ #chooser{gap:4px}#chooser #rotate,#chooser #back{height:30px}
+ #hero.choosing{gap:11px}
+ #dash .run{display:block;position:absolute;right:0;bottom:158px}
+ #dash #switcher{top:0;right:0}
+ #dash .time{font-size:25px}
+ #dash .run .row{margin-top:2px}
+ #dash .run strong{font-size:13px}
+ #touchDrive button{padding:0 7px}
+}
+@media(max-height:540px) and (max-width:800px){
+ .touchTools{left:44%}
+ #touchDrive button{padding:0 6px;min-width:34px;font-size:12px}
+}
+@media(max-width:500px) and (orientation:portrait){
+ #dash{bottom:calc(206px + env(safe-area-inset-bottom))}
+ #dash .run{bottom:20px}
+ #dash #switcher{top:-42px}
+ .touchTools{bottom:calc(111px + env(safe-area-inset-bottom))}
+ .touchLeft,.touchRight{gap:4px}
+}
+@media(max-width:380px){#dash{zoom:.69}}
+#raceSize,#racePanel select{font:600 13px system-ui;color:white;background:#15181ed9;border:1px solid #ffffff30;border-radius:7px;height:39px;padding:0 8px}
+#racePanel{position:absolute;top:12%;left:50%;transform:translateX(-50%);background:#101923e8;padding:6px;border-radius:10px;text-align:center;max-width:92vw;font-weight:600;pointer-events:auto}
+#racePanel button{height:38px;margin-left:5px;background:var(--orange);color:#130c08}
+#racePanel [role=status]:not(:empty){margin:6px 12px}
+@media(max-height:540px),(max-width:850px){
+ #racePanel{top:54px;font-size:11px;padding:3px}
+ #racePanel button,#racePanel select,#raceSize{height:32px;font-size:11px}
+ #hero .right .buttons{flex-flow:row wrap;gap:5px}
+ #hero .right .buttons button{padding:0 8px;height:36px}
+ #hero .right .hint{display:none}
+}
+@media(max-width:630px){#hero:not(.choosing){display:block}#hero .right .buttons{justify-content:flex-start}#hero:not(.choosing) #modelName{font-size:23px}}
+@media(max-height:540px) and (min-width:700px){
+ header .brand::after{content:"003.2";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
+}
 </style></head><body>
 <div id="touchDrive" class="inactive">
 <div class="touchLeft"><button data-hold="a" aria-label="Steer left">◀</button><button data-hold="d" aria-label="Steer right">▶</button></div>
 <div class="touchRight"><button data-hold="s" class="brake">Brake</button><button data-hold="w" class="gas">Gas</button><button data-hold="launch,w" class="gas" aria-label="Hold to launch">Launch</button></div>
-<div class="touchTools"><button data-action="reset">Reset</button><button data-action="camera">View</button><button data-action="down">− Gear</button><button data-action="up">+ Gear</button><button data-action="zoomIn" aria-label="Zoom in">+</button><button data-action="zoomOut" aria-label="Zoom out">−</button></div>
+<div class="touchTools"><button data-action="reset">Reset</button><button data-action="camera">View</button><button id="eco" data-hold="gentle" hidden>Eco</button><button data-action="down">− Gear</button><button data-action="up">+ Gear</button><button data-action="zoomIn" aria-label="Zoom in">+</button><button data-action="zoomOut" aria-label="Zoom out">−</button></div>
 </div>
 <div id="boot"  class="k">SG  &nbsp; / &nbsp; Preparing garage</div>
 <div id="overlay">
 <img id="reference" hidden alt="Your local vehicle reference">
 <header><div class="brand">
 <svg viewBox="0 0 95 39" fill="white" aria-label="SG"><g transform="skewX(-15) translate(11 1)"><path d="M40 0H9L0 8V19L6 23H28V28H0V37H32L40 30V18L34 14H12V9H40Z"/><path d="M84 0H53L44 8V31L50 37H84V14H64V22H73V28H56V9H84Z"/></g></svg>
-<div class="divider"></div><div><b>Drag Racing &nbsp; 002</b><span id="mode">Exterior inspection</span></div></div>
+<div class="divider"></div><div><b>Drag Racing &nbsp; 003.2</b><span id="mode">Exterior inspection</span></div></div>
 <div id="chooser" hidden><div id="cars"></div><button id="rotate">Pause orbit</button><button id="back" aria-label="Cancel selection">✕</button></div>
 <div class="buttons" id="menu">
 <button id="vehicles" title="Vehicles (G)">Vehicles</button>
@@ -149,8 +211,8 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <button id="help"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></svg>Controls</button>
 </div></header>
 <div id="hero"><div><div class="k tag" id="modelCode">2027 &nbsp; / &nbsp; G90</div><h1 id="modelName">BMW M5</h1><div class="desc" id="summary">4.4 L twin-turbo V8 hybrid<i>/</i>717 hp<i>/</i>M xDrive</div></div>
-<div id="stats"></div><button id="choose" class="primary">Select Vehicle <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-<div class="right"><div class="buttons"><button id="pad">Inspection pad</button><button id="drive" class="primary">Enter track <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div id="stats"></div><div id="racePick"><select id="rival" aria-label="Race opponent"></select><button id="choose" class="primary">Select Vehicle <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div class="right"><div class="buttons"><select id="raceSize" aria-label="Number of cars"><option value="2">2 cars</option><option value="3">3 cars</option><option value="4">4 cars</option><option value="5">5 cars</option></select><button id="raceFromGarage">Race · ½ mile</button><button id="pad">Inspection pad</button><button id="drive" class="primary">Enter track <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
 <div class="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; <kbd>W</kbd> Drive</div></div></div>
 <div id="dash" hidden><div class="cluster"><div class="row spread k"><span id="power">M Hybrid</span><span id="spin"></span></div>
 <div class="row"><span id="speed" class="speed">0</span><span class="k">MPH</span><span class="gear" id="gear">D1</span></div>
@@ -158,7 +220,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <div class="row spread k"><span id="rpm"></span><span id="assist"></span></div>
 <div class="inputs row"><span class="small" id="throttle"></span><div class="bar"><i id="gas"></i></div><span class="small" id="battery"></span><div class="bar"><i id="pack"></i></div></div></div>
 <div id="switcher"><button id="cameraBtn"></button><div class="hint" id="launchHint"></div></div>
-<div class="run right"><div class="k" id="status">Elapsed time</div><div id="time" class="time">0.000</div>
+<div class="run right"><div id="duel" hidden></div><div class="k" id="status">Elapsed time</div><div id="time" class="time">0.000</div>
 <div class="row spread"><span class="small">Distance</span><strong id="distance"></strong></div><div class="bar" id="progress"><i id="progressBar"></i></div>
 <div class="row spread"><span class="small" id="gate"></span><strong id="split"></strong></div></div></div>
 <div id="count" hidden></div><div id="toast" hidden></div>
@@ -169,15 +231,16 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <div class="top"><div><div class="tag k">SG &nbsp; / &nbsp; Test paused</div><h2 id="title">Controls</h2></div><button id="close" class="icon" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
 <section id="instructions"><div class="grid" id="keys"></div>
 <div class="settings"><button id="auto"></button><button id="dsc"></button><button id="limit"></button><button id="ev"></button></div><div class="settings"><button id="headlights">Headlights</button><button id="hazards">Hazards</button><button id="leftTurn">Signal left</button><button id="rightTurn">Signal right</button></div>
-<p>For launch control, reset at the line with the engine on and hold <b>Shift + W</b> through three ambers. Keep W down on green. Hold S to brake, then release and press again for reverse.</p>
-<p>Drag anywhere on the car to orbit. Scroll to zoom. Shift-drag to pan. Double-click to recenter. The pad is free drive. Reset with R to start a timed run.</p></section>
+<p>Reset at the line and hold <b>Shift + W</b> through three ambers. Keep W down on green. Hold S to brake, then release and press again for reverse.</p>
+<p id="ecoHelp" hidden>Hold J or Eco for light throttle. The hybrid chooses EV operation automatically. Shift + W or Launch stages the start without revving the engine. D is continuous drive.</p><p>The half-mile Race button starts a three-second countdown with two to five cars. Hold Gas or W through GO. Choose a rival in Vehicles for a timed quarter and half mile in the next lane. Cars can pass through each other.</p><p>Drag anywhere on the car to orbit. Scroll to zoom. Shift-drag to pan. Double-click to recenter. The pad is free drive. Reset with R to start a timed run.</p></section>
 <section id="report" hidden><table><thead><tr><th>Measurement</th><th>Simulation</th><th>Reference</th></tr></thead><tbody id="data"></tbody></table>
-<p id="rollout"></p>
-<p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
+<p id="matchup" hidden></p><p id="rollout"></p>
+<p id="sourceES"><a href="https://www.lexus.com/content/dam/lexus/documents/brochures/models/2024/MY24-Lexus-ES-ESh-Brochure.pdf#page=23" target="_blank" rel="noopener">Lexus</a> estimates 8.1 s to 60 mph. The 112 mph limit is from <a href="https://www.kbb.com/lexus/es/2024/es-300h-sedan-4d/" target="_blank" rel="noopener">KBB</a>. Other comparisons use <a href="https://www.caranddriver.com/reviews/a22560932/2019-lexus-es300h-hybrid-test-review/" target="_blank" rel="noopener">Car and Driver’s 2019 ES 300h Ultra Luxury test</a>. That car was heavier and used a different battery. CSV includes the first five minutes of hybrid telemetry.</p><p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
 <div class="settings"><button id="export">Save results · CSV</button><button id="again">Reset to start</button></div><table id="records"></table><p>Best individual measurements on this device, across all runs and settings. Times include the first foot.</p></section>
-<section id="compareHelp" hidden><p>Select the <span id="whichPics"></span> screenshots together from your Desktop. The test matches their filenames to the corresponding 3D views. Use the arrows to check the silhouette, lights and wheels side by side.</p><p>Images stay on this device and are used only for this session. Camera alignment is approximate.</p><div class="settings"><button id="load">Choose screenshots</button><button id="noPics">View angles only</button></div></section>
+<section id="compareHelp" hidden><p>Select the <span id="whichPics"></span> images together from your device. The test matches their filenames to the corresponding 3D views. Use the arrows to check the silhouette, lights and wheels side by side.</p><p>Images stay on this device and are used only for this session. Camera alignment is approximate.</p><div class="settings"><button id="load">Choose images</button><button id="noPics">View angles only</button></div></section>
 </article></div>
 
+<script src="esBody-003-2.js"></script>
 <script>const THREE={};(function(exports){
 /**
  * @license
@@ -77683,17 +77746,18 @@ class Vehicle {
   }
   reset(pad=false){
     Object.assign(this,{x:pad?-22:0,z:0,yaw:0,yawRate:0,v:0,lat:0,ax:0,ay:0,steer:0,
-      throttle:0,brake:0,boost:0,soc:1,gear:1,shift:0,rpm:this.ev?0:this.p.idle,tree:0,hold:false,
+      throttle:0,brake:0,boost:0,soc:this.p.initialCharge??1,electric:!!this.p.transaxle,engine:false,regen:0,charging:0,discharge:0,gear:1,shift:0,rpm:this.ev?0:this.p.idle,tree:0,hold:false,
       slip:0,spin:[0,0],rotation:[0,0],pitch:0,pitchRate:0,roll:0,load:0,assist:0,
       meter:new Meter(),blockRev:false,change:0,pad,impact:false,launch:false})
   }
   shiftBy(dir){
     const p=this.p,n=this.gear+dir
-    if(this.shift>0||this.gear===0||n<1||n>=p.ratios.length||Math.abs(this.v)*p.ratios[n]*p.final*60/(tau*p.radius)>p.redline)return false
+    if(p.transaxle||this.shift>0||this.gear===0||n<1||n>=p.ratios.length||Math.abs(this.v)*p.ratios[n]*p.final*60/(tau*p.radius)>p.redline)return false
     this.gear=n;this.shift=p.tune.shift;this.change++;return true
   }
   step(k,h){
     const p=this.p,t=p.tune,m=p.mass,v=this.v,u=Math.abs(v),z0=this.z
+    if(p.transaxle&&k.gentle)k={...k,w:true}
     const approach=(a,b,r)=>lerp(a,b,1-Math.exp(-h*r))
     if(!k.s)this.blockRev=false
     if(k.s&&v>.01)this.blockRev=true
@@ -77709,29 +77773,34 @@ class Vehicle {
     const braking=!!(reverse?k.w:k.s)
     this.brake=approach(this.brake,braking?1:0,42)
     const cmd=(reverse?k.s:k.w)&&!braking&&!k.space?1:0
-    this.throttle=approach(this.throttle,cmd,cmd?10:24)
-    this.shift=Math.max(0,this.shift-h)
-    const ratio=()=>Math.abs(p.ratios[this.gear])*p.final
-    let shaft=u/p.radius*ratio()*60/tau
-    if(this.auto&&!reverse){
-      if(shaft>(this.ev?5500:cmd?(t.shiftAt??6740):4750))this.shiftBy(1)
-      else if(this.gear>1&&(shaft<(cmd?(t.kick??3550):1450)||u<2))this.shiftBy(-1)
+    this.throttle=approach(this.throttle,cmd*(p.transaxle&&k.gentle?.23:1),p.transaxle?(cmd?6:11):(cmd?10:24))
+    let drive,combined,ice
+    if(p.transaxle){
+      drive=p.transaxle(this,h,u,braking,reverse)
+    }else{
+      this.shift=Math.max(0,this.shift-h)
+      const ratio=()=>Math.abs(p.ratios[this.gear])*p.final
+      let shaft=u/p.radius*ratio()*60/tau
+      if(this.auto&&!reverse){
+        if(shaft>(this.ev?5500:cmd?(t.shiftAt??6740):4750))this.shiftBy(1)
+        else if(this.gear>1&&(shaft<(cmd?(t.kick??3550):1450)||u<2))this.shiftBy(-1)
+      }
+      shaft=u/p.radius*ratio()*60/tau
+      const electric=this.ev&&!p.mild&&this.soc>.025
+      const clutch=electric?0:p.idle+this.throttle*(this.launch?2400:1450)/Math.sqrt(Math.max(this.gear,1))
+      const target=Math.max(clutch,shaft*(1+Math.min(.19,this.slip)))
+      this.rpm=approach(this.rpm,Math.min(p.redline,target),this.shift?30:23)
+      this.boost=approach(this.boost,electric?0:this.throttle*clamp((this.rpm-750)/1000),cmd?(t.spool??5.8):9)
+      const omega=Math.max(1,this.rpm*tau/60);ice=electric?0:Math.min(table(p.curve,this.rpm),p.v8KW*1000/omega)*(.53+.47*this.boost)
+      const em=Math.min(p.motorNm,p.motorKW*1000/omega)*clamp(this.soc/.035)*(p.mild?clamp((5100-this.rpm)/1800+1-this.boost):1)
+      combined=Math.min(ice+em,p.nm,p.kw*1000/omega)
+      const limit=(reverse?18:electric?p.evLimit:p.limits[+this.extended])/mph
+      const cut=clamp((limit-u)*9)*clamp((p.redline-shaft)/130)* (this.shift>0?.22:1)
+      this.load=this.throttle*cut
+      drive=combined*ratio()*t.eff*this.load/p.radius
+      if(this.hold||k.space||braking)drive=0
+      if(!this.launch&&!electric&&u<6)drive*=.45+.55*clamp(this.boost+u/6)
     }
-    shaft=u/p.radius*ratio()*60/tau
-    const electric=this.ev&&!p.mild&&this.soc>.025
-    const clutch=electric?0:p.idle+this.throttle*(this.launch?2400:1450)/Math.sqrt(Math.max(this.gear,1))
-    const target=Math.max(clutch,shaft*(1+Math.min(.19,this.slip)))
-    this.rpm=approach(this.rpm,Math.min(p.redline,target),this.shift?30:23)
-    this.boost=approach(this.boost,electric?0:this.throttle*clamp((this.rpm-750)/1000),cmd?(t.spool??5.8):9)
-    const omega=Math.max(1,this.rpm*tau/60),ice=electric?0:Math.min(table(p.curve,this.rpm),p.v8KW*1000/omega)*(.53+.47*this.boost)
-    const em=Math.min(p.motorNm,p.motorKW*1000/omega)*clamp(this.soc/.035)*(p.mild?clamp((5100-this.rpm)/1800+1-this.boost):1)
-    const combined=Math.min(ice+em,p.nm,p.kw*1000/omega)
-    const limit=(reverse?18:electric?p.evLimit:p.limits[+this.extended])/mph
-    const cut=clamp((limit-u)*9)*clamp((p.redline-shaft)/130)* (this.shift>0?.22:1)
-    this.load=this.throttle*cut
-    let drive=combined*ratio()*t.eff*this.load/p.radius
-    if(this.hold||k.space||braking)drive=0
-    if(!this.launch&&!electric&&u<6)drive*=.45+.55*clamp(this.boost+u/6)
     const road=Math.abs(this.x)<14||this.z<18&&this.z>-18&&this.x>-35&&this.x<0
     const weight=m*9.81, front=clamp(p.front-this.ax*p.height/(9.81*p.base),.22,.82)
     const mu=road?t.mu:.53,capF=weight*front*mu,capR=weight*(1-front)*mu
@@ -77744,7 +77813,8 @@ class Vehicle {
     const availF=Math.sqrt(Math.max(0,capF**2-(fyF/lateral)**2)),availR=Math.sqrt(Math.max(0,capR**2-(fyR/lateral)**2))
     const split=p.split??clamp(front-.1*(1-clamp(drive/weight)),.18,.5)
     let f=drive*split,r=drive-f
-    if(this.dsc||this.launch){f=clamp(f,Math.min(availF,Math.max(0,drive-availR)),availF);r=Math.min(drive-f,availR)}
+    if(split===1){if(this.dsc)f=Math.min(f,availF)}
+    else if(this.dsc||this.launch){f=clamp(f,Math.min(availF,Math.max(0,drive-availR)),availF);r=Math.min(drive-f,availR)}
     let grip=0
     for(let i=0;i<2;i++){
       const demand=i?r:f,avail=i?availR:availF
@@ -77774,10 +77844,13 @@ class Vehicle {
     if(this.impact){this.x-=dx;this.z-=dz;this.v=0;this.lat=this.yawRate=0;this.meter.end='Track limit'}
     this.pitchRate+=h*((t.stiffness??175)*((t.pitch??.0037)*this.ax-this.pitch)-(t.damping??19)*this.pitchRate)
     this.pitch+=h*this.pitchRate;this.roll=approach(this.roll,(t.roll??.0042)*this.ay,t.rollSpeed??8)
-    const use=combined?Math.max(0,combined-ice)/combined:0
-    this.assist=use*grip*u/t.eff/1000
-    const regen=Math.min(t.regen??75,(brakeForce*.45+coast)*u/1000)*.76
-    this.soc=clamp(this.soc+h*(regen-this.assist/.91)/(3600*p.pack))
+    if(p.transaxle)recover(this,h,u,grip,drive,brakeForce,coast,availF)
+    else{
+      const use=combined?Math.max(0,combined-ice)/combined:0
+      this.assist=use*grip*u/t.eff/1000
+      const regen=Math.min(t.regen??75,(brakeForce*.45+coast)*u/1000)*.76
+      this.soc=clamp(this.soc+h*(regen-this.assist/.91)/(3600*p.pack))
+    }
     this.meter.step(this,v,z0,this.impact?0:Math.hypot(dx,dz),h)
   }
 }
@@ -78865,14 +78938,14 @@ function mark(p,m,x,z,w,d,y=.006){
 for(let s of [-1,1]){
  mark(staticTrack,roadMark,s*11,-2500,.17,5180)
  mark(staticTrack,orange,s*11.36,-2500,.075,5180)
- mark(staticTrack,roadMark,s*3.85,-2500,.11,5180)
+ for(const divider of [2.2,6.6])mark(staticTrack,roadMark,s*divider,-2500,.13,5180)
  for(let j=0;j<22;j++)mark(staticTrack,rubberMark,s*(.83+(rng()-.5)*.38),-rng()*31,.05+rng()*.21,40+rng()*92,.005)
  for(let j=0;j<10;j++)mark(staticTrack,roadMark,s*(4.6+j*.62),9,.32,8)
  for(let i=0;i<26;i++){
   let seg=group(scene,0,0,-i*200)
   for(let j=0;j<20;j++){
    let z=-j*10
-   mark(seg,roadMark,s*7.65,z,.18,3.1)
+
    if(s===-1&&i===0&&j<2)continue
    box(seg,concrete,s*14.45,.365,z,.54,.73,9.97)
    box(seg,iron,s*14.43,.76,z,.49,.07,9.98)
@@ -78896,7 +78969,7 @@ for(let s of [-1,1]){
    label(staticTrack,i%3?ad:brand,s*14.161,.404,z,2.66,.67,-s*pi/2)
  }
  for(let [z,str] of stages){
-   let x=s*9.45
+   let x=s*12.15
    let board=signTexture(str,true)
    label(staticTrack,board,x,1.48,-z,3.6,.9,0)
    box(staticTrack,iron,x,1.48,-z-.046,3.64,.94,.08)
@@ -78904,7 +78977,7 @@ for(let s of [-1,1]){
    if(s==1)mark(staticTrack,z>1700?orange:roadMark,0,-z,22,.28)
  }
 }
-mark(staticTrack,white,0,-2.85,7.69,.25)
+mark(staticTrack,white,0,-2.85,22,.25)
 for(let i=0;i<14;i++)mark(staticTrack,orange,-3.58+i*.55,-3.17,.25,.11)
 for(let i=0;i<12;i++)mark(staticTrack,orange,0,-(4640+i*30),21,.53)
 const pit=group(scene,-22,0,0)
@@ -78938,7 +79011,7 @@ for(let i=-3;i<4;i++)cyl(tower,steel,i*.85,22,0,.054,3+3*rng(),8)
 batch(tower,false)
 const trees=[]
 for(let s of [-1,1]){
- let x=s*4.24,z=-7.25
+ let x=s*2.2,z=-7.25
  box(staticTrack,iron,x,1.47,z,.115,2.94,.12)
  box(staticTrack,ink,x,1.95,z,.49,2.09,.15)
  box(staticTrack,concrete,x,.11,z,.74,.22,.66)
@@ -79135,6 +79208,216 @@ class AMGSound {
 }
 
 
+// US ES 300h AXZH10. Engineering.md identifies MY22 carryovers and all tuning estimates.
+const ES300={
+ name:'Lexus ES 300h',mass:3730*.45359237,base:113*.0254,length:195.9*.0254,width:73.4*.0254,roof:56.9*.0254,
+ front:.58,height:.534,radius:.327,split:1,cdA:.28*2.27,
+ transaxle:powerSplit,final:3.389,motorReduction:3.04,ringShare:.72,
+ kw:160.32,iceKW:131.25,motorKW:88,motorNm:202,pack:259*4/1000,
+ initialCharge:.64,batteryKW:32.1,idle:0,redline:5900,limits:[112,112],
+ curve:[[0,0],[800,113],[1300,157],[2100,189],[3000,211],[3600,221],[5200,221],[5700,219.86],[5900,206]],
+ tune:{eff:.881,inertia:1.024,rolling:.0106,mu:.849,side:.81,steer:.526,response:6.2,falloff:.008,frontStiff:8.1,rearStiff:9.6,yaw:1.96,
+       pitch:.0068,stiffness:87,damping:12.4,roll:.0085,rollSpeed:5.4,regen:29,coast:.027}
+}
+// Approximate planetary power flow. Engine torque goes partly to the ring,
+// remaining engine power goes via MG1 and the DC bus to the traction motor.
+function powerSplit(s,h,u,braking,reverse){
+ const p=s.p,gas=s.hold||braking?0:s.throttle
+ const wheel=u/p.radius,mg=wheel*p.final*p.motorReduction
+ const charge=clamp((.44-s.soc)/.07),available=clamp((s.soc-.31)/.24)
+ const required=gas>.36||gas>.045&&u>10||u>26||charge>.1
+ if(required&&!reverse)s.engine=true
+ else if((gas<.31&&u<9||gas<.025&&u<23||reverse)&&s.soc>=.439)s.engine=false
+ if(reverse&&s.soc<.365)s.engine=true
+ const requested=reverse?1350:Math.max(1170+charge*530,gas*(3370+2330*clamp(u/17)),wheel*p.final*p.ringShare*60/tau)
+ const target=s.engine?Math.min(5700,requested):0
+ s.rpm=lerp(s.rpm,target,1-Math.exp(-h*(target>s.rpm?3.6:4.8)))
+ if(!s.engine&&s.rpm<95)s.rpm=0
+ s.electric=s.rpm===0
+ s.load=gas*clamp(((reverse?13:p.limits[0])/mph-u)*6)
+ const omega=s.rpm*tau/60
+ const torque=table(p.curve,s.rpm)*clamp((s.rpm-620)/740)
+ const ice=reverse?0:Math.min(p.iceKW*1000,torque*omega)*s.load
+ const ring=reverse?0:Math.min(torque*p.ringShare*p.final*s.load,ice/Math.max(wheel,.01))
+ const mg1=Math.max(0,ice-ring*wheel)*.92
+ const battery=Math.min(available*p.batteryKW*910*s.load,Math.max(0,p.kw*1000*s.load-ice))
+ const motor=Math.min(p.motorNm*s.load*(reverse?.56:1),Math.min(p.motorKW*1000,mg1+battery)/Math.max(.1,mg))
+ s.assist=motor*mg/1000
+ s.discharge=Math.max(0,s.assist-mg1/1000)/.91
+ s.charging=s.engine?Math.min(10*charge,Math.max(0,torque*omega/1000-ice/1000)*.73):0
+ return (ring+motor*p.final*p.motorReduction)*p.tune.eff/p.radius
+}
+function recover(s,h,u,grip,drive,brakeForce,coast,frontCapacity){
+ const p=s.p
+ const useful=drive>0?clamp(grip/drive):0
+ s.assist*=useful
+ const frontBrake=Math.min(frontCapacity,brakeForce*.66+coast)
+ s.regen=Math.min(p.tune.regen,frontBrake*u*.00077)*clamp(u/1.7)*clamp((.805-s.soc)/.05)
+ s.soc=clamp(s.soc+h*(s.regen+s.charging-s.discharge*useful)/(3600*p.pack))
+}
+
+
+// AXZH10. Distances in meters, nose along -Z. Crown, shoulder and DLO sampled
+// separately so the belt line can rise into the short deck without lifting the roof.
+function buildES(scene,p){
+ const root=group(scene),suspended=group(root,0,p.height),body=group(suspended,0,-p.height)
+ const paint=new T.MeshPhysicalMaterial({color:0x08090b,metalness:.37,roughness:.19,clearcoat:.91,clearcoatRoughness:.095,envMapIntensity:.84,side:T.DoubleSide})
+ const chrome=mat(0xd6d6d6,.95,.145),satin=mat(0x737579,.87,.213),black=mat(0x080809,.07,.7),
+   trim=mat(0x101013,.46,.21,{envMap:scene.environment,envMapIntensity:.65}),seam=mat(0x070708,.24,.58),tint=mat(0x2f2c2c,.15,.19,{emissive:0x151515,envMap:scene.environment,envMapIntensity:.5}),
+   smoked=mat(0x171820,.4,.138),lens=mat(0x252c36,.72,.11),reflector=mat(0x63060d,.24,.24),
+   red=mat(0x740313,.27,.17,{emissive:0xff0314}),drl=mat(0xe8efff,.25,.21,{emissive:0xc0e1ff,emissiveIntensity:1.2}),
+   lamp=mat(0x516071,.55,.104,{emissive:0xe7f2ff}),rev=mat(0x797879,.45,.21,{emissive:0xffffff}),
+   signal=[-1,1].map(()=>mat(0x714327,.34,.26,{emissive:0xff6000}))
+ const F=-1.519,R=F+p.base
+ // Blender-baked exterior. Preserve component materials for lights and paint.
+ const materials=[paint,black,trim,tint,smoked,seam,chrome,...signal,satin,lens,drl,lamp,reflector,red,rev]
+ for(let i=0;i<esPanels.length;i++){
+  const [points,faces]=esPanels[i],bin=atob(points),triangles=atob(faces)
+  const a=new Float32Array(bin.length/2)
+  for(let j=0;j<a.length;j++)a[j]=((bin.charCodeAt(j*2)|(bin.charCodeAt(j*2+1)<<8))<<16>>16)/12000
+  let idx=[],last=0
+  for(let j=0;j<triangles.length;){
+   let v=0,k=0,b
+   do{b=triangles.charCodeAt(j++);v|=(b&127)<<k;k+=7}while(b&128)
+   last+=(v>>>1)^-(v&1);idx.push(last)
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(a,3));g.setIndex(idx);g.computeVertexNormals()
+  const panel=mesh(body,g,materials[i]);if(panel.material===tint)panel.receiveShadow=false
+ }
+ function emblem(parent,x,y,z,w,rotation){
+  const holder=group(parent,x,y,z);holder.rotation.y=rotation
+  oval(holder,smoked,0,0,0,w,w*.732,.011,32)
+  line(holder,chrome,span(48,u=>[w*.98*Math.sin(tau*u),w*.715*Math.cos(tau*u),.01]),w*.07,true)
+  const path=[[.184,.691,-.058,.604],[-.259,.151,-.499,.099],[-.314,-.008,-.576,-.129],[-.28,-.122,-.541,-.268],[-.154,-.152,-.378,-.323],[.787,-.181,.63,-.365],[.86,-.27,.739,-.347]]
+  strip(holder,chrome,path,(u,v)=>[w*u,w*v,.014+.003*(1-u*u)])
+ }
+ const mark=texture(512,80,c=>{c.font='italic 800 76px Arial';c.fillStyle='#e3e4e5';c.scale(1.38,1);c.fillText('ES 300h',4,68)})
+ label(body,mark,.391,.691,2.426,.239,.035,-.045,true)
+ const wheels=[],rubber=mat(0x161516,.025,.78),dark=mat(0x333237,.55,.29),rotor=mat(0x454345,.53,.47)
+for(let s of [-1,1])for(let isRear of [false,true]){
+ let r=.334,w=.235,rim=.229
+ let pivot=group(root,s*.797,r-.002,isRear?R:F),spindle=group(pivot)
+ let fixed=group(pivot)
+ function lathe(m,profile,n=72){
+   grid(spindle,m,n,profile.length-1,(u,v)=>{
+     let [x,y]=profile[Math.round(v*(profile.length-1))]
+     return [s*x,y*Math.cos(tau*u),y*Math.sin(tau*u)]
+   })
+ }
+ let profile=[[-.47*w,rim],[-.5*w,rim+.033],[-.5*w,r-.026],[-.46*w,r-.008],[-.4*w,r-.001]]
+ for(let d of [-.28,-.09,.09,.28])profile.push([d*w-.004,r],[d*w-.003,r-.006],[d*w+.003,r-.006],[d*w+.004,r])
+ profile.push([.4*w,r-.001],[.46*w,r-.008],[.49*w,r-.023],[.5*w,r-.049],[.489*w,rim+.012],[.46*w,rim],[.45*w,rim-.005])
+ lathe(rubber,profile)
+ for(let j=0;j<60;j++)for(let sign of [-1,1]){
+   const a=tau*j/60
+   grid(spindle,black,3,1,(u,v)=>{
+    let rad=r+.00054-.009*u**5,ang=a+.026*u+.010*v
+    return [sign*w*lerp(.286,.46,u),rad*Math.cos(ang),rad*Math.sin(ang)]
+   })
+ }
+ lathe(black,[[-.47*w,rim],[.473*w,rim],[.484*w,rim-.008],[.46*w,rim-.018],[-.47*w,rim-.018]])
+ lathe(chrome,[[.482*w,rim-.002],[.485*w,rim-.006]])
+ for(let j=0;j<2;j++)lathe(rubber,[[.498*w,rim+.023+.013*j],[.504*w,rim+.025+.013*j],[.498*w,rim+.028+.013*j]])
+ const disc=isRear?.141:.152
+ cyl(spindle,rotor,s*.048,0,0,disc,.022,64,'x')
+ cyl(spindle,dark,s*.064,0,0,.078,.043,40,'x')
+ cyl(spindle,trim,s*.092,0,0,.053,.03,40,'x')
+ oval(fixed,satin,s*.052,0,disc*(isRear?-1:1),.03,.069,.031)
+ for(let j=0;j<10;j++){
+  const spoke=group(spindle);spoke.rotation.x=tau*j/10
+  for(let k of [-1,1]){
+   const facet=(y,z,d=0)=>[s*(.105+.011*Math.sin(y*12)+d),y,z*k]
+   const blade=[[.033,0,.043,.014],[.096,.006,.095,.026],[.15,.012,.15,.033],[.223,.023,.218,.044]]
+   strip(spoke,dark,blade,facet)
+   strip(spoke,chrome,blade.map(([a,b,c,d])=>[a,b,a,b+.006]),(a,b)=>facet(a,b,.0014))
+   for(const i of [0,2])grid(spoke,dark,3,1,(u,v)=>{
+    const row=blade[Math.round(u*3)]
+    return facet(row[i],row[i+1],-.026*v)
+   })
+  }
+  if(j%2){
+   cyl(spoke,black,s*.111,.043,0,.01,.008,12,'x')
+   cyl(spoke,satin,s*.115,.043,0,.006,.005,6,'x')
+  }
+ }
+ cyl(spindle,chrome,s*.11,0,0,.029,.008,32,'x')
+ emblem(spindle,s*.113,0,0,.021,s*pi/2)
+ batch(spindle);wheels.push({pivot,spindle,isRear})
+}
+const beams=[-1,1].map(s=>{
+ const beam=new T.SpotLight(0xe7f4ff,0,47,.32,.69,1.42)
+ suspended.add(beam);beam.position.set(s*.728,.64-p.height,-2.44)
+ suspended.add(beam.target);beam.target.position.set(s*2,-p.height,-15)
+ return beam
+})
+const blobs=texture(128,128,(c,w,h)=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'white');g.addColorStop(.35,'#ffffff85');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,w,h)})
+function shade(x,z,w,l,alpha){
+ let a=mesh(root,new T.PlaneGeometry(w,l),flat(0x080809,{map:blobs,opacity:alpha,transparent:true,depthWrite:false}),x,.009,z)
+ a.rotation.x=-pi/2;a.castShadow=a.receiveShadow=false
+}
+shade(0,0,3.74,7,.93);shade(0,0,3.15,6.5,.89)
+for(let wheel of wheels)shade(wheel.pivot.position.x,wheel.pivot.position.z,.72,1,.88)
+return {root,suspended,setPaint(value){paint.color.set(value)},update(s,k,time){
+ root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw
+ suspended.rotation.set(s.pitch,0,s.roll)
+ for(const w of wheels){w.spindle.rotation.x=-s.rotation[+w.isRear];w.pivot.rotation.y=w.isRear?0:-s.steer}
+ lamp.emissiveIntensity=k.lights?6:0
+ beams.forEach(b=>b.intensity=k.lights?438:0)
+ red.emissiveIntensity=s.brake>.08||s.hold||k.space?4:k.lights?.85:.115
+ rev.emissiveIntensity=s.gear===0?4:0
+ signal.forEach((m,i)=>{
+  let lit=(k.signal===2||k.signal===2*i-1)&&time%1<.52
+  m.emissiveIntensity=lit?5:0;m.color.set(lit?0xff7900:0x272326)
+ })
+}}
+}
+
+// Four-stroke I4, two combustion pulses per crank revolution.
+class HybridSound{
+ constructor(){this.enabled=true}
+ begin(){
+  if(!this.enabled)return
+  if(this.ctx){this.ctx.resume();return}
+  const c=this.ctx=new (window.AudioContext||window.webkitAudioContext)()
+  const gain=(dst,v=0)=>{let g=c.createGain();g.gain.value=v;g.connect(dst);return g}
+  const master=this.master=gain(c.destination,.45)
+  const sine=(dest,f)=>{
+   let o=c.createOscillator();o.frequency.value=f;o.connect(dest);o.start();return o
+  }
+  const filter=(type,f,q,dst)=>{
+   const node=c.createBiquadFilter();node.type=type;node.frequency.value=f;node.Q.value=q;node.connect(dst);return node
+  }
+  this.gas=gain(master)
+  this.air=filter('lowpass',500,.6,this.gas)
+  this.ice=sine(this.air,40)
+  this.ice.setPeriodicWave(c.createPeriodicWave(new Float32Array(12),Float32Array.of(0,1,.42,-.23,.28,-.21,.22,.09,.105,.11,-.07,.05)))
+  this.cam=sine(gain(this.air,.18),20)
+  this.motor=gain(master);this.drive=sine(this.motor,170)
+  this.road=gain(master);this.roll=filter('bandpass',500,.48,this.road)
+  const wave=c.createBuffer(1,c.sampleRate*3,c.sampleRate),a=wave.getChannelData(0)
+  for(let i=0;i<a.length;i++)a[i]=2*Math.random()-1
+  const n=c.createBufferSource();n.buffer=wave;n.loop=true;n.connect(this.roll)
+  n.connect(filter('bandpass',800,.84,gain(this.air,.16)));n.start()
+  const ready=gain(master,.026),ding=sine(ready,740)
+  ready.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.49);ding.stop(c.currentTime+.5)
+ }
+ mix(s,paused){
+  if(!this.ctx)return
+  const t=this.ctx.currentTime,u=Math.abs(s.v),f=Math.max(20,s.rpm/30)
+  const set=(param,v,r=.053)=>param.setTargetAtTime(v,t,r)
+  set(this.master.gain,paused||!this.enabled?0:.52,.025)
+  if(paused||!this.enabled)return
+  set(this.gas.gain,clamp((s.rpm-270)/690)*(.053+.19*s.load+.034*s.rpm/5700),.078)
+  set(this.ice.frequency,f);set(this.cam.frequency,f*.5)
+  set(this.air.frequency,290+f*2.4+680*s.load)
+  set(this.motor.gain,(.002*clamp(u)+.015*clamp((s.assist+s.regen)/34))/(1+u*.048))
+  set(this.drive.frequency,199+u*35)
+  set(this.roll.frequency,245+u*12)
+  set(this.road.gain,.22*clamp(u/51)**1.2+.19*clamp(s.slip))
+ }
+}
+
 const garage={
  g90:{spec:G90,model:buildM5,audio:MotorAudio,year:2027,code:'G90',paint:'#f6f6f4',key:'sg001.paint',
   hp:717,lbft:738,drive:'M xDrive',engine:'4.4 L twin-turbo V8 hybrid',power:'M Hybrid',brand:'BMW',
@@ -79155,6 +79438,16 @@ const garage={
   alignment(i,aspect){
    let r=i%3===0?27:14.4,fit=[2.89,4.42,5.28,5.49,5.43,4.38,2.56,4.29,5.42,5.47,5.38,4.37][i]
    return [i%3===0?.012:.079,r,2*Math.atan(Math.max(fit/aspect,2.41)/(2*r))/D,[.964,.962,.999,.949,.971,.97,.951,.96,.98,.94,1,.986][i],[0,-.049,-.01,.014,.035,.064,0,-.056,-.026,-.016,.016,.054][i]]
+  }
+ },
+ es:{spec:ES300,model:buildES,audio:HybridSound,year:2024,code:'AXZH10',paint:'#08090b',key:'sg001.paint.es',
+  hp:215,lbft:163,drive:'FWD',engine:'2.5 L I4 hybrid · eCVT',power:'Hybrid',brand:'Lexus',
+  refs:{60:8.1,100:20.2,qtr:16.3,trap:90,br70:189},bounds:[1.11,1.57,2.58],
+  views:[['fbe5e940','Front',180],['638693b6','Front right',147],['6f8dc9d4','Right',90],['47ae4daf','Rear right',33],['f29d110f','Rear',0],['56bc2655','Rear left',-33],['896c316d','Left',-90],['f31e2840','Front left',-147]],
+  cameras:(u,o)=>[[0,.225,7.32+u*.68,46+u*5,.86],[0,.071,5.92,43+u*4,.811],[-pi/2,.066,8.48,27,.71],[pi,.118,7.34,36,.74],[1.28+1.13*Math.sin(elapsed*.38),.114+.083*Math.sin(elapsed*.6),8.74,27,.73],[o.a,o.h,o.r,29,.709]],
+  alignment(i,aspect){
+   const r=i%2?7.25:i%4?13.7:17,fit=i%2?4.31:i%4?5.356:3.416
+   return [i%2?.02:i%4?.015:.008,r,2*Math.atan(Math.max(fit/aspect,2.14)/(2*r))/D,[.865,.64,.688,.642,.850,.642,.688,.646][i],[0,-.104,0,.104,0,-.104,0,.104][i]]
   }
  }
 }
@@ -79187,22 +79480,24 @@ function record(){
 }
 function describe(){
  const a=active,p=a.spec
- $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code
+ $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code+(p.transaxle?'   /   '+($('paintColor').value===a.paint?'Gloss black':$('paintColor').value):'')
  $('summary').innerHTML=a.engine+'<i>/</i>'+a.hp+' hp<i>/</i>'+a.drive
- $('sourceBMW').hidden=!!p.mild;$('sourceAMG').hidden=!p.mild
+ $('sourceES').hidden=!p.transaxle;$('sourceBMW').hidden=!!p.mild||!!p.transaxle;$('sourceAMG').hidden=!p.mild
  $('whichPics').textContent=views.length+' original '+p.name
- $('stats').innerHTML=[['Power',a.hp+' hp'],['Torque',a.lbft+' lb-ft'],['Curb weight',Math.round(p.mass/.45359237).toLocaleString('en-US')+' lb'],['0–60 mph',a.refs[60]+' s'],['¼ mile · C/D',a.refs.qtr+' s'],['Top speed',p.limits[+s.extended]+' mph'],['AWD',a.drive]].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
+ $('stats').innerHTML=[['Power',a.hp+' hp'],[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',Math.round(p.mass/.45359237).toLocaleString('en-US')+' lb'],['0–60 mph',a.refs[60]+' s'],[p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',a.refs.qtr+' s'],['Top speed',p.limits[+s.extended]+' mph'],p.transaxle?['FWD','eCVT']:['AWD',a.drive]].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
  for(const b of $('cars').children)b.setAttribute('aria-pressed',b.dataset.id===vehicleId)
 }
 function preview(id){
  car.root.visible=false;vehicleId=id;active=garage[id];s=new Vehicle(active.spec)
  car=active.instance??=active.model(scene,s.p);car.root.visible=true
  photos=active.photos??=new Map();views=active.views;index=3
- loadPaint();describe();labels()
+ loadPaint();raceOptions();describe();labels()
 }
 function openGarage(){
  if(selection||compare||paused)return
  record();clearKeys();heldPointers.clear();quiet=false;$('overlay').hidden=false
+ if(rival)rival.model.root.visible=false
+ $('rival').value=rival?.id||''
  selection={vehicleId,s,hero,cam,orbit,index,angle,elev,dist,fov,aim:aim.clone(),k}
  k={lights:false,signal:0};spinning=true;drag=null;hero=true;cam=5
  orbit={a:-2.28,h:.126,r:8.3,pan:V()};angle=orbit.a;elev=orbit.h;dist=orbit.r
@@ -79215,6 +79510,7 @@ function finishGarage(commit){
  if(commit){
   const enabled=motor.enabled
   if(prev.vehicleId!==vehicleId){if(motor.ctx)motor.ctx.close();motor=new active.audio();motor.enabled=enabled}
+  setRival($('rival').value)
   saveKey('sg001.selected',vehicleId);reset(false,true);motor.begin()
  }else{
   preview(prev.vehicleId)
@@ -79226,11 +79522,78 @@ function initGarage(){
  for(let id of fleet){
   let b=document.createElement('button');b.dataset.id=id;b.textContent=garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
  }
+ $('rival').onkeydown=e=>e.stopPropagation()
  install('vehicles',openGarage);install('choose',()=>finishGarage(true));install('back',()=>finishGarage(false))
  install('rotate',()=>{spinning=!spinning;labels()})
  loadPaint();describe();openGarage()
 }
 
+
+// The right lane runs the same fixed-step solver and timing gates.
+// Cars can cross lanes in free driving. The timing opponent has no collision body.
+let rival=null
+function raceOptions(){
+ const pick=$('rival'),previous=pick.value
+ pick.replaceChildren(new Option('Solo run',''))
+ for(const id of fleet)if(id!==vehicleId)pick.add(new Option('vs '+garage[id].spec.name,id))
+ if(previous&&previous!==vehicleId)pick.value=previous
+}
+function setRival(id){
+ if(!id){rival=null;return}
+ const entry=garage[id],model=entry.instance??=entry.model(scene,entry.spec)
+ const paint=readKey(entry.key)
+ model.setPaint(/^#[0-9a-f]{6}$/i.test(paint||'')?paint:entry.paint)
+ rival={id,model,state:new Vehicle(entry.spec),keys:{}}
+}
+function restage(){
+ if(!rival)return
+ rival.state.reset();rival.state.x=4.4;rival.keys={}
+ rival.model.root.visible=!s.pad&&!hero&&!compare&&!selection
+}
+function racingStep(h){
+ s.step(k,h)
+ sampleHybrid(h)
+ const m=s.meter
+ if(!rival||s.pad)return
+ const other=rival.state,keys=rival.keys
+ if(!m.live&&!s.launch){
+  if(other.launch)restage()
+  return
+ }
+ keys.launch=s.launch&&!other.meter.live
+ keys.w=other.z<960&&!m.end;keys.s=!keys.w&&other.v>.01
+ other.step(keys,h)
+}
+function raceResult(key){
+ const a=s.meter.gates[key],b=rival.state.meter.gates[key]
+ if(!a&&!b)return '—'
+ if(!b||!a)return (a?'You':'Rival')+' finished first'
+ return (a===b?'Tie':a<b?'Won by ':'Lost by ')+(a===b?'':Math.abs(b-a).toFixed(3)+' s')
+}
+function raceReport(){
+ const row=$('matchup');if(race){
+  row.hidden=false
+  row.textContent=race.rivals.map(o=>'Lane '+o.lane+' · '+o.state.p.name+' '+(o.state.meter.gates.half?.toFixed(3)??'—')+' s').join('  /  ')
+  return
+ }
+ row.hidden=!rival||s.pad
+ if(row.hidden)return
+ const other=rival.state
+ row.textContent='vs '+other.p.name+'   ·   '+[['¼','qtr'],['½','half']].map(([name,key])=>{
+  let time=other.meter.gates[key]
+  return name+' mile '+(time?time.toFixed(3)+' s':'—')+' ('+raceResult(key)+')'
+ }).join('   ·   ')
+}
+
+function sampleHybrid(h){
+ const m=s.meter
+ if(s.p.transaxle){
+  // 10 Hz. Keep up to five minutes, including braking and free drive.
+  if(!m.trace){m.trace=[];m.ticks=0}
+  if(m.ticks++%24===0&&m.trace.length<3000)
+   m.trace.push([(m.ticks-1)*h,Math.abs(s.v)*mph,s.rpm,s.throttle*100,s.soc*100,s.assist,s.regen,s.charging,+s.electric].map(n=>n.toFixed(3)))
+ }
+}
 
 const $=id=>document.getElementById(id)
 let k={lights:false,signal:0},elapsed=0,cam=5,hero=true,compare=false,index=3,paused=false,tipTimer=0,time0=performance.now(),remainder=0,quiet=false
@@ -79251,6 +79614,16 @@ function labels(){
  $('hero').classList.toggle('choosing',!!selection)
  $('rotate').textContent=spinning?'Pause orbit':'Auto orbit'
  $('ev').hidden=!s.p.evLimit
+ const cvt=!!s.p.transaxle
+ if(rival&&car!==rival.model)rival.model.root.visible=!race&&!s.pad&&!hero&&!compare&&!selection
+ $('dash').classList.toggle('hybrid',cvt)
+ $('eco').hidden=$('ecoHelp').hidden=!cvt
+ $('auto').hidden=$('limit').hidden=cvt
+ for(const button of touchDrive.querySelectorAll('[data-action=up],[data-action=down]'))button.hidden=cvt
+ for(const b of $('keys').children){
+  const key=b.querySelector('kbd').textContent
+  b.hidden=key==='J'?!cvt:['Q','M','V'].includes(key)&&cvt
+ }
  $('dash').hidden=hero||compare
  $('cameraBtn').innerHTML='<kbd>C</kbd> '+cameraNames[cam]
  $('mode').textContent=selection?'Choose vehicle':compare?'Reference comparison':hero?(s.pad?'Inspection pad':'Exterior inspection'):(s.pad?'Free drive':'Runway 01')+'   /   '+cameraNames[cam]
@@ -79266,9 +79639,10 @@ function setCam(id){
  if(cam===5){orbit={a:angle,h:elev,r:dist,pan:V()}}
  labels()
 }
-function clearKeys(){for(let key of ['a','d','w','s','space','launch'])k[key]=false}
+function clearKeys(){for(let key of ['a','d','w','s','space','launch','gentle'])k[key]=false}
 function reset(pad=false,inspect=false){
- record();clearKeys();clearTimeout(tipTimer);$('toast').hidden=true;s.reset(pad);hero=inspect;cam=inspect?5:0
+ endRace()
+ record();clearKeys();clearTimeout(tipTimer);$('toast').hidden=true;s.reset(pad);hero=inspect;restage();cam=inspect?5:0
  orbit={a:-2.23,h:.135,r:8.05,pan:V()};angle=inspect?orbit.a:0;elev=inspect?orbit.h:.22;dist=inspect?orbit.r:7.2
  fov=inspect?29:48;aim.set(0,inspect?active.cameras(0,orbit)[5][4]:1,0);labels()
 }
@@ -79300,6 +79674,7 @@ function endCompare(){
  resize();labels()
 }
 function toggle(name){
+ if(s.p.transaxle&&name!=='dsc'){showTip('Automatic hybrid · eCVT');return}
  if(name==='auto')s.auto=!s.auto
  if(name==='dsc')s.dsc=!s.dsc
  if(name==='limit')s.extended=!s.extended
@@ -79315,6 +79690,7 @@ function audioSwitch(){
  labels();showTip(motor.enabled?'Sound on':'Sound off')
 }
 function shiftBy(dir){
+ if(s.p.transaxle){showTip('eCVT · Continuous drive');return}
  if(s.auto)s.auto=false
  let ok=s.shiftBy(dir);labels()
  if(!ok)showTip('Manual · Gear held',.8)
@@ -79342,11 +79718,11 @@ $('photos').onchange=()=>{
  $('photos').value=''
  if(found)showCompare(views.findIndex(a=>photos.has(a[0])))
  else modal(null)
- showTip(found?photos.size+' of '+views.length+' photos matched':'Use the original screenshot filenames')
+ showTip(found?photos.size+' of '+views.length+' photos matched':'Use the original image filenames')
 }
 $('modal').onclick=e=>{if(e.target===$('modal'))modal(null)}
-$('keys').innerHTML=[['G','Vehicles'],['W','Accelerate'],['S','Brake / reverse'],['A D','Steer'],['Space','Handbrake'],['Shift W','Launch control'],['Q E','Down / upshift'],['M','Automatic / manual'],['V','Hybrid / electric'],['L','Headlights'],['Z X','Left / right signal'],['F','Hazard lights'],['T','Traction control'],['C','Cycle camera'],['I','Inspect on pad'],['R','Reset at line'],['B','Run results'],['P','Compare photos'],['N','Sound on / off'],['H','Show / hide HUD'],['Esc','Pause / resume']].map(([a,b])=>'<div class="slot">'+b+'<div>'+a.split(' ').map(x=>'<kbd>'+x+'</kbd>').join(' ')+'</div></div>').join('')
-const keyMap={KeyW:'w',KeyS:'s',KeyA:'a',KeyD:'d',Space:'space',ShiftLeft:'launch',ShiftRight:'launch'}
+$('keys').innerHTML=[['G','Vehicles'],['W','Accelerate'],['J','Light throttle · hybrid'],['S','Brake / reverse'],['A D','Steer'],['Space','Handbrake'],['Shift W','Stage and launch'],['Q E','Down / upshift'],['M','Automatic / manual'],['V','Hybrid / electric'],['L','Headlights'],['Z X','Left / right signal'],['F','Hazard lights'],['T','Traction control'],['C','Cycle camera'],['I','Inspect on pad'],['R','Reset at line'],['B','Run results'],['P','Compare photos'],['N','Sound on / off'],['H','Show / hide HUD'],['Esc','Pause / resume']].map(([a,b])=>'<div class="slot">'+b+'<div>'+a.split(' ').map(x=>'<kbd>'+x+'</kbd>').join(' ')+'</div></div>').join('')
+const keyMap={KeyJ:'gentle',KeyW:'w',KeyS:'s',KeyA:'a',KeyD:'d',Space:'space',ShiftLeft:'launch',ShiftRight:'launch'}
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
  let code=e.code
@@ -79368,7 +79744,7 @@ window.addEventListener('keydown',e=>{
  }
  if(keyMap[code]){
    k[keyMap[code]]=true
-   if(code==='KeyW'||code==='KeyS'){
+   if(code==='KeyW'||code==='KeyS'||code==='KeyJ'&&s.p.transaxle){
      k.launch=e.shiftKey
      if(hero)setCam(0)
      motor.begin()
@@ -79471,21 +79847,27 @@ function measurements(){
  let m=s.meter,g=m.gates
  return [['0–60 mph',60,'s'],['0–100 mph',100,'s'],['60–130 mph','roll','s'],['¼ mile','qtr','s'],['Trap speed','trap','mph'],['½ mile','half','s'],['1 mile','mile','s'],['Maximum speed','peak','mph'],['60–0 mph','br60','ft'],['70–0 mph','br70','ft']].map(([name,key,unit])=>{
   let peak=key==='peak',value=peak?s.p.limits[+s.extended]:active.refs[key]
-  let ref=value?(key===60||peak?active.brand:'C/D')+' · '+value+' '+unit+([100,'qtr'].includes(key)?'*':''):'—'
+  let ref=value?(key===60||peak?(peak&&s.p.transaxle?'KBB':active.brand):s.p.transaxle?'C/D ’19':'C/D')+' · '+value+' '+unit+(!s.p.transaxle&&[100,'qtr'].includes(key)?'*':''):'—'
   return [name,peak?m.max:g[key],unit,ref,key]
  })
 }
 function report(){
- record()
+ record();raceReport()
  $('title').textContent=s.p.name+' · Run results'
  let g=s.meter.gates
  const val=(v,u)=>v==null?'—':v.toFixed(u==='s'?3:1)+' '+u
  $('data').innerHTML=measurements().map(([title,v,unit,ref])=>'<tr><td>'+title+'</td><td>'+val(v,unit)+'</td><td>'+ref+'</td></tr>').join('')
- $('records').innerHTML='<tr><th>Personal bests</th>'+fleet.map(id=>'<th>'+garage[id].spec.name+'</th>').join('')+'</tr>'+measurements().map(([title,v,unit,ref,key])=>'<tr><td>'+title+'</td>'+fleet.map(id=>'<td>'+val(records[id][key],unit)+'</td>').join('')+'</tr>').join('')
+ $('records').innerHTML='<tr><th>Personal bests</th>'+fleet.map(id=>'<th>'+garage[id].spec.name+'</th>').join('')+'</tr>'+measurements().map(([title,v,unit,ref,key])=>'<tr><td>'+title+'</td>'+fleet.map(id=>'<td class="'+(id===vehicleId?'current':'')+'">'+val(records[id][key],unit)+'</td>').join('')+'</tr>').join('')
+ if(s.p.transaxle){$('rollout').textContent='Timing starts at first motion. Trap speed averages the last 66 ft.';return}
  $('rollout').textContent='* Simulation times start at first motion. Trap speed averages the last 66 ft. '+(g.foot?'Subtract '+g.foot.toFixed(3)+' s for one-foot rollout. '+(g.qtr?'Adjusted quarter mile '+(g.qtr-g.foot).toFixed(3)+' s.':''):'Reset with R for a new pass.')
 }
 install('export',()=>{
  let data='Vehicle,Metric,Simulation,Unit,Reference\r\n'+measurements().map(([title,v,unit,ref])=>[s.p.name,title,v?.toFixed(4),unit,ref].join(',')).join('\r\n')
+ if(!race&&rival&&!s.pad)for(const key of ['qtr','half']){
+   const time=rival.state.meter.gates[key]
+   if(time)data+='\r\n'+[rival.state.p.name,key,time.toFixed(4),'s','Opponent'].join(',')
+ }
+ if(s.p.transaxle)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Throttle %,Charge %,Motor kW,Regen kW,Engine charging kW,EV\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='SG-'+vehicleId+'-run.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 })
 let lastMilestone=0
@@ -79494,19 +79876,26 @@ function hud(){
  let m=s.meter,g=m.gates
  function set(id,v){let a=$(id);if(a.textContent!==String(v))a.textContent=v}
  function scale(id,v){$(id).style.transform='scaleX('+clamp(v)+')'}
- set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?(s.auto?'D':'M')+s.gear:'R')
+ set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?s.p.transaxle?'D':(s.auto?'D':'M')+s.gear:'R')
  set('rpm',Math.round(s.ev?0:s.rpm).toLocaleString('en-US')+' RPM')
- set('power',s.ev?'Electric':active.power);set('assist',Math.round(s.assist)+' kW electric')
+ set('power',s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
+ set('assist',s.regen>.05?s.regen.toFixed(1)+' kW regen':s.charging>.1&&s.assist<.1?s.charging.toFixed(1)+' kW charge':Math.round(s.assist)+' kW electric')
+ $('assist').style.color=s.regen>.05?'#65e3b2':''
+ $('duel').hidden=!!race||!rival||s.pad
+ if(!race&&rival&&!s.pad){
+  const split=g.half?'half':g.qtr?'qtr':null
+  set('duel',split?(g.half?'½ · ':'¼ · ')+raceResult(split):'vs '+rival.state.p.name)
+ }
  set('spin',s.slip>.075?'Wheelspin':k.space?'Handbrake':!s.dsc?'DSC off':'')
  scale('revs',s.ev?s.assist/s.p.motorKW:s.rpm/s.p.redline)
- $('revs').style.background=s.rpm>s.p.redline-650&&!s.ev?'#ff3020':'#ff6429'
+ $('revs').style.background=s.rpm>s.p.redline-650&&!s.ev&&!s.p.transaxle?'#ff3020':'#ff6429'
  scale('gas',s.throttle);scale('pack',s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
  set('time',m.time.toFixed(3)+' s');set('distance',Math.round((s.pad||!m.live?m.odometer:m.dist)*ft).toLocaleString('en-US')+' ft')
- set('status',m.end||(s.pad?'Free drive':s.hold?'Launch control':!m.live?'Staged':'Elapsed time'))
+ set('status',m.end||(s.pad?'Free drive':s.hold?(s.p.transaxle?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
  let info=g.mile?['1 mi',g.mile,5100]:g.half?['½ mi',g.half,1609.344]:g.qtr?['¼ mi',g.qtr,804.672]:g[100]?['0–100',g[100],402.336]:g[60]?['0–60',g[60],402.336]:['Peak',0,402.336]
  set('gate',info[0]);set('split',info[1]?info[1].toFixed(3)+' s':Math.round(m.max)+' mph')
  scale('progressBar',s.z/info[2])
- const msg=s.pad?'R to stage':s.impact?'Track limit  ·  R to reset':s.z>4500&&s.v>1?'BRAKE   /   HOLD S':!m.live&&!s.ev?'Hold Shift + W to launch':'B  Results   ·   R  Reset'
+ const msg=s.pad?'R to stage':s.impact?'Track limit  ·  R to reset':s.z>4500&&s.v>1?'BRAKE   /   HOLD S':!m.live&&!s.ev?(s.p.transaxle?'Shift + W to stage   ·   J for light throttle':'Hold Shift + W to launch'):'B  Results   ·   R  Reset'
  set('launchHint',msg)
  $('count').hidden=!s.tree||s.tree>2.35
  if(!$('count').hidden)$('count').innerHTML=s.hold?[0,.5,1].map(n=>'<i class="'+(s.tree>=n?'lit':'')+'"></i>').join(''):'GO'
@@ -79518,8 +79907,9 @@ function frame(now){
  const dt=Math.min(.15,(now-time0)/1000);time0=now
  if(!paused&&!compare&&!selection){
   elapsed+=dt;remainder+=dt
-  while(remainder>=1/240){s.step(k,1/240);remainder-=1/240}
+  while(remainder>=1/240){raceTick(1/240);remainder-=1/240}
  }
+ updateRacePanel()
  motor.mix(s,paused||compare||!!selection)
  if(!selection&&s.meter.live){
   const m=s.meter,count=Object.keys(m.gates).length
@@ -79527,7 +79917,7 @@ function frame(now){
  }
  if(!paused){
   for(let fan of wind)fan.rotation.z+=dt*.44
-  car.update(s,k,elapsed);stageLights(s);cameraStep(dt)
+  car.update(s,k,elapsed);if(rival&&rival.model.root.visible&&!selection)rival.model.update(rival.state,rival.keys,elapsed);stageLights(s);cameraStep(dt)
   if(elapsed-lastHud>=1/90||hero||compare){hud();lastHud=elapsed}
   renderer.render(scene,camera)
   if(dt>.028&&density>1)slow++;else slow=Math.max(0,slow-1)
@@ -79548,7 +79938,7 @@ function frame(now){
 const paintPicker=$('paintColor')
 paintPicker.addEventListener('input',()=>{
  car.setPaint(paintPicker.value)
- saveKey(active.key,paintPicker.value)
+ saveKey(active.key,paintPicker.value);describe()
 })
 paintPicker.addEventListener('keydown',e=>e.stopPropagation())
 
@@ -79565,7 +79955,7 @@ touchObserver.observe($('comparebar'),{attributes:true,attributeFilter:['hidden'
 touchObserver.observe($('overlay'),{attributes:true,attributeFilter:['hidden']})
 function releaseTouch(id){
  heldPointers.delete(id)
- for(const key of ['w','s','a','d','launch'])k[key]=[...heldPointers.values()].some(keys=>keys.includes(key))
+ for(const key of ['w','s','a','d','launch','gentle'])k[key]=[...heldPointers.values()].some(keys=>keys.includes(key))
  if(!k.s)s.blockRev=false
 }
 for(const button of touchDrive.querySelectorAll('[data-hold]')){
@@ -79593,6 +79983,171 @@ window.addEventListener('pagehide',()=>{if(!selection)record()})
 for(let [id,key] of [['headlights','KeyL'],['hazards','KeyF'],['leftTurn','KeyZ'],['rightTurn','KeyX']]){
  install(id,()=>{modal(null);window.dispatchEvent(new KeyboardEvent('keydown',{code:key}))})
 }
+// Half-mile head-to-head racing.
+let race=null;
+const racePanel=document.createElement('div');
+racePanel.id='racePanel';
+const raceText=document.createElement('div');raceText.setAttribute('role','status');raceText.setAttribute('aria-live','polite');
+const raceButton=document.createElement('button');raceButton.textContent='Race · ½ mile';racePanel.append(raceText,raceButton);$('overlay').append(racePanel);
+const raceDistance=804.672;
+const standings=document.createElement('section');
+standings.hidden=true;
+standings.setAttribute('aria-label','Race results');
+standings.style.cssText='position:fixed;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92vw);max-height:90vh;overflow:auto;background:#101923;color:white;padding:16px;border:1px solid #ff6429;border-radius:12px;font:15px system-ui';
+standings.innerHTML='<h2></h2><img alt="Winning car"><table style="width:100%;text-align:left;font-size:13px"><thead><tr><th>Place</th><th>Car</th><th>Time</th><th>Top speed</th></tr></thead><tbody></tbody></table><p></p><button>Back to garage</button>';
+const winnerPhoto=standings.querySelector('img');
+winnerPhoto.style.cssText='width:100%;height:min(28vh,220px);object-fit:cover;border-radius:8px;margin-bottom:10px';
+document.body.append(standings);
+standings.querySelector('button').onclick=()=>reset(false,true);
+const finishCamera=new T.PerspectiveCamera(34,1,.1,3000);
+
+const rivalModels=new Map();
+const rivalInput={w:true};
+const rivalLanes=[4,2,5,1];
+const laneCenter=lane=>(lane-3)*4.4;
+const rivalColors=['#df5631','#407fcb','#edbf46','#5aae85'];
+const trackSize=$('raceSize').cloneNode(true);
+trackSize.removeAttribute('id');
+trackSize.onchange=()=>$('raceSize').value=trackSize.value;
+$('raceSize').onchange=()=>trackSize.value=$('raceSize').value;
+racePanel.insertBefore(trackSize,raceButton);
+const finish=new T.Group();scene.add(finish);finish.visible=false;
+for(let x=-11;x<11;x++)for(let z=0;z<4;z++){
+ const tile=new T.Mesh(new T.BoxGeometry(1,.025,.5),new T.MeshBasicMaterial({color:(x+z)%2?0xffffff:0x111111}));
+ tile.position.set(x+.5,.035,-raceDistance+z*.5-1);finish.add(tile);
+}
+function endRace(){
+ if(race)for(const rival of race.rivals)rival.model.root.visible=false;
+ race=null;
+ standings.hidden=true;
+ finish.visible=false;
+ raceButton.hidden=false;
+ raceButton.textContent='Race · ½ mile';
+ trackSize.hidden=false;
+ raceText.textContent='';
+}
+function startRace(){
+ if(selection||compare||paused)return;
+ reset();
+ const opponents=fleet.filter(id=>id!==vehicleId)
+ if(rival){
+  rival.model.root.visible=false
+  opponents.sort((a,b)=>Number(b===rival.id)-Number(a===rival.id))
+ }
+ const rivals=rivalLanes.slice(0,Number(trackSize.value)-1).map((lane,index)=>{
+  const id=[...opponents,vehicleId,opponents[0]][index];
+  const carSpec=garage[id];
+  const state=new Vehicle(carSpec.spec);
+  state.x=laneCenter(lane);
+  const key=id+':'+Number(index===3);
+  let model=rivalModels.get(key);
+  if(!model){
+   model=carSpec.model(scene,state.p);
+   model.setPaint(carSpec.spec.transaxle?carSpec.paint:rivalColors[index]);
+   rivalModels.set(key,model);
+  }
+  model.root.visible=true;
+  model.update(state,rivalInput,elapsed);
+  return {state,model,lane};
+ });
+ race={rivals,entries:[{state:s,model:car,lane:3,player:true},...rivals],count:720,time:0,done:false};
+ trackSize.hidden=true;
+ finish.visible=true;
+ raceButton.hidden=true;
+ raceText.textContent='3';
+ motor.begin();
+}
+raceButton.onclick=startRace;
+$('raceFromGarage').onclick=startRace;
+
+function stepRace(dt){
+ const r=race;
+ if(r.count>0){r.count--;return}
+ if(r.time===0){
+  if(k.w&&!k.s&&!k.space)s.throttle=1;
+  for(const rival of r.rivals)rival.state.throttle=1;
+ }
+ for(const entry of r.entries){
+  const state=entry.state;
+  const before=state.z;
+  const previousSpeed=state.v;
+  // Everyone keeps rolling after crossing, then brakes in the runoff.
+  const input=entry.time===undefined
+   ?(entry.player?{...k,a:false,d:false,launch:false}:rivalInput)
+   :{s:state.v>2&&r.time-entry.time>1.25};
+  state.step(input,dt);
+  if(entry.time!==undefined)continue;
+  if(before<raceDistance&&state.z>=raceDistance){
+   const fraction=(raceDistance-before)/(state.z-before);
+   entry.time=r.time+dt*fraction;
+   entry.top=Math.max(entry.top??0,lerp(previousSpeed,state.v,fraction));
+  }else entry.top=Math.max(entry.top??0,state.v);
+ }
+ r.time+=dt;
+ const finishers=r.entries.filter(entry=>entry.time!==undefined).sort((a,b)=>a.time-b.time);
+ if(!r.winner&&finishers.length){
+  r.winner=finishers[0];
+  raceText.textContent=entryName(r.winner)+' takes first';
+ }
+ if(r.winner&&r.time-r.winner.time>=2.5&&(finishers.length===r.entries.length||r.time-r.winner.time>=12)){
+  r.done=true;
+ }
+}
+function entryName(entry){
+ return entry.state.p.name+(entry.player?' (You)':' · Lane '+entry.lane);
+}
+function photographWinner(entry){
+ const position=entry.model.root.position;
+ finishCamera.position.copy(position).add(V(-6,2.6,-8));
+ finishCamera.lookAt(position.clone().add(V(0,.8,0)));
+ finishCamera.aspect=innerWidth/innerHeight;
+ finishCamera.updateProjectionMatrix();
+ renderer.setViewport(0,0,innerWidth,innerHeight);
+ renderer.render(scene,finishCamera);
+ winnerPhoto.src=renderer.domElement.toDataURL('image/jpeg',.85);
+}
+function showStandings(r){
+ const entries=[...r.entries].sort((a,b)=>(a.time??Infinity)-(b.time??Infinity));
+ standings.querySelector('h2').textContent='Winner · '+entryName(r.winner);
+ const body=standings.querySelector('tbody');
+ body.replaceChildren();
+ entries.forEach((entry,index)=>{
+  const row=body.insertRow();
+  for(const value of [entry.time===undefined?'—':String(index+1),entryName(entry),entry.time===undefined?'DNF':entry.time.toFixed(3)+' s',Math.round((entry.top??0)*mph)+' mph']){
+   row.insertCell().textContent=value;
+  }
+ });
+ r.returnAt=performance.now()+12000;
+ standings.hidden=false;
+}
+
+function raceTick(h){
+ if(!race){racingStep(h);return}
+ if(!race.done){stepRace(h);sampleHybrid(h)}
+}
+function updateRacePanel(){
+ racePanel.hidden=hero||!!selection||compare||paused||quiet||s.pad||(!race&&(s.meter.live||s.launch||Math.abs(s.v)>.1))
+ finish.visible=!!race&&!compare&&!selection
+ if(race)for(const other of race.rivals)other.model.root.visible=!compare&&!selection
+ if(!race||paused||compare||selection)return;
+ if(!race.winner){
+  const message=race.count>0?String(Math.ceil(race.count/240)):race.time<1.5?'GO!':'½ mile · '+Math.max(0,Math.ceil(raceDistance-s.z))+' m to finish';
+  if(raceText.textContent!==message)raceText.textContent=message;
+ }
+ for(const rival of race.rivals)rival.model.update(rival.state,rivalInput,elapsed);
+ if(race.winner&&!race.photographed){
+  car.update(s,k,elapsed);
+  photographWinner(race.winner);
+  race.photographed=true;
+ }
+ if(race.done){
+  if(!race.returnAt)showStandings(race);
+  const left=Math.ceil((race.returnAt-performance.now())/1000);
+  if(left<=0)reset(false,true);
+  else standings.querySelector('p').textContent='Returning to garage in '+left+' s';
+ }
+}
+
 initGarage();labels();updateTouchState();frame(time0);$('boot').hidden=true
 
 </script>
