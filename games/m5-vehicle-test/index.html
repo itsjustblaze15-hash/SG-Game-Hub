@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M5, Mercedes-AMG G 63, Lexus ES 300h &amp; CLS 63 AMG S</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M5, Mercedes-AMG G 63, Lexus ES 300h &amp; CLS 63 AMG S · EQE 350+ SUV</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--orange:#ff5c23;--edge:clamp(18px,3.3vw,68px);--glass:rgba(16,20,24,.7);--muted:#c0c7cc;color-scheme:dark}
@@ -187,7 +187,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 }
 @media(max-width:630px){#hero:not(.choosing){display:block}#hero .right .buttons{justify-content:flex-start}#hero:not(.choosing) #modelName{font-size:23px}}
 @media(max-height:540px) and (min-width:700px){
- header .brand::after{content:"004";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
+ header .brand::after{content:"005";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
 }
 </style><style>
 #program{font-size:12px} .settings{flex-wrap:wrap}
@@ -203,7 +203,22 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 #raceSetup button{min-height:44px;touch-action:manipulation}
 @media(max-height:500px){#raceSetup{padding:12px 16px;max-height:94dvh}#raceSetup select{min-height:36px}#raceSetup label{margin:5px 0}#raceSetup p{margin-bottom:6px}}
 </style>
-</head><body>
+<style>
+#hero.eqe h1{font-size:clamp(26px,3.7vw,61px)}
+#energy{margin-top:5px;color:#bfe6fc;font-size:12px;letter-spacing:.025em;white-space:nowrap}
+#records{font-size:clamp(9px,1.25vw,12px)}
+@media(max-width:1024px){
+ #cars button{padding-inline:5px;font-size:11px}
+ #hero.eqe h1{font-size:clamp(18px,3.05vw,31px)}
+ #energy{font-size:10px}
+ #hero.eqe .desc{display:block;font-size:11px}
+}
+@media(max-width:630px){
+ #cars button{font-size:clamp(8px,2.45vw,11px);padding-inline:2px}
+ #hero.eqe h1{font-size:5.2vw}
+ #hero.eqe .desc{font-size:10px}
+}
+</style></head><body>
 <div id="touchDrive" class="inactive">
 <div class="touchLeft"><button data-hold="a" aria-label="Steer left">◀</button><button data-hold="d" aria-label="Steer right">▶</button></div>
 <div class="touchRight"><button data-hold="s" class="brake">Brake</button><button data-hold="w" class="gas">Gas</button><button data-hold="launch,w" class="gas" aria-label="Hold to launch">Launch</button></div>
@@ -214,7 +229,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <img id="reference" hidden alt="Your local vehicle reference">
 <header><div class="brand">
 <svg viewBox="0 0 95 39" fill="white" aria-label="SG"><g transform="skewX(-15) translate(11 1)"><path d="M40 0H9L0 8V19L6 23H28V28H0V37H32L40 30V18L34 14H12V9H40Z"/><path d="M84 0H53L44 8V31L50 37H84V14H64V22H73V28H56V9H84Z"/></g></svg>
-<div class="divider"></div><div><b>Drag Racing &nbsp; 004</b><span id="mode">Exterior inspection</span></div></div>
+<div class="divider"></div><div><b>Drag Racing &nbsp; 005</b><span id="mode">Exterior inspection</span></div></div>
 <div id="chooser" hidden><div id="cars"></div><button id="rotate">Pause orbit</button><button id="back" aria-label="Cancel selection">✕</button></div>
 <div class="buttons" id="menu">
 <button id="vehicles" title="Vehicles (G)">Vehicles</button>
@@ -232,7 +247,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <div class="row"><span id="speed" class="speed">0</span><span class="k">MPH</span><span class="gear" id="gear">D1</span></div>
 <div class="bar" id="revbar"><i id="revs"></i></div>
 <div class="row spread k"><span id="rpm"></span><span id="assist"></span></div>
-<div class="inputs row"><span class="small" id="throttle"></span><div class="bar"><i id="gas"></i></div><span class="small" id="battery"></span><div class="bar"><i id="pack"></i></div></div></div>
+<div id="energy" hidden></div><div class="inputs row"><span class="small" id="throttle"></span><div class="bar"><i id="gas"></i></div><span class="small" id="battery"></span><div class="bar"><i id="pack"></i></div></div></div>
 <div id="switcher"><button id="cameraBtn"></button><div class="hint" id="launchHint"></div></div>
 <div class="run right"><div id="duel" hidden></div><div class="k" id="status">Elapsed time</div><div id="time" class="time">0.000</div>
 <div class="row spread"><span class="small">Distance</span><strong id="distance"></strong></div><div class="bar" id="progress"><i id="progressBar"></i></div>
@@ -256,10 +271,10 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <section id="instructions"><div class="grid" id="keys"></div>
 <div class="settings"><button id="auto"></button><button id="dsc"></button><button id="program" hidden></button><button id="limit"></button><button id="ev"></button></div><div class="settings"><button id="headlights">Headlights</button><button id="hazards">Hazards</button><button id="leftTurn">Signal left</button><button id="rightTurn">Signal right</button></div>
 <p>Reset at the line and hold <b>Shift + W</b> through three ambers. Keep W down on green. Hold S to brake, then release and press again for reverse.</p>
-<p id="programHelp" hidden>Y cycles Controlled Efficiency, Sport, Sport Plus and Manual. Hold Shift + W or Launch at the line for Race Start. Use Q and E to shift in Manual.</p><p id="ecoHelp" hidden>Hold J or Eco for light throttle. The hybrid chooses EV operation automatically. Shift + W or Launch stages the start without revving the engine. D is continuous drive.</p><p>The half-mile Race button lets you choose every opponent before the three-second countdown. Hold Gas or W through GO. Choose a rival in Vehicles for a timed quarter and half mile in the next lane. Cars can pass through each other.</p><p>Drag anywhere on the car to orbit. Scroll to zoom. Shift-drag to pan. Double-click to recenter. The pad is free drive. Reset with R to start a timed run.</p></section>
+<p hidden id="regenHelp">Q increases lift-off recovery and E reduces it. Y cycles D+ coast, D normal, D− strong and D Auto. Auto anticipates the end of the runway. Use J or Eco for light throttle. S blends regeneration and friction braking.</p><p id="programHelp"  hidden>Y cycles Controlled Efficiency, Sport, Sport Plus and Manual. Hold Shift + W or Launch at the line for Race Start. Use Q and E to shift in Manual.</p><p id="ecoHelp" hidden>Hold J or Eco for light throttle. The hybrid chooses EV operation automatically. Shift + W or Launch stages the start without revving the engine. D is continuous drive.</p><p>The half-mile Race button lets you choose every opponent before the three-second countdown. Hold Gas or W through GO. Choose a rival in Vehicles for a timed quarter and half mile in the next lane. Cars can pass through each other.</p><p>Drag anywhere on the car to orbit. Scroll to zoom. Shift-drag to pan. Double-click to recenter. The pad is free drive. Reset with R to start a timed run.</p></section>
 <section id="report" hidden><table><thead><tr><th>Measurement</th><th>Simulation</th><th>Reference</th></tr></thead><tbody id="data"></tbody></table>
 <p id="matchup" hidden></p><p id="rollout"></p>
-<p id="sourceCLS" hidden>The <a href="https://cdn.dealereprocess.org/cdn/brochures/mercedesbenz/2016-cls.pdf#page=21" target="_blank" rel="noopener">2016 US brochure</a> lists 3.6 s to 60 mph. Quarter mile, trap and braking use <a href="https://www.caranddriver.com/reviews/comparison-test/a15111166/2014-audi-rs7-vs-2014-bmw-m6-gran-coupe-2014-mercedes-benz-cls63-amg-s-model-comparison-test/" target="_blank" rel="noopener">Car and Driver’s 2014 S test</a>. Boost and slip are simulated. CSV includes five minutes of driving data.</p><p id="sourceES"><a href="https://www.lexus.com/content/dam/lexus/documents/brochures/models/2024/MY24-Lexus-ES-ESh-Brochure.pdf#page=23" target="_blank" rel="noopener">Lexus</a> estimates 8.1 s to 60 mph. The 112 mph limit is from <a href="https://www.kbb.com/lexus/es/2024/es-300h-sedan-4d/" target="_blank" rel="noopener">KBB</a>. Other comparisons use <a href="https://www.caranddriver.com/reviews/a22560932/2019-lexus-es300h-hybrid-test-review/" target="_blank" rel="noopener">Car and Driver’s 2019 ES 300h Ultra Luxury test</a>. That car was heavier and used a different battery. CSV includes the first five minutes of hybrid telemetry.</p><p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
+<p hidden id="sourceEQE"><a href="https://media.mbusa.com/news/2023-eqe-suv-quick-reference-guide" target="_blank" rel="noopener">Mercedes-Benz USA</a> estimates 6.3 s to 60 mph. <a href="https://www.motortrend.com/reviews/2023-mercedes-eqe350-suv-first-test-review" target="_blank" rel="noopener">MotorTrend</a> measured 5.7 s with rollout, 14.4 s at 97.2 mph and 122 ft braking. Motor RPM uses an estimated fixed reduction.</p><p id="sourceCLS"  hidden>The <a href="https://cdn.dealereprocess.org/cdn/brochures/mercedesbenz/2016-cls.pdf#page=21" target="_blank" rel="noopener">2016 US brochure</a> lists 3.6 s to 60 mph. Quarter mile, trap and braking use <a href="https://www.caranddriver.com/reviews/comparison-test/a15111166/2014-audi-rs7-vs-2014-bmw-m6-gran-coupe-2014-mercedes-benz-cls63-amg-s-model-comparison-test/" target="_blank" rel="noopener">Car and Driver’s 2014 S test</a>. Boost and slip are simulated. CSV includes five minutes of driving data.</p><p id="sourceES"><a href="https://www.lexus.com/content/dam/lexus/documents/brochures/models/2024/MY24-Lexus-ES-ESh-Brochure.pdf#page=23" target="_blank" rel="noopener">Lexus</a> estimates 8.1 s to 60 mph. The 112 mph limit is from <a href="https://www.kbb.com/lexus/es/2024/es-300h-sedan-4d/" target="_blank" rel="noopener">KBB</a>. Other comparisons use <a href="https://www.caranddriver.com/reviews/a22560932/2019-lexus-es300h-hybrid-test-review/" target="_blank" rel="noopener">Car and Driver’s 2019 ES 300h Ultra Luxury test</a>. That car was heavier and used a different battery. CSV includes the first five minutes of hybrid telemetry.</p><p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
 <div class="settings"><button id="export">Save results · CSV</button><button id="again">Reset to start</button></div><table id="records"></table><p>Best individual measurements on this device, across all runs and settings. Times include the first foot.</p></section>
 <section id="compareHelp" hidden><p>Select the <span id="whichPics"></span> images together from your device. The test matches their filenames to the corresponding 3D views. Use the arrows to check the silhouette, lights and wheels side by side.</p><p>Images stay on this device and are used only for this session. Camera alignment is approximate.</p><div class="settings"><button id="load">Choose images</button><button id="noPics">View angles only</button></div></section>
 </article></div>
@@ -77770,7 +77785,7 @@ class Vehicle {
   }
   reset(pad=false){
     Object.assign(this,{x:pad?-22:0,z:0,yaw:0,yawRate:0,v:0,lat:0,ax:0,ay:0,steer:0,
-      throttle:0,brake:0,boost:0,soc:this.p.initialCharge??1,electric:!!this.p.transaxle,engine:false,regen:0,charging:0,discharge:0,gear:1,shift:0,rpm:this.ev?0:this.p.idle,tree:0,hold:false,
+      throttle:0,brake:0,boost:0,soc:this.p.initialCharge??1,electric:!!(this.p.transaxle||this.p.bev),recup:1,torque:0,usedWh:0,recoveredWh:0,draw:0,recoveryForce:0,engine:false,regen:0,charging:0,discharge:0,gear:1,shift:0,rpm:this.ev?0:this.p.idle,tree:0,hold:false,
       slip:0,spin:[0,0],rotation:[0,0],pitch:0,pitchRate:0,roll:0,load:0,assist:0,
       blip:0,down:false,meter:new Meter(),blockRev:false,change:0,pad,impact:false,launch:false})
   }
@@ -77782,12 +77797,12 @@ class Vehicle {
   }
   shiftBy(dir){
     const p=this.p,n=this.gear+dir
-    if(p.transaxle||this.shift>0||this.gear===0||n<1||n>=p.ratios.length||Math.abs(this.v)*p.ratios[n]*p.final*60/(tau*p.radius)>p.redline)return false
+    if(p.bev||p.transaxle||this.shift>0||this.gear===0||n<1||n>=p.ratios.length||Math.abs(this.v)*p.ratios[n]*p.final*60/(tau*p.radius)>p.redline)return false
     this.gear=n;this.down=dir<0;this.shiftDuration=this.shift=p.programs?.[this.program].shift??p.tune.shift;this.change++;return true
   }
   step(k,h){
     const p=this.p,t=p.tune,m=p.mass,v=this.v,u=Math.abs(v),z0=this.z
-    if(p.transaxle&&k.gentle)k={...k,w:true}
+    if((p.transaxle||p.bev)&&k.gentle)k={...k,w:true}
     const approach=(a,b,r)=>lerp(a,b,1-Math.exp(-h*r))
     if(!k.s)this.blockRev=false
     if(k.s&&v>.01)this.blockRev=true
@@ -77803,9 +77818,11 @@ class Vehicle {
     const braking=!!(reverse?k.w:k.s)
     this.brake=approach(this.brake,braking?1:0,42)
     const cmd=(reverse?k.s:k.w)&&!braking&&!k.space?1:0
-    this.throttle=approach(this.throttle,cmd*(p.transaxle&&k.gentle?.23:1),p.transaxle?(cmd?6:11):(cmd?(p.programs?.[this.program].response??10):24))
+    this.throttle=approach(this.throttle,cmd*((p.transaxle||p.bev)&&k.gentle?.23:1),p.bev?32:p.transaxle?(cmd?6:11):(cmd?(p.programs?.[this.program].response??10):24))
     let drive,combined,ice
-    if(p.combustion){
+    if(p.bev){
+      drive=motorDrive(this,h,u,braking||k.space,reverse)
+    }else if(p.combustion){
       drive=p.combustion(this,h,u,braking||k.space,reverse)
     }else if(p.transaxle){
       drive=p.transaxle(this,h,u,braking,reverse)
@@ -77846,6 +77863,7 @@ class Vehicle {
     const split=p.split??clamp(front-.1*(1-clamp(drive/weight)),.18,.5)
     let f=drive*split,r=drive-f
     if(split===1){if(this.dsc)f=Math.min(f,availF)}
+    else if(split===0){if(this.dsc)r=Math.min(r,availR)}
     else if(this.dsc||this.launch){f=clamp(f,Math.min(availF,Math.max(0,drive-availR)),availF);r=Math.min(drive-f,availR)}
     let grip=0
     for(let i=0;i<2;i++){
@@ -77858,8 +77876,8 @@ class Vehicle {
     }
     this.slip=Math.max(...this.spin)/Math.max(6,u)
     const drag=.5*1.225*p.cdA*v*u
-    const coast=(1-this.throttle)*Math.min(u*380,210+this.rpm*(p.programs?.[this.program].coast??t.coast??.085))
     const brakeForce=Math.min((availF+availR)*(road&&t.brakeMu?t.brakeMu/mu:1)*this.brake,k.space?availF+availR:weight*1.2)
+    const coast=p.bev?motorBraking(this,h,u,brakeForce,availF,availR,k.space):(1-this.throttle)*Math.min(u*380,210+this.rpm*(p.programs?.[this.program].coast??t.coast??.085))
     const resistance=(road?t.rolling:.065)*weight+coast+Math.max(brakeForce,k.space?availR:0)
     const net=sign*grip-drag-fyF*Math.sin(this.steer)
     const raw=v+h*(net/(m*t.inertia)+this.lat*this.yawRate)
@@ -77882,7 +77900,8 @@ class Vehicle {
     if(this.impact){this.x-=dx;this.z-=dz;this.v=0;this.lat=this.yawRate=0;this.meter.end='Track limit'}
     this.pitchRate+=h*((t.stiffness??175)*((t.pitch??.0037)*this.ax-this.pitch)-(t.damping??19)*this.pitchRate)
     this.pitch+=h*this.pitchRate;this.roll=approach(this.roll,(t.roll??.0042)*this.ay,t.rollSpeed??8)
-    if(p.transaxle)recover(this,h,u,grip,drive,brakeForce,coast,availF)
+    if(p.bev)meterBattery(this,h,f,r)
+    else if(p.transaxle)recover(this,h,u,grip,drive,brakeForce,coast,availF)
     else if(!p.combustion){
       const use=combined?Math.max(0,combined-ice)/combined:0
       this.assist=use*grip*u/t.eff/1000
@@ -79998,6 +80017,497 @@ class M157Sound{
  }
 }
 
+// MY23 US 350+. The effective reduction, losses, regen limits and chassis
+// coefficients are simulation inputs. See Engineering.md for provenance.
+const X294={
+ name:'Mercedes-Benz EQE 350+ SUV',mass:5300*.45359237,base:3.03,front:.48,height:.558,radius:.36,
+ dimensions:[4.863,1.94,1.684],tires:'255/45 R20',split:0,cdA:.264*2.69,
+ idle:0,limits:[130,130],kw:215,nm:565.4,pack:90.6,initialCharge:.9,
+ bev:{ratio:8.65,dcLimit:242,regenLimit:142,overrun:[0,.78,1.92],levels:['D+','D','D−','D Auto'],
+      field:[[0,1],[6800,1],[10200,.88],[14500,.83]],reverseLimit:18,aux:.68,efficiency:[[0,.81],[1200,.89],[4200,.946],[7900,.949],[14500,.91]],
+      delivery:[[0,0],[.01,.19],[.05,.62],[.16,.96],[.3,1],[1,1]]},
+ tune:{eff:.967,rolling:.0104,mu:1.013,brakeMu:1.004,inertia:1.037,side:.85,steer:.54,response:6.3,
+       falloff:.0081,frontStiff:8.8,rearStiff:10.1,yaw:2.34,esp:7.6,
+       pitch:.0053,stiffness:92,damping:14.8,roll:.0077,rollSpeed:5.2}
+}
+function motorDrive(s,h,u,braking,reverse){
+ const p=s.p,b=p.bev
+ const wheel=u+s.spin[0]*p.split+s.spin[1]*(1-p.split),omega=wheel*b.ratio/p.radius
+ s.rpm=omega*60/tau
+ s.motorEff=table(b.efficiency,s.rpm)
+ const limit=(reverse?b.reverseLimit:p.limits[0])/mph
+ const dc=Math.max(0,Math.min(b.dcLimit*table(b.delivery,s.soc),s.soc*p.pack*3600/h)-b.aux)
+ const factor=clamp(dc/b.dcLimit*2.4)
+ // Current limited, then constant power in field weakening. The governor
+ // progressively removes positive torque in the last fraction of a m/s.
+ const torque=Math.min(p.nm*factor,Math.min(p.kw*table(b.field,s.rpm),dc*s.motorEff)*1000/Math.max(1,omega))
+ s.load=s.hold||braking?0:s.throttle*clamp((limit-u)*9)*(reverse?.38:1)
+ return s.load*torque*b.ratio*p.tune.eff/p.radius
+}
+function motorBraking(s,h,u,brakeForce,availF,availR,hand){
+ const p=s.p,b=p.bev
+ // Automatic coasting anticipates the end of the strip. No navigation data in SG.
+ const level=s.recup===3?clamp((u*u/3.2+60-(5050-s.z))/75)*b.overrun[2]:b.overrun[s.recup]
+ const lift=s.gear&&!hand?level*p.mass*(1-s.throttle)*clamp(u/1.7):0
+ const grip=p.split===0?availR:p.split===1?availF:availF+availR
+ const maxRecovery=Math.min(b.regenLimit*clamp((1-s.soc)/.035),p.pack*(1-s.soc)*3600/h)
+ const eff=.82*p.tune.eff
+ // Friction fills pedal demand. Only the excess over the pedal force is
+ // additional lift-off drag, limited by rear grip and charge acceptance.
+ const recovery=hand?0:Math.min(grip,Math.max(lift,brakeForce),p.nm*b.ratio/p.radius,
+   maxRecovery*1000/(eff*Math.max(.1,u)))*clamp(u/1.3)
+ s.regen=recovery*eff*u/1000
+ s.recoveryForce=recovery
+ return Math.max(0,recovery-brakeForce)
+}
+function meterBattery(s,h,f,r){
+ const p=s.p,b=p.bev
+ const torque=(f+r)*p.radius/(b.ratio*p.tune.eff)
+ s.torque=torque-s.recoveryForce*p.radius*p.tune.eff/b.ratio
+ s.assist=torque*s.rpm*tau/60000
+ s.draw=s.assist/s.motorEff+b.aux
+ const wh=Math.min(s.draw*h/3.6,s.soc*p.pack*1000)
+ s.usedWh+=wh;s.recoveredWh+=s.regen*h/3.6
+ s.soc=clamp(s.soc+(s.regen*h/3.6-wh)/(p.pack*1000))
+}
+
+const eqeCamera={
+ bounds:[1.11,1.784,2.54],
+ views:[['8.42.41','Front',180],['8.42.53','Front right',149],['8.43.01','Right',90],['8.43.08','Rear right',49],['8.43.13','Rear',0],['8.43.21','Rear left',-23],['8.43.32','Left',-90],['8.43.38','Front left',-139]],
+ cameras:(u,o)=>[[0,.251,7.86+u*.68,46+u*5,1.034],[0,.083,6.53,43+u*4,.973],[-pi/2,.065,8.42,28,.844],[pi,.132,7.49,36,.897],[1.28+1.13*Math.sin(elapsed*.38),.135+.079*Math.sin(elapsed*.6),8.9,27,.86],[o.a,o.h,o.r,29,.837]],
+ alignment(i,aspect){
+  const r=[19,10.8,15.9,10.7,19,11.4,15.9,11.4][i],fit=[2.53,4.68,5.35,5.12,2.59,4.17,5.33,5.05][i]
+  return [[.016,.078,.024,.071,.021,.052,.024,.086][i],r,2*Math.atan(Math.max(fit/aspect,2.09)/(2*r))/D,[.822,.852,.879,.866,.766,.815,.886,.872][i],[.022,-.048,.006,.046,.008,-.062,-.008,.054][i]]
+ }
+}
+
+// X294, metres, +Z aft. Body stations follow the silhouette, belt and shoulder
+// measured separately on each side. Preserve axle centres through both LODs.
+function sculptEQE(M,low=false){
+ const shell=new T.Group(),parts={},handles=[]
+ function component(key){let o=group(shell);o.name=key;parts[key]=o;return o}
+ const bod=component('Coachwork'),glass=component('Glazing'),face=component('Black panel'),tail=component('Liftgate'),trim=component('Brightwork'),lamps=component('LED arrays')
+ const {paint,dark,black,chrome,alloy,glass:tint,seal,optic,red,brake,drl,head,reverse,rubber,rotor,caliper,clad,smoke,guide}=M
+ const F=-1.565,R=F+3.03,A=-2.11,B=2.101,arch=.429
+ const ln=(obj,m,path,r,loop=false)=>line(obj,m,path,r,loop,false,low?4:7)
+ const skin=(o,m,n,k,fn)=>grid(o,m,low&&n>12?Math.ceil(n*.58):n,low&&k>12?Math.ceil(k*.62):k,fn)
+ const bell=(x,w)=>Math.exp(-((x/w)**2)),ease=x=>clamp(x)**2*(3-2*clamp(x))
+ // centre height / half breadth / top of side panel
+ const stations=[[A,1.005,.911,.979],[-1.94,1.055,.944,1.011],[F,1.127,.956,1.047],[-1.22,1.174,.94,1.057],[-.85,1.2,.936,1.071],[0,1.22,.935,1.13],[.75,1.218,.94,1.183],[1.29,1.216,.952,1.223],[R,1.213,.958,1.222],[1.76,1.198,.951,1.195],[1.98,1.176,.934,1.164],[B,1.16,.907,1.137]]
+ const belt=z=>spline(stations,z,3),bottom=z=>.185+.098*ease((-z-1.59)/.57)+.104*ease((z-1.56)/.61)
+ function side(z,h){
+  const door=ease((z+1.21)/.4)*ease((1.17-z)/.45),sweep=.504+.065*z
+  return spline(stations,z,2)-.064*ease((h-.83-.034*z)/.37)-.043*ease((.51-h)/.31)
+    -.015*bell(h-.974-.033*z,.086)-.041*ease((-z-1.88)/.24)*ease((h-.72)/.24)-.018*door*bell(h-sweep,.095)
+    -.006*door*bell(h-.702,.18)-.018*ease((z-1.89)/.23)*ease((h-.64)/.41)
+ }
+ function deck(z,t){
+  const q=Math.abs(t),hood=ease((-z-1.1)/.56)
+  return [t*side(z,belt(z)),lerp(spline(stations,z),belt(z),q**3)+hood*(.011*bell(q-.73,.158)-.004*bell(q-.565,.058))*(1-q**7),z]
+ }
+ skin(bod,paint,90,70,(u,v)=>deck(lerp(A,B,v),2*u-1))
+ box(bod,seal,0,.226,0,1.326,.084,4.3)
+ const frontZ=[[.16,2.29],[.249,2.394],[.302,2.416],[.392,2.42],[.49,2.409],[.587,2.413],[.82,2.357],[.92,2.308],[1.024,2.207]]
+ const rearZ=[[.2,2.236],[.284,2.36],[.36,2.416],[.462,2.414],[.566,2.4315],[.712,2.424],[.827,2.39],[.977,2.364],[1.049,2.338],[1.116,2.294],[1.153,2.249]]
+ function end(rear,t,h,d=0){
+  const q=Math.abs(t),z=rear?B:A,rad=spline(rear?rearZ:frontZ,h)
+  let depth=rad-.107*q*q-(rad-.107-Math.abs(z))*(1-Math.sqrt(Math.max(0,1-q**3.5)))
+  if(rear)depth-=.028*ease((.47-Math.abs(h-.474)-q)/.18)*bell(h-.475,.1)
+  else depth-=.026*bell(q-.853,.101)*bell(h-.489,.14)
+  return [t*side(z,h),h,(rear?1:-1)*(depth+d)]
+ }
+ const nose=(t,y,d)=>end(false,t,y,d),aft=(t,y,d)=>end(true,t,y,d)
+ for(const rear of [true,false]){
+  const z=rear?B:A,upper=t=>lerp(rear?1.138:.922+.038*t*t,belt(z),t**8)
+  skin(bod,paint,96,52,(u,v)=>end(rear,u*2-1,lerp(bottom(z),upper(2*u-1),v)))
+  skin(bod,paint,108,14,(u,v)=>{
+   const t=2*u-1,a=end(rear,t,upper(t)),b=deck(z,t)
+   return [lerp(a[0],b[0],v),lerp(a[1],b[1],v)+.011*Math.sin(v*pi)*(1-t*t),lerp(a[2],b[2],v)]
+  })
+  skin(bod,clad,60,2,(u,v)=>{
+   let [x,y,w]=end(rear,2*u-1,bottom(z))
+   return [x*(1-.11*v),lerp(y,.22,v),lerp(w,z,v)]
+  })
+ }
+ const roof=[[-1.254,1.164,.806],[-1.061,1.237,.778],[-.679,1.45,.693],[-.395,1.582,.608],[-.176,1.631,.578],[.34,1.657,.563],[.82,1.653,.57],[1.22,1.625,.61],[1.483,1.569,.659],[1.662,1.458,.688],[1.94,1.238,.721],[2.1,1.159,.767]]
+ const top=(z,t,off=0)=>[spline(roof,z,2)*t,spline(roof,z)-.037*t*t+off,z]
+ for(let [a,b,m] of [[-1.254,-1.134,black],[-1.134,-.373,tint],[-.373,-.262,black],[-.262,1.459,paint],[1.459,1.581,black],[1.581,1.937,smoke],[1.937,2.1,paint]]){
+  skin(glass,m,50,28,(u,v)=>top(lerp(a,b,v),2*u-1))
+ }
+ skin(glass,optic,40,29,(u,v)=>top(-.241+1.536*v,(u*2-1)*.904,.003))
+ for(let z of [-1.254,2.1])skin(glass,paint,42,1,(u,v)=>top(z,u*2-1,-.096*v))
+ // Cantilevered spoiler, high stop lamp, rear wiper and washer.
+ skin(tail,paint,58,22,(u,v)=>{
+  const t=2*u-1
+  return [.666*t,1.588-.033*t*t-.078*v+.008*Math.sin(pi*v),1.422+.344*v-.068*t*t]
+ })
+ skin(tail,black,58,6,(u,v)=>[.666*(2*u-1),1.51-.033*(2*u-1)**2-.041*v,1.766-.068*(2*u-1)**2-.19*v])
+ ln(lamps,brake,span(20,u=>[.386*(u-.5),1.494,1.744-.006*(2*u-1)**2]),.0068)
+ ln(tail,seal,span(13,u=>top(1.898-.033*u,.006+.624*u,.027)),.009)
+ oval(tail,black,0,1.289,1.902,.041,.022,.03)
+ for(const sign of [-1,1]){
+  const wall=(z,h,d=0)=>[sign*(side(z,h)+d),h,z],turn=M[sign<0?'left':'right']
+  for(let [lo,hi,c] of [[A,F-arch,0],[F-arch,F+arch,F],[F+arch,R-arch,0],[R-arch,R+arch,R],[R+arch,B,0]]){
+   skin(bod,paint,c?64:Math.ceil((hi-lo)*48),50,(u,v)=>{
+    let z=c?c-arch*Math.cos(pi*u):lerp(lo,hi,u),base=c?.365+arch*Math.sin(pi*u):bottom(z)
+    return wall(z,lerp(base,belt(z),v))
+   })
+   if(!c)continue
+   const arc=(t,v)=>{
+    const rad=arch+.063*v,z=c-rad*Math.cos(pi*t),h=.365+rad*Math.sin(pi*t)
+    return wall(z,h,.004+.012*(1-v*v))
+   }
+   skin(trim,clad,72,5,arc)
+   skin(bod,seal,72,2,(u,v)=>{let [x,y,z]=arc(u,0);return [x-sign*.336*v,y,z]})
+   for(let t of [0,1]){
+    skin(bod,black,2,3,(u,v)=>{let [x,y,z]=arc(t,0);return [sign*(side(z,lerp(y,bottom(z),v))+.004-.35*u),lerp(y,bottom(z),v),z]})
+    skin(trim,clad,5,4,(u,v)=>{let [x,y,z]=arc(t,u);return [x-sign*.036*v,lerp(y,bottom(z),v),z]})
+   }
+   skin(bod,seal,52,1,(u,v)=>[sign*.628,lerp(.214,.365+arch*Math.sin(pi*u),v),c-arch*Math.cos(pi*u)])
+  }
+  skin(trim,clad,44,9,(u,v)=>wall(lerp(F+arch,R-arch,u),.184+.117*v,.004+.017*Math.sin(pi*v)))
+  skin(trim,chrome,46,5,(u,v)=>wall(lerp(-.88,1.028,u),.306+.039*u+.035*v*Math.min(1,12*u,22*(1-u)),.007+.007*Math.sin(v*pi)))
+  function pillar(z,v,d=0){
+   const h=belt(z),y=spline(roof,z)-.037
+   return [sign*(lerp(side(z,h),spline(roof,z,2),v)+.036*Math.sin(pi*v)+d),lerp(h,y,v),z]
+  }
+  grid(tail,black,14,2,(u,v)=>[sign*.666,1.555-.078*u-.041*u*v,1.354+.344*u-.19*v*u])
+  skin(bod,paint,152,23,(u,v)=>pillar(lerp(-1.254,2.1,u),v))
+  for(let [a,b] of [[-1.246,-.273],[1.46,1.957]]){
+   skin(glass,paint,6,44,(u,v)=>top(lerp(a,b,v),sign*(1-u*(.064+.069*(2*v-1)**6)),.004))
+   ln(glass,seal,span(38,u=>top(lerp(a,b,u),sign*.924,.006)),.007)
+  }
+  const windows=[[-1.153,1.062],[-.863,1.227],[-.534,1.397],[-.246,1.523],[.013,1.571],[.422,1.587],[.87,1.58],[1.197,1.546],[1.391,1.468],[1.59,1.304],[1.61,1.264]]
+  function win(z,v,d=.009){
+   let lo=1.062+.202*((z+1.153)/2.763)**1.16,y=lerp(lo,spline(windows,z),v)
+   const t=clamp((y-belt(z))/Math.max(.01,spline(roof,z)-.037-belt(z)))
+   return [pillar(z,t,d)[0],y,z]
+  }
+  for(let [a,b,m] of [[-1.153,.18,tint],[.18,1.61,smoke]])skin(glass,m,64,14,(u,v)=>win(lerp(a,b,u),v))
+  for(let [a,b,w] of [[.108,.22,.14],[.854,.868,.024],[1.18,.999,.019],[-.872,-.806,.019]]){
+   skin(glass,seal,4,18,(u,v)=>win(lerp(a,b,v)+w*u,v,.015))
+  }
+  const border=[...span(80,u=>win(lerp(-1.153,1.61,u),1,.017)),...span(80,u=>win(lerp(1.61,-1.153,u),0,.017))]
+  ln(trim,black,border,.016,true)
+  ln(trim,chrome,border.map(([x,y,z])=>[x+sign*.009,y,z]),.009,true)
+  // Raised satin rails on inset pylons
+  for(let [a,b] of [[-.375,-.16],[.522,.762],[1.185,1.43]])skin(trim,black,12,5,(u,v)=>top(lerp(a,b,u),sign*.981,.044*v))
+  skin(trim,alloy,58,10,(u,v)=>{
+   let z=lerp(-.387,1.447,u),lift=.048*Math.min(1,Math.sin(pi*u)**.62*2.48)
+   return top(z,sign*(.981+.044*Math.cos(tau*v)),lift-.006+.018*Math.sin(tau*v))
+  })
+  for(let seam of [[ [.323,-.848],[.663,-.89],[.92,-.88],[1.083,-.856]],[[.336,.211],[.764,.187],[1.144,.243]],[[.351,1.012],[.69,1.064],[1.048,1.234],[1.22,1.175]]]){
+   ln(trim,seal,span(52,u=>{let h=lerp(seam[0][0],seam.at(-1)[0],u);return wall(spline(seam,h),h,.002)}),.0027)
+  }
+  for(let z of [-.026,1.006]){
+   const h=.978+.052*z,handle=component((z<0?'Front':'Rear')+(sign<0?' port':' starboard')+' handle')
+   handles.push({handle,sign})
+   for(let [parent,m,d,r] of [[trim,seal,.002,.023],[handle,alloy,.004,.018]]){
+    grid(parent,m,18,6,(u,v)=>{
+     let y=h+.012*(u-.5)+r*(v*2-1)*Math.min(1,Math.sqrt(u*(1-u))*3.7)
+     return wall(z+.233*(u-.5),y,d+.008*Math.sin(pi*v))
+    })
+   }
+   box(handle,black,sign*(side(z,h)-.021),h,z,.047,.022,.18)
+  }
+  const round=q=>Math.sign(q)*Math.pow(Math.abs(q),.45)
+  ln(trim,seal,span(40,u=>wall(sign>0?1.691+.107*round(Math.cos(tau*u)):-1.127+.127*round(Math.cos(tau*u)),sign>0?1.03+.077*round(Math.sin(tau*u)):.906+.03*round(Math.sin(tau*u)),.003)),.0022,true)
+  ln(trim,black,[[sign*.898,1.034,-.648],[sign*.959,1.118,-.637],[sign*.973,1.157,-.633]],.032)
+  oval(trim,black,sign*.981,1.192,-.629,.089,.071,.107)
+  oval(trim,paint,sign*.981,1.221,-.636,.089,.044,.099)
+  oval(trim,alloy,sign*.982,1.194,-.531,.077,.058,.018)
+  ln(lamps,turn,span(20,u=>[sign*(.982+.09*Math.sin(u*1.94)),1.195+.021*u,-.634-.109*Math.cos(u*1.94)]),.0045)
+  ln(trim,seal,span(42,u=>deck(lerp(A,-1.18,u),sign*(.766+.09*u))),.0027)
+ }
+ function wrap(rear,sign,q,y,d){
+  if(q<1)return end(rear,sign*q,y,d*Math.min(1,(1-q)*18))
+  let z=rear?B-(q-1):A+(q-1)
+  return [sign*(side(z,y)+d*Math.min(1,(q-1)*20)),y,z]
+ }
+ function sheet(obj,m,fn,rows,d,bulge=0){
+  grid(obj,m,(rows.length-1)*(low?4:9),low?4:8,(u,v)=>{
+   const i=u*(rows.length-1),j=Math.min(rows.length-2,Math.floor(i)),a=rows[j],b=rows[j+1]
+   return fn(lerp(a[0],b[0],i-j),lerp(lerp(a[1],a[2],v),lerp(b[1],b[2],v),i-j),d+bulge*Math.sin(pi*v))
+  })
+ }
+ function star(obj,x,y,z,r,rot=0){
+  const holder=group(obj,x,y,z);holder.rotation.y=rot
+  cyl(holder,black,0,0,0,r,.009,44,'z')
+  line(holder,chrome,span(48,u=>[Math.sin(tau*u)*r,Math.cos(tau*u)*r,.006]),r*.051,true)
+  for(let a of [0,tau/3,-tau/3]){
+   const blade=group(holder);blade.rotation.z=a
+   for(let j of [-1,1])grid(blade,j<0?chrome:alloy,1,3,(u,v)=>[r*.102*u*j*(1-v),r*(-.063+v*1.034),.008+.011*(1-u)*(1-v)])
+  }
+ }
+ // The headlamp return continues around the fender. Independent optics and amber strip.
+ for(let sign of [-1,1]){
+  const turn=sign===1?M.right:M.left
+  const f=(q,y,d)=>nose(sign*q,y,d),b=(q,y,d)=>aft(sign*q,y,d)
+  const fl=(q,y,d)=>wrap(false,sign,q,y,d),rl=(q,y,d)=>wrap(true,sign,q,y,d)
+  const shield=[[0,.489,.857],[.277,.497,.857],[.359,.515,.852],[.414,.55,.848],[.53,.704,.827],[.622,.762,.791]]
+  sheet(face,black,f,shield,.007,.008)
+  for(let j=0;j<12;j++){
+   const y=.523+.0277*j
+   for(let i=0;i<17;i++){
+    const q=.038*(i+.26+.45*(j%2))
+    if(q>.567||y<spline(shield,q)+.012||y>spline(shield,q,2)-.013||Math.hypot(q*.88,y-.715)<.134)continue
+    const mid=f(q,y,.019)
+    for(let k=0;k<3;k++){
+     let a=k*tau/3
+     poly(face,alloy,[[-.002,-.002],[0,.01],[.002,-.002]],(x,h)=>[mid[0]+x*Math.cos(a)-h*Math.sin(a),y+h*Math.cos(a)+x*Math.sin(a),mid[2]])
+    }
+   }
+  }
+  sheet(face,black,f,[[0,.846,.917],[.526,.832,.921],[.64,.834,.942]],.005)
+  const lens=[[.527,.843,.856],[.558,.802,.902],[.646,.756,.917],[.889,.771,.967],[.954,.784,.963],[1,.796,.956],[1.133,.85,.954],[1.221,.924,.956],[1.239,.949,.95]]
+  sheet(lamps,black,fl,lens,.009,.004)
+  sheet(lamps,optic,fl,[[.553,.846,.859],[.594,.811,.889],[.653,.777,.904],[.874,.79,.95],[.94,.804,.944],[1,.822,.941],[1.149,.886,.939],[1.204,.934,.936]],.017)
+  for(let q of [.692,.806]){
+   let y=.795+(q-.69)*.131
+   sheet(lamps,chrome,fl,[[q-.018,y,y+.082],[q+.062,y+.004,y+.094],[q+.086,y+.017,y+.091]],.021)
+   sheet(lamps,head,fl,[[q,y+.005,y+.075],[q+.057,y+.012,y+.088],[q+.071,y+.018,y+.083]],.025,.004)
+   sheet(lamps,optic,fl,[[q+.01,y+.023,y+.069],[q+.017,y+.021,y+.051]],.031)
+  }
+  for(let [a,bq] of [[.573,1],[1,1.169]])ln(lamps,drl,span(22,u=>{const q=lerp(a,bq,u);return fl(q,.879+.055*ease((q-.573)/.408),.029)}),.0058)
+  sheet(lamps,head,fl,[[.983,.816,.834],[1,.826,.887],[1.043,.874,.914],[1.076,.91,.914]],.021)
+  sheet(lamps,turn,fl,[[.938,.823,.862],[.967,.852,.923],[1,.866,.926],[1.099,.919,.926],[1.13,.923,.924]],.023)
+  sheet(face,clad,f,[[0,.281,.319],[.648,.284,.338],[.986,.29,.35],[1,.298,.349]],.006)
+  sheet(face,alloy,f,[[0,.245,.474],[.29,.245,.474],[.43,.245,.47],[.509,.235,.459],[.573,.243,.441],[.641,.252,.398],[.719,.267,.337],[.758,.288,.308]],.014,.012)
+  sheet(face,seal,f,[[0,.301,.435],[.448,.303,.434],[.517,.31,.423],[.564,.321,.404],[.617,.338,.357],[.62,.343,.354]],.029)
+  ln(face,dark,span(24,u=>f(.62*u,.378,.033)),.0047)
+  for(let q of [.185,.395])ln(face,black,[f(q,.342,.032),f(q,.417,.032)],.0046)
+  sheet(face,clad,f,[[.795,.499,.504],[.867,.407,.555],[.902,.393,.562],[.97,.403,.518],[.982,.429,.465]],.012)
+  for(let j=0;j<9;j++)ln(face,dark,span(12,u=>f(.883-.077*j/9+.084*u,.412+.015*j,.015)),.0041)
+  // Continuous light guide behind smoked red glass and four folded blades per side.
+  const bar=[[0,1.054,1.113],[.344,1.048,1.113],[.61,.991,1.111],[.748,.988,1.109],[.946,.969,1.105],[1,.991,1.097],[1.139,1.004,1.091],[1.22,1.051,1.078],[1.244,1.064,1.065]]
+  sheet(lamps,optic,rl,bar,.006)
+  sheet(lamps,red,rl,bar.map(([q,a,c])=>[q,lerp(a,c,.12),lerp(a,c,.92)]),.011,.004)
+  ln(lamps,guide,span(64,u=>b(.702*u,1.088-.007*u*u-.045*u**14,.021)),.0062)
+  ln(lamps,red,span(24,u=>b(.474+.228*u,1.037-.002*u,.019)),.005)
+  sheet(lamps,reverse,b,[[.482,1.03,1.031],[.601,1.001,1.024],[.699,1.002,1.023]],.021)
+  for(let i=0;i<4;i++){
+   const q=.754+i*.065
+   ln(lamps,brake,span(12,u=>rl(q+.053*u,1.08-.041*u**2,.022)),.007)
+   ln(lamps,guide,span(6,u=>rl(q+.061*u,1.08-.003*u,.021)),.0037)
+  }
+  for(let i=0;i<4;i++)ln(lamps,brake,span(8,u=>rl(1.007+.039*i+.036*u,1.042+.038*u**.6,.013)),.006)
+  sheet(lamps,turn,rl,[[.753,1.014,1.027],[.968,1.007,1.027],[1,1.015,1.027],[1.162,1.032,1.034]],.017)
+  ln(tail,seal,span(34,u=>b(.586*u,.68+.004*u**5,.005)),.004)
+  ln(tail,seal,span(48,u=>b(.586+.141*(1-(1-u)**5),.684+.453*u,.006+.024*ease((u-.608)/.11))),.0036)
+  sheet(tail,clad,b,[[0,.282,.61],[.294,.286,.611],[.37,.285,.606],[.477,.288,.517],[.541,.289,.506],[.888,.291,.501],[1,.295,.448]],.009)
+  sheet(tail,alloy,b,[[0,.272,.421],[.432,.273,.42],[.541,.269,.406],[.771,.278,.394],[.83,.289,.382],[.867,.311,.358],[.872,.327,.345]],.016,.013)
+  sheet(tail,dark,b,[[0,.265,.335],[.237,.271,.335],[.304,.278,.279]],.033)
+  for(let q of [.31,.63])sheet(tail,rotor,b,[[q,.275,.28],[q+.033,.274,.34],[q+.143,.275,.338],[q+.175,.277,.278]],.031)
+  sheet(tail,red,b,[[.566,.48,.481],[.631,.461,.482],[.818,.462,.477],[.844,.465,.472]],.014)
+  for(let q of [.429,.844])oval(tail,seal,...b(q,.59,.007),.012,.012,.005)
+  ln(tail,clad,span(22,u=>b(.959+.025*u,.811-.246*u,.006)),.013)
+ }
+ box(tail,seal,0,.492,2.414,.34,.161,.02)
+ box(tail,dark,0,.492,2.427,.323,.145,.006)
+ star(face,0,.719,-2.425,.108,pi)
+ star(tail,0,.941,2.387,.059)
+ oval(face,chrome,0,.964,-2.239,.029,.011,.029)
+ // Five aero blades, recessed screen, split hub and fixed calipers.
+ const wheels=[]
+ for(let rear of [false,true])for(let sign of [-1,1]){
+  const r=.369,edge=.1275
+  const pivot=group(shell,sign*.83,r-.002,rear?R:F),spin=group(pivot),fixed=group(pivot)
+  pivot.name=(rear?'Rear':'Front')+(sign===1?' right':' left')
+  spin.name='Wheel and rotor';fixed.name='Caliper'
+  const tyre=[[.247,-.84],[.319,-.999],[r-.023,-.987],[r-.006,-.89],[r,-.763],[r,.763],[r-.006,.89],[r-.023,.987],[.313,1],[.27,.967],[.246,.884]]
+  grid(spin,rubber,low?48:84,tyre.length-1,(u,v)=>{
+   const [d,x]=tyre[Math.round(v*(tyre.length-1))];return [sign*edge*x,d*Math.cos(tau*u),d*Math.sin(tau*u)]
+  })
+  const ring=(m,r,x,rad)=>ln(spin,m,span(low?42:68,u=>[sign*x,r*Math.sin(tau*u),r*Math.cos(tau*u)]),rad,true)
+  if(!low){
+   for(let x of [-.58,-.18,.18,.58])ring(seal,r-.001,edge*x,.003)
+   for(let d of [.267,.299,.321,.343])ring(seal,d,edge*(d<.28?.965:.994),.0013)
+  }
+  cyl(spin,black,0,0,0,.247,.126,56,'x')
+  cyl(spin,rotor,sign*(edge-.044),0,0,.185,.012,56,'x')
+  oval(fixed,caliper,sign*(edge-.028),0,rear?-.153:.153,.012,.085,.04)
+  ring(dark,.238,edge-.011,.012);ring(alloy,.247,edge-.004,.006)
+  ring(chrome,.25,edge-.003,.0026)
+  for(let j=0;j<5;j++){
+   const a=tau*j/5
+   const pt=(d,offset,x)=>[sign*(edge+x),d*Math.cos(a)-offset*Math.sin(a),d*Math.sin(a)+offset*Math.cos(a)]
+   grid(spin,rotor,14,6,(u,v)=>{
+    let angle=.114+(tau/5-.228)*u,d=.094+.13*v-.012*Math.sin(pi*u)
+    return pt(d*Math.cos(angle),d*Math.sin(angle),-.016)
+   })
+   if(!low)for(let k=1;k<10;k++)ln(spin,dark,span(10,u=>{
+    let ang=.125+u,d=.091+.013*k
+    return pt(d*Math.cos(ang),d*Math.sin(ang),-.015)
+   }),.0015)
+   const edgePoint=(u,v)=>pt(.029+.216*v,(2*u-1)*(.017+.031*(1-v)**2),-.004+.014*Math.sin(pi*v)+.006*Math.sin(pi*u))
+   grid(spin,alloy,8,10,edgePoint)
+   for(let i of [0,1])ln(spin,chrome,span(12,u=>edgePoint(i,u)),.0028)
+  }
+  cyl(spin,alloy,sign*(edge-.008),0,0,.066,.017,32,'x')
+  for(let j=0;j<5;j++)cyl(spin,black,sign*(edge+.002),.05*Math.cos(tau*j/5),.05*Math.sin(tau*j/5),.009,.004,8,'x')
+  star(spin,sign*(edge+.006),0,0,.032,sign*pi/2)
+  wheels.push({pivot,spin,fixed,rear,sign})
+ }
+ // Set the extremities to the X294 envelope without stretching the wheelbase.
+ for(let part of Object.values(parts)){
+  batch(part)
+  for(let obj of part.children){
+   if(!obj.isMesh)continue
+   const a=obj.geometry.attributes.position
+   for(let i=0;i<a.count;i++){
+    let x=a.getX(i),y=a.getY(i),z=a.getZ(i)
+    a.setXYZ(i,x-.006*Math.sign(x)*ease((Math.abs(x)-.96)/.116),
+     y-.003*ease((y-1.49)/.19),z+.0235*ease((-z-2.11)/.343)-.0085*ease((z-2.1)/.34))
+   }
+  }
+ }
+ for(let w of wheels)batch(w.spin)
+ return {shell,parts,wheels,handles}
+}
+
+const eqeBaked=[[53265, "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ASgBABkABCgBABkABygBABkACigBABkADSgBABkAECgBABcAEygBABYAFigBABQAGSgBABIAHCgBABAAHygBAA4AIigBAAsAJSgBAAkAKCgBAAcAKygBAAUALigBAAMAOigBAPj/PSgBAOj/QCgBANH/QygBALL/RigBAI7/SSgBAGb/TCgBADz/TygBABD/UigBAOX+VSgBALv+WCgBAJT+WygBAHL+XigBAFX+YSgBAD/+ZCgBADH+ZygBACv+aigBADD+bSgBADb+cCgBAD7+cygBAEX+digBAE7+eSgBAFf+fCgBAGD+fygBAGn+gigBAHP+hSgBAH3+iCgBAIj+iygBAJP+jigBAJ7+kSgBAKn+lCgBALT+lygBAL/+migBAMv+nSgBANf+oCgBAOL+oygBAO7+pigBAPn+qSgBAAX/rCgBABD/rygBABv/sigBACf/tSgBADL/uCgBADz/uygBAEf/vigBAFL/wSgBAFz/xCgBAGb/xygBAHD/yigBAHn/zSgBAIL/0CgBAIv/0ygBAJT/1igBAJ3/2SgBAKX/3CgBAKz/3ygBALT/4igBALv/5SgBAML/6CgBAMn/6ygBAM//7igBANX/8SgBANv/9CgBAOD/9ygBAOX/+igBAOr//SgBAO//ACkBAPP/AykBAPf/BikBAPv/CSkBAP//DCkBAAIADykBAAUAEikBAAgAFSkBAAsAGCkBAA4AGykBABEAHikBABMAISkBABUAJCkBABgAJykBABoAKikBABsALSkBAB0AMCkBAB8AMykBACAANikBACIAOSkBACMAPCkBACUAPykBACYAQikBACcARSkBACgASCkBACgASykBACcATikBACYAUSkBACQAVCkBACEAVykBAB4AWikBABoAXSkBABcAYCkBABMAYykBAA8AZikBAAsAaSkBAAgAbCkBAAUAeCkBAPr/eykBAO3/fikBANj/gSkBAL3/hCkBAJ3/hykBAHf/iikBAE3/jSkBACD/kCkBAPL+kykBAMT+likBAJj+mSkBAG7+nCkBAEn+nykBACn+oikBABL+pSkBAAP+qCkBAP79qykBAPz9rikBAPv9sSkBAPv9tCkBAPv9tykBAPz9uikBAP79vSkBAAD+wCkBAAP+wykBAAf+xikBAAv+ySkBABH+zCkBABb+zykBABz+0ikBACP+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RS8BACj/SC8BACL/Sy8BAB3/Ti8BABf/US8BABP/VC8BAA7/Vy8BAAr/Wi8BAAf/XS8BAAT/YC8BAAH/Yy8BAP/+Zi8BAP3+aS8BAPz+bC8BAPz+by8BAPz+ci8BAP3+dS8BAP7+eC8BAP/+ey8BAAP/fi8BAAz/gS8BABr/hC8BACv/hy8BAD//ii8BAFX/jS8BAGz/kC8BAIP/ky8BAJr/li8BAK//mS8BAMP/nC8BANX/ny8BAOT/oi8BAPD/ri8BAAMAsS8BAAkAtC8BABMAty8BAB4Aui8BACwAvS8BADwAwC8BAE0Awy8BAF4Axi8BAHAAyS8BAIEAzC8BAJIAzy8BAKIA0i8BALAA1S8BALsA2C8BAMQA2y8BAMoA3i8BAMsA4S8BAMwA5C8BAM0A5y8BAM4A6i8BAM4A7S8BAM8A8C8BAM8A8y8BANAA9i8BANAA+S8BANAA/C8BANAA/y8BANAAAjABANAABTABANAACDABANAACzABANAADjABAM8AETABAM4AFDABAM4AFzABAM0AGjABAMwAHTABAMoAIDABAMkAIzABAMcAJjABAMUAKTABAMMALDABAMEALzABAL8AMjABALwANTABALkAODABALYAOzABALMAPjABAK8AQTABAKwARDABAKcARzABAKMASjABAJ8ATTABAJoAUDABAJUAUzABAI8AVjABAIoAWTABAIQAXDABAH4AXzABAHgAYjABAHIAZTABAGsAaDABAGQAazABAF0AbjABAFYAcTABAE8AdDABAEcAdzABAD8AejABADgAfTABADAAgDABACgAgzABACAAhjABABcAiTABAA8AjDABAAcAjzABAP//kjABAPb/lTABAO7/mDABAOb/mzABAN7/njABANb/oTABAM7/pDABAMb/pzABAL7/qjABALf/rTABAK//sDABAKj/szABAKH/tjABAJr/uTABAJX/vDABAJL/vzABAJH/wjABAJT/xTABAJj/yDABAJ//yzABAKj/zjABALL/0TABALz/1DABAMj/1zABANT/2jABAN//3TABAOn/4DABAPL/7DABAAQA7zABAAwA8jABABgA9TABACgA+DABADoA+zABAE4A/jABAGQAATEBAHsABDEBAJMABzEBAKoACjEBAMAADTEBANUAEDEBAOgAEzEBAPcAFjEBAAQBGTEBAAsBHDEBAA4BHzEBABABIjEBABIBJTEBABMBKDEBABUBKzEBABcBLjEBABkBMTEBABoBNDEBABwBNzEBAB4BOjEBAB8BPTEBACEBQDEBACIBQzEBACQBRjEBACUBSTEBACcBTDEBACgBTzEBACoBUjEBACsBVTEBACwBWDEBAC0BWzEBAC4BXjEBAC8BYTEBADABZDEBADEBZzEBADIBajEBADMBbTEBADMBcDEBADQBczEBADQBdjEBADQBeTEBADQBfDEBADQBfzEBADQBgjEBADMBhTEBADMBiDEBADIBizEBADEBjjEBADABkTEBAC8BlDEBAC0BlzEBACsBmjEBACoBnTEBACgBoDEBACUBozEBACMBpjEBACABqTEBAB0BrDEBABoBrzEBABcBsjEBABMBtTEBABABuDEBAAwBuzEBAAcBvjEBAAMBwTEBAP4AxDEBAPkAxzEBAPQAyjEBAO8AzTEBAOkA0DEBAOMA0zEBAN0A1jEBANcA2TEBANEA3DEBAMoA3zEBAMMA4jEBALwA5TEBALUA6DEBAK4A6zEBAKYA7jEBAJ4A8TEBAJYA9DEBAI8A9zEBAIYA+jEBAHoA/TEBAG4AADIBAGAAAzIBAFMABjIBAEUACTIBADgADDIBACwADzIBACIAEjIBABkAFTIBABEAGDIBAAsAGzIBAAYAHjIBAAMAKjIBAAUALTIBAA8AMDIBAB4AMzIBADEANjIBAEcAOTIBAGEAPDIBAHwAPzIBAJgAQjIBALQARTIBANEASDIBAOwASzIBAAUBTjIBABwBUTIBAC8BVDIBAD4BVzIBAEcBWjIBAEoBXTIBAEwBYDIBAE4BYzIBAFABZjIBAFIBaTIBAFQBbDIBAFYBbzIBAFgBcjIBAFoBdTIBAFwBeDIBAF4BezIBAGABfjIBAGEBgTIBAGMBhDIBAGUBhzIBAGcBijIBAGkBjTIBAGsBkDIBAG0BkzIBAG4BljIBAHABmTIBAHIBnDIBAHMBnzIBAHUBojIBAHcBpTIBAHgBqDIBAHoBqzIBAHsBrjIBAH0BsTIBAH4BtDIBAH8BtzIBAIABujIBAIIBvTIBAIMBwDIBAIQBwzIBAIUBxjIBAIUByTIBAIYBzDIBAIcBzzIBAIcB0jIBAIgB1TIBAIgB2DIBAIkB2zIBAIkB3jIBAIkB4TIBAIkB5DIBAIkB5zIBAIkB6jIBAIgB7TIBAIgB8DIBAIcB8zIBAIYB9jIBAIUB+TIBAIQB/DIBAIMB/zIBAIIBAjMBAIABBTMBAH4BCDMBAH0BCzMBAHsBDjMBAHgBETMBAHYBFDMBAHMBFzMBAHABGjMBAG0BHTMBAGoBIDMBAGcBIzMBAGMBJjMBAF8BKTMBAFsBLDMBAFcBLzMBAFIBMjMBAE4BNTMBAEYBODMBADkBOzMBACcBPjMBABEBQTMBAPcARDMBANwARzMBAL8ASjMBAKIATTMBAIUAUDMBAGoAUzMBAFAAVjMBADoAWTMBACYAXDMBABYAaDMBAAYAazMBABIAbjMBACMAcTMBADoAdDMBAFQAdzMBAHEAejMBAJEAfTMBALIAgDMBANMAgzMBAPQAhjMBABQBiTMBADEBjDMBAEsBjzMBAGEBkjMBAHEBlTMBAHwBmDMBAH8BmzMBAIEBnjMBAIIBoTMBAIQBpDMBAIYBpzMBAIcBqjMBAIkBrTMBAIsBsDMBAIwBszMBAI4BtjMBAJABuTMBAJEBvDMBAJMBvzMBAJUBwjMBAJYBxTMBAJgByDMBAJkByzMBAJsBzjMBAJwB0TMBAJ4B1DMBAJ8B1zMBAKEB2jMBAKIB3TMBAKMB4DMBAKUB4zMBAKYB5jMBAKcB6TMBAKgB7DMBAKoB7zMBAKsB8jMBAKwB9TMBAK0B+DMBAK4B+zMBAK8B/jMBALABATQBALEBBDQBALEBBzQBALIBCjQBALMBDTQBALQBEDQBALQBEzQBALUBFjQBALUBGTQBALYBHDQBALYBHzQBALcBIjQBALcBJTQBALcBKDQBALgBKzQBALgBLjQBALgBMTQBALgBNDQBALgBNzQBALgBOjQBALcBPTQBALcBQDQBALcBQzQBALYBRjQBALYBSTQBALUBTDQBALQBTzQBALQBUjQBALMBVTQBALIBWDQBALABWzQBAK8BXjQBAK4BYTQBAKwBZDQBAKsBZzQBAKkBajQBAKcBbTQBAKUBcDQBAKMBczQBAJ4BdjQBAJEBeTQBAH0BfDQBAGQBfzQBAEYBgjQBACUBhTQBAAIBiDQBAN0AizQBALgAjjQBAJQAkTQBAHIAlDQBAFMAlzQBADgAmjQBACEApjQBAAYAqTQBABQArDQBACgArzQBAEEAsjQBAF4AtTQBAH8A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7TsBAGYA8DsBAF0A8zsBAFQA9jsBAEoA+TsBAEAA/DsBADYA/zsBACwAAjwBACMABTwBABsACDwBABMACzwBAA0ADjwBAAcAGjwBAAMAHTwBAAoAIDwBABQAIzwBACAAJjwBAC8AKTwBAD8ALDwBAFAALzwBAGIAMjwBAHQANTwBAIUAODwBAJQAOzwBAKIAPjwBAK4AQTwBALYARDwBALwARzwBAL8ASjwBAL0ATTwBALsAUDwBALkAUzwBALYAVjwBALQAWTwBALEAXDwBAK8AXzwBAKwAYjwBAKoAZTwBAKcAaDwBAKQAazwBAKEAbjwBAJ8AcTwBAJwAdDwBAJkAdzwBAJYAejwBAJMAfTwBAJAAgDwBAI0AgzwBAIsAhjwBAIgAiTwBAIUAjDwBAIIAjzwBAH8AkjwBAHwAlTwBAHkAmDwBAHYAmzwBAHMAnjwBAHEAoTwBAG4ApDwBAGsApzwBAGgAqjwBAGYArTwBAGMAsDwBAGEAszwBAF4AtjwBAFwAuTwBAFkAvDwBAFcAvzwBAFQAwjwBAFIAxTwBAFAAyDwBAE0AyzwBAEsAzjwBAEkA0TwBAEYA1DwBAEQA1zwBAEIA2jwBAD8A3TwBAD0A4DwBADsA4zwBADkA5jwBADcA6TwBADQA7DwBADIA7zwBADAA8jwBAC4A9TwBACwA+DwBACoA+zwBACgA/jwBACYAAT0BACQABD0BACIABz0BACAACj0BAB4ADT0BABwAED0BABoAEz0BABgAFj0BABYAGT0BABQAHD0BABMAHz0BABEAIj0BAA8AJT0BAA0AKD0BAAsAKz0BAAgALj0BAAYAMT0BAAQAND0BAAIAOj0BAP//PT0BAP7/QD0BAP7/Qz0BAP7/Rj0BAP7/ST0BAP7/TD0BAP//WD0BAAEAWz0BAAMAXj0BAAUAYT0BAAkAZD0BAA0AZz0BABIAaj0BABcAbT0BABwAcD0BACAAcz0BACUAdj0BACkAeT0BACsAfD0BAC0Afz0BAC4Agj0BAC4AhT0BAC0AiD0BACsAiz0BACkAjj0BACcAkT0BACQAlD0BACIAlz0BACAAmj0BAB0AnT0BABoAoD0BABgAoz0BABUApj0BABIAqT0BABAArD0BAA0Arz0BAAoAsj0BAAcAtT0BAAUAuD0BAAIAuz0BAP//vj0BAPz/wT0BAPn/xD0BAPb/xz0BAPT/yj0BAPH/zT0BAO7/0D0BAOv/0z0BAOn/1j0BAOb/2T0BAOP/3D0BAOH/3z0BAN7/4j0BANv/5T0BANn/6D0BANf/6z0BANT/7j0BANL/8T0BAND/9D0BAM3/9z0BAMv/+j0BAMn//T0BAMf/AD4BAMX/Az4BAMP/Bj4BAMH/CT4BAL//DD4BAL3/Dz4BALv/Ej4BALn/FT4BALf/GD4BALX/Gz4BALP/Hj4BALH/IT4BALD/JD4BAK7/Jz4BAKz/Kj4BAKr/LT4BAKj/MD4BAKf/Mz4BAKX/Nj4BAKP/OT4BAKL/PD4BAKD/Pz4BAJ7/Qj4BAJ3/RT4BAJv/SD4BAJr/Sz4BAJj/Tj4BAJf/UT4BAJX/VD4BAJT/Vz4BAJL/Wj4BAJH/XT4BAI//YD4BAI7/Yz4BAI3/Zj4BAI7/aT4BAJL/bD4BAJf/bz4BAJ3/cj4BAKX/dT4BAK//eD4BALj/ez4BAMP/fj4BAM7/gT4BANj/hD4BAOL/hz4BAOz/ij4BAPT/lj4BAP//mT4BAPz/nD4BAPj/nz4BAPP/oj4BAO7/pT4BAOf/qD4BAOH/qz4BANn/rj4BANL/sT4BAMr/tD4BAML/tz4BALr/uj4BALP/vT4BAKz/wD4BAKf/wz4BAKL/xj4BAKD/yT4BAJ3/zD4BAJv/zz4BAJn/0j4BAJb/1T4BAJT/2D4BAJH/2z4BAI//3j4BAIz/4T4BAIr/5D4BAIf/5z4BAIX/6j4BAIL/7T4BAID/8D4BAH3/8z4BAHv/9j4BAHj/+T4BAHX//D4BAHP//z4BAHD/Aj8BAG7/BT8BAGv/CD8BAGn/Cz8BAGb/Dj8BAGT/ET8BAGL/FD8BAF//Fz8BAF3/Gj8BAFv/HT8BAFn/ID8BAFb/Iz8BAFT/Jj8BAFL/KT8BAFD/LD8BAE7/Lz8BAEz/Mj8BAEr/NT8BAEj/OD8BAEf/Oz8BAEX/Pj8BAEP/QT8BAEH/RD8BAED/Rz8BAD7/Sj8BADz/TT8BADv/UD8BADn/Uz8BADj/Vj8BADb/WT8BADT/XD8BADP/Xz8BADH/Yj8BADD/ZT8BAC7/aD8BAC3/az8BACz/bj8BACr/cT8BACn/dD8BACj/dz8BACb/ej8BACX/fT8BACT/gD8BACL/gz8BACH/hj8BACD/iT8BAB//jD8BAB3/jz8BABz/kj8BABv/lT8BABr/mD8BABn/mz8BABj/nj8BABf/oT8BABf/pD8BABz/pz8BACX/qj8BADH/rT8BAED/sD8BAFH/sz8BAGT/tj8BAHj/uT8BAI3/vD8BAKL/vz8BALf/wj8BAMr/xT8BANv/yD8BAOr/1D8BAP7/1z8BAPn/2j8BAPL/3T8BAOj/4D8BAN3/4z8BAND/5j8BAMP/6T8BALT/7D8BAKX/7z8BAJb/8j8BAIf/9T8BAHn/+D8BAGz/+z8BAGH//j8BAFj/AUABAFL/BEABAE//B0ABAE3/CkABAEv/DUABAEn/EEABAEf/E0ABAEX/FkABAEL/GUABAED/HEABAD7/H0ABADz/IkABADr/JUABADj/KEABADb/K0ABADT/LkABADL/MUABADD/NEABAC7/N0ABACz/OkABACr/PUABACj/QEABACb/Q0ABACT/RkABACL/SUABACH/TEABAB//T0ABAB3/UkABABz/VUABABr/WEABABj/W0ABABf/XkABABX/YUABABT/ZEABABL/Z0ABABH/akABAA//bUABAA7/cEABAA3/c0ABAAv/dkABAAr/eUABAAn/fEABAAf/f0ABAAb/gkABAAX/hUABAAT/iEABAAP/i0ABAAH/jkABAAD/kUABAP/+lEABAP7+l0ABAP3+mkABAPz+nUABAPv+oEABAPr+o0ABAPn+pkABAPj+qUABAPf+rEABAPb+r0ABAPb+skABAPX+tUABAPT+uEABAPP+u0ABAPL+vkABAPL+wUABAPH+xEABAPD+x0ABAO/+ykABAO/+zUABAO7+0EABAO3+00ABAO3+1kABAOz+2UABAOv+3EABAOv+30ABAOz+4kABAPP+5UABAP7+6EABAA3/60ABACD/7kABADX/8UABAEz/9EABAGT/90ABAH3/+kABAJX//UABAK3/AEEBAMP/A0EBANf/BkEBAOf/EkEBAP7/FUEBAPn/GEEBAPL/G0EBAOn/HkEBAN//IUEBANL/JEEBAMT/J0EBALb/KkEBAKf/LUEBAJj/MEEBAIn/M0EBAHv/NkEBAG7/OUEBAGT/PEEBAFv/P0EBAFX/QkEBAFP/RUEBAFH/SEEBAE//S0EBAE3/TkEBAEz/UUEBAEr/VEEBAEn/V0EBAEf/WkEBAEb/XUEBAET/YEEBAEP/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ReYBAAUASOYBAAUAS+YBAAQATuYBAAQAUeYBAAMAVOYBAAMAV+YBAAMAWuYBAAIAXeYBAAIAYOYBAAIAY+YBAAIAZuYBAAEAaeYBAAEAbOYBAAEAb+YBAAEAcuYBAAEAdeYBAAEAouYBAP//peYBAP//qOYBAP//q+YBAP//ruYBAP//seYBAP//tOYBAP//t+YBAP//uuYBAP//veYBAP//wOYBAP//w+YBAP//xuYBAP//yeYBAP//zOYBAP//z+YBAP//0uYBAP//1eYBAP//2OYBAP//2+YBAP//3uYBAP//4eYBAP//5OYBAP//5+YBAP//6uYBAP//7eYBAP//8OYBAP//8+YBAP//9uYBAP//+eYBAP///OYBAP///+YBAP//AucBAP//BecBAP//COcBAP//C+cBAP7/DucBAP7/EecBAP7/FOcBAP7/F+cBAP7/GucBAP7/HecBAP7/IOcBAP7/I+cBAP7/JucBAP7/KecBAP7/LOcBAP7/L+cBAP7/MucBAP//NecBAP//OOcBAP//O+cBAP//PucBAP//QecBAP//VucBAAEAWecBAAQAXOcBAAcAX+cBAAsAYucBAA8AZecBABQAaOcBABcAa+cBABsAbucBAB4AcecBACAAdOcBACIAd+cBACMAeucBACMAfecBACMAgOcBACIAg+cBACAAhucBAB4AiecBABwAjOcBABoAj+cBABgAkucBABYAlecBABQAmOcBABIAm+cBABEAnucBAA8AoecBAA4ApOcBAA0Ap+cBAAwAqucBAAoArecBAAkAsOcBAAgAs+cBAAcAtucBAAcAuecBAAYAvOcBAAUAv+cBAAQAwucBAAQAxecBAAMAyOcBAAMAy+cBAAIAzucBAAIA0ecBAAEA1OcBAAEA1+cBAAEA4+cBAP//5ucBAP//6ecBAP//7OcBAP//7+cBAP7/8ucBAP7/9ecBAP7/+OcBAP7/++cBAP7//ucBAP7/AegBAP7/BOgBAP3/B+gBAP3/CugBAP3/DegBAP3/EOgBAP3/E+gBAP3/FugBAP3/GegBAP3/HOgBAP3/H+gBAP3/IugBAPz/JegBAPz/KOgBAPz/K+gBAPz/LugBAPz/MegBAPz/NOgBAPz/N+gBAPz/OugBAPz/PegBAPz/QOgBAPz/Q+gBAPz/RugBAPv/SegBAPv/TOgBAPv/T+gBAPv/UugBAPv/VegBAPv/WOgBAPv/W+gBAPv/XugBAPv/YegBAPv/ZOgBAPv/Z+gBAPv/augBAPv/begBAPv/cOgBAPz/c+gBAPz/dugBAP3/eegBAP3/fOgBAP7/f+gBAP7/gugBAP//hegBAP//iOgBAP//lOgBAAQAl+gBAAsAmugBABUAnegBACEAoOgBAC0Ao+gBADsApugBAEgAqegBAFQArOgBAF8Ar+gBAGkAsugBAHEAtegBAHcAuOgBAHoAu+gBAHwAvugBAHsAwegBAHcAxOgBAHIAx+gBAGwAyugBAGYAzegBAGAA0OgBAFsA0+gBAFUA1ugBAFAA2egBAEsA3OgBAEYA3+gBAEIA4ugBAD0A5egBADkA6OgBADUA6+gBADEA7ugBAC0A8egBACoA9OgBACcA9+gBACMA+ugBACAA/egBAB4AAOkBABsAA+kBABgABukBABYACekBABQADOkBABIAD+kBABAAEukBAA4AFekBAAwAGOkBAAoAG+kBAAkAHukBAAcAIekBAAYAJOkBAAUAJ+kBAAQAKukBAAIALekBAAEAMOkBAAEANukBAP//OekBAP7/POkBAP3/P+kBAP3/QukBAPz/RekBAPz/SOkBAPv/S+kBAPv/TukBAPr/UekBAPr/VOkBAPn/V+kBAPn/WukBAPn/XekBAPj/YOkBAPj/Y+kBAPj/ZukBAPf/aekBAPf/bOkBAPf/b+kBAPf/cukBAPb/dekBAPb/eOkBAPb/e+kBAPb/fukBAPX/gekBAPX/hOkBAPX/h+kBAPX/iukBAPX/jekBAPT/kOkBAPT/k+kBAPT/lukBAPT/mekBAPP/nOkBAPP/n+kBAPP/oukBAPP/pekBAPT/qOkBAPT/q+kBAPX/rukBAPb/sekBAPf/tOkBAPj/t+kBAPn/uukBAPr/vekBAPv/wOkBAP3/w+kBAP7/xukBAP//0ukBAAYA1ekBABMA2OkBACYA2+kBAD0A3ukBAFcA4ekBAHQA5OkBAJAA5+kBAK0A6ukBAMgA7ekBAOEA8OkBAPcA8+kBAAkB9ukBABcB+ekBACAB/OkBACMB/+kBACEBAuoBABkBBeoBAA8BCOoBAAYBC+oBAPwADuoBAPMAEeoBAOkAFOoBAOAAF+oBANcAGuoBAM0AHeoBAMQAIOoBALsAI+oBALIAJuoBAKkAKeoBAKEALOoBAJgAL+oBAJAAMuoBAIgANeoBAIAAOOoBAHkAO+oBAHEAPuoBAGoAQeoBAGMAROoBAFwAR+oBAFYASuoBAFAATeoBAEoAUOoBAEQAU+oBAD4AVuoBADkAWeoBADQAXOoBAC8AX+oBACsAYuoBACYAZeoBACIAaOoBAB4Aa+oBABsAbuoBABcAceoBABQAdOoBABEAd+oBAA4AeuoBAAsAfeoBAAkAgOoBAAYAg+oBAAQAhuoBAAIAjOoBAP7/j+oBAPz/kuoBAPr/leoBAPn/mOoBAPj/m+oBAPb/nuoBAPX/oeoBAPT/pOoBAPP/p+oBAPL/quoBAPH/reoBAPD/sOoBAO//s+oBAO7/tuoBAO3/ueoBAO3/vOoBAOz/v+oBAOv/wuoBAOv/xeoBAOr/yOoBAOr/y+oBAOn/zuoBAOn/0eoBAOj/1OoBAOj/1+oBAOf/2uoBAOf/3eoBAOf/4OoBAOf/4+oBAOf/5uoBAOn/6eoBAOr/7OoBAOz/7+oBAO7/8uoBAPD/9eoBAPL/+OoBAPX/++oBAPf//uoBAPn/AesBAPv/BOsBAP3/EOsBAAgAE+sBABgAFusBAC8AGesBAE4AHOsBAHIAH+sBAJoAIusBAMQAJesBAPAAKOsBABsBK+sBAEUBLusBAGwBMesBAI4BNOsBAKsBN+sBAMEBOusBAM8BPesBANUBQOsBANABQ+sBAMoBRusBAMIBSesBALsBTOsBALIBT+sBAKkBUusBAKABVesBAJcBWOsBAI0BW+sBAIMBXusBAHgBYesBAG0BZOsBAGIBZ+sBAFcBausBAEwBbesBAEEBcOsBADUBc+sBACkBdusBAB4BeesBABIBfOsBAAcBf+sBAPsAgusBAPAAhesBAOUAiOsBANkAi+sBAM4AjusBAMQAkesBALkAlOsBAK4Al+sBAKQAmusBAJoAnesBAJAAoOsBAIcAo+sBAH4ApusBAHUAqesBAGwArOsBAGMAr+sBAFsAsusBAFQAtesBAEwAuOsBAEUAu+sBAD4AvusBADcAwesBADEAxOsBACsAx+sBACUAyusBACAAzesBABsA0OsBABYA0+sBABEA1usBAA0A2esBAAkA3OsBAAUA3+sBAAEA4usBAP7/5esBAPv/6OsBAPj/6+sBAPX/7usBAPL/8esBAO//9OsBAO3/9+sBAOv/+usBAOj//esBAOb/AOwBAOX/A+wBAOP/BuwBAOH/CewBAOD/DOwBAN7/D+wBAN3/EuwBANv/FewBANr/GOwBANn/G+wBANj/HuwBANj/IewBANn/JOwBANr/J+wBANz/KuwBAN//LewBAOL/MOwBAOb/M+wBAOn/NuwBAO3/OewBAPH/POwBAPX/P+wBAPj/QuwBAPv/TuwBAAYAUewBABMAVOwBACgAV+wBAEMAWuwBAGMAXewBAIkAYOwBALMAY+wBAOAAZuwBAA4BaewBADwBbOwBAGgBb+wBAJIBcuwBALcBdewBANcBeOwBAO4Be+wBAP0BfuwBAAICgewBAAQChOwBAAUCh+wBAAUCiuwBAAUCjewBAAQCkOwBAAICk+wBAAACluwBAP0BmewBAPkBnOwBAPUBn+wBAO8BouwBAOoBpewBAOQBqOwBAN0Bq+wBANUBruwBAM4BsewBAMUBtOwBALwBt+wBALMBuuwBAKkBvewBAJ8BwOwBAJUBw+wBAIoBxuwBAH8ByewBAHQBzOwBAGkBz+wBAF0B0uwBAFEB1ewBAEUB2OwBADkB2+wBAC0B3uwBACEB4ewBABQB5OwBAAgB5+wBAPwA6uwBAPAA7ewBAOQA8OwBANgA8+wBAMwA9uwBAMAA+ewBALUA/OwBAKoA/+wBAJ8AAu0BAJQABe0BAIkACO0BAH8AC+0BAHUADu0BAGsAEe0BAGIAFO0BAFgAF+0BAE8AGu0BAEcAHe0BAD8AIO0BADcAI+0BAC8AJu0BACcAKe0BACAALO0BABoAL+0BABMAMu0BAA0ANe0BAAcAOO0BAAEAO+0BAPz/Pu0BAPb/Qe0BAPH/RO0BAO3/R+0BAOj/Su0BAOT/Te0BAOD/UO0BANz/U+0BANj/Vu0BANX/We0BANL/XO0BAND/X+0BAM//Yu0BAND/Ze0BANH/aO0BANT/a+0BANf/bu0BANv/ce0BAOD/dO0BAOX/d+0BAOv/eu0BAPD/fe0BAPX/gO0BAPn/jO0BAAMAj+0BAAoAku0BABYAle0BACUAmO0BADkAm+0BAFEAnu0BAGwAoe0BAIsApO0BAKsAp+0BAM0Aqu0BAPAAre0BABIBsO0BADIBs+0BAE8Btu0BAGcBue0BAHoBvO0BAIYBv+0BAI8Bwu0BAJkBxe0BAKEByO0BAKoBy+0BALIBzu0BALkB0e0BAMAB1O0BAMcB1+0BAM0B2u0BANIB3e0BANcB4O0BANsB4+0BAN4B5u0BAOEB6e0BAOQB7O0BAOUB7+0BAOYB8u0BAOcB9e0BAOYB+O0BAOUB++0BAOQB/u0BAOIBAe4BAN8BBO4BANwBB+4BANgBCu4BANMBDe4BAM4BEO4BAMgBE+4BAMIBFu4BALsBGe4BALMBHO4BAKsBH+4BAKMBIu4BAJoBJe4BAJEBKO4BAIcBK+4BAH0BLu4BAHIBMe4BAGcBNO4BAFwBN+4BAFEBOu4BAEUBPe4BADkBQO4BAC0BQ+4BACEBRu4BABUBSe4BAAkBTO4BAPwAT+4BAPAAUu4BAOMAVe4BANcAWO4BAMsAW+4BAL4AXu4BALIAYe4BAKYAZO4BAJoAZ+4BAI8Aau4BAIMAbe4BAHgAcO4BAG0Ac+4BAGIAdu4BAFcAee4BAE0AfO4BAEMAf+4BADkAgu4BAC8Ahe4BACYAiO4BAB0Ai+4BABQAju4BAAsAke4BAAMAlO4BAPv/l+4BAPP/mu4BAO3/ne4BAOf/oO4BAOL/o+4BAN//pu4BAN7/qe4BAN7/rO4BAN//r+4BAOL/su4BAOX/te4BAOr/uO4BAO//u+4BAPP/vu4BAPj/yu4BAAEAze4BAAIA0O4BAAUA0+4BAAoA1u4BABAA2e4BABkA3O4BACMA3+4BADAA4u4BAD4A5e4BAE4A6O4BAF8A6+4BAHAA7u4BAIIA8e4BAJMA9O4BAKMA9+4BALEA+u4BALwA/e4BAMcAAO8BANEAA+8BANsABu8BAOYACe8BAPAADO8BAPsAD+8BAAUBEu8BAA8BFe8BABoBGO8BACQBG+8BAC0BHu8BADcBIe8BAEEBJO8BAEoBJ+8BAFMBKu8BAFwBLe8BAGQBMO8BAGwBM+8BAHQBNu8BAHwBOe8BAIMBPO8BAIkBP+8BAI8BQu8BAJUBRe8BAJsBSO8BAJ8BS+8BAKQBTu8BAKcBUe8BAKsBVO8BAK0BV+8BAK8BWu8BALEBXe8BALIBYO8BALIBY+8BALIBZu8BALEBae8BALABbO8BAK4Bb+8BAKsBcu8BAKgBde8BAKQBeO8BAJ8Be+8BAJoBfu8BAJQBge8BAI4BhO8BAIcBh+8BAIABiu8BAHgBje8BAHABkO8BAGcBk+8BAF4Blu8BAFQBme8BAEoBnO8BAEABn+8BADUBou8BACoBpe8BAB8BqO8BABMBq+8BAAcBru8BAPsAse8BAO8AtO8BAOMAt+8BANcAuu8BAMoAve8BAL4AwO8BALEAw+8BAKUAxu8BAJgAye8BAIwAzO8BAH8Az+8BAHMA0u8BAGcA1e8BAFoA2O8BAEwA2+8BAD4A3u8BADAA4e8BACQA5O8BABgA5+8BAA8A6u8BAAcA7e8BAAEA8O8BAP3/8+8BAPv/9u8BAPr/+e8BAPr//O8BAPz/CPABAP//C/ABAP3/DvABAPr/EfABAPf/FPABAPT/F/ABAPH/GvABAO//HfABAO3/IPABAOz/I/ABAOz/JvABAO3/KfABAO//LPABAPL/L/ABAPb/MvABAPv/OPABAAYAO/ABAAwAPvABABMAQfABABkARPABACAAR/ABACcASvABAC4ATfABADYAUPABAD0AU/ABAEUAVvABAE0AWfABAFUAXPABAF0AX/ABAGYAYvABAG4AZfABAHcAaPABAIAAa/ABAIgAbvABAJEAcfABAJoAdPABAKQAd/ABAK0AevABALYAffABAL8AgPABAMgAg/ABANEAhvABANoAifABAOMAjPABAOwAj/ABAPUAkvABAP4AlfABAAYBmPABAA4Bm/ABABYBnvABAB4BofABACYBpPABAC0Bp/ABADQBqvABADsBrfABAEEBsPABAEcBs/ABAEwBtvABAFEBufABAFUBvPABAFkBv/ABAF0BwvABAGABxfABAGIByPABAGQBy/ABAGUBzvABAGYB0fABAGYB1PABAGUB1/ABAGQB2vABAGIB3fABAGAB4PABAF0B4/ABAFoB5vABAFYB6fABAFEB7PABAEwB7/ABAEcB8vABAEAB9fABADoB+PABADIB+/ABACsB/vABACMBAfEBABoBBPEBABEBB/EBAAgBCvEBAP4ADfEBAPQAEPEBAOkAE/EBAN0AFvEBAMwAGfEBALkAHPEBAKQAH/EBAI4AIvEBAHgAJfEBAGMAKPEBAE8AK/EBAD0ALvEBAC0AMfEBAB8ANPEBABQAN/EBAAwAOvEBAAYARvEBAP7/SfEBAPr/TPEBAPP/T/EBAOv/UvEBAOL/VfEBANj/WPEBAM3/W/EBAML/XvEBALf/YfEBAKz/ZPEBAKP/Z/EBAJr/avEBAJP/bfEBAI3/cPEBAIn/c/EBAIj/dvEBAIn/efEBAIv/fPEBAIz/f/EBAI7/gvEBAJH/hfEBAJP/iPEBAJX/i/EBAJj/jvEBAJv/kfEBAJ7/lPEBAKH/l/EBAKX/mvEBAKj/nfEBAKz/oPEBALD/o/EBALX/pvEBALn/qfEBAL7/rPEBAMP/r/EBAMj/svEBAM3/tfEBANP/uPEBANn/u/EBAN//vvEBAOX/wfEBAOv/xPEBAPL/x/EBAPn/zfEBAAcA0PEBAA8A0/EBABYA1vEBAB4A2fEBACYA3PEBAC4A3/EBADcA4vEBAD8A5fEBAEgA6PEBAFAA6/EBAFkA7vEBAGIA8fEBAGoA9PEBAHMA9/EBAHwA+vEBAIQA/fEBAI0AAPIBAJUAA/IBAJ0ABvIBAKYACfIBAK0ADPIBALUAD/IBAL0AEvIBAMQAFfIBAMsAGPIBANEAG/IBANgAHvIBAN4AIfIBAOMAJPIBAOkAJ/IBAO0AKvIBAPIALfIBAPYAMPIBAPkAM/IBAPwANvIBAP8AOfIBAAEBPPIBAAMBP/IBAAQBQvIBAAQBRfIBAAQBSPIBAAMBS/IBAAIBTvIBAAEBUfIBAP0AVPIBAPQAV/IBAOYAWvIBANUAXfIBAMEAYPIBAKsAY/IBAJQAZvIBAH0AafIBAGYAbPIBAFEAb/IBAD0AcvIBACsAdfIBABwAePIBABAAhPIBAP3/h/IBAPf/ivIBAO3/jfIBAOL/kPIBANT/k/IBAMT/lvIBALP/mfIBAKL/nPIBAJD/n/IBAH//ovIBAG7/pfIBAF7/qPIBAFD/q/IBAEX/rvIBADz/sfIBADb/tPIBADX/t/IBADT/uvIBADP/vfIBADL/wPIBADL/w/IBADH/xvIBADH/yfIBADD/zPIBADD/z/IBADD/0vIBADD/1fIBADD/2PIBADD/2/IBADD/3vIBADD/4fIBADD/5PIBADH/5/IBADL/6vIBADL/7fIBADP/8PIBADT/8/IBADb/9vIBADf/+fIBADn//PIBADv///IBAD3/AvMBAD//BfMBAEH/CPMBAET/C/MBAEf/DvMBAEr/EfMBAE3/FPMBAFH/F/MBAFT/GvMBAFn/HfMBAF3/IPMBAGH/I/MBAGb/JvMBAGv/KfMBAHH/LPMBAHb/L/MBAHz/MvMBAIL/NfMBAIj/OPMBAI7/O/MBAJX/PvMBAJz/QfMBAKP/RPMBAKr/R/MBALH/SvMBALn/TfMBAMH/UPMBAMj/U/MBAND/VvMBANj/WfMBAOD/XPMBAOn/X/MBAPH/YvMBAPn/ZfMBAAEAaPMBAAoAa/MBABIAbvMBABoAcfMBACIAdPMBACoAd/MBADIAevMBADoAffMBAEIAgPMBAEkAg/MBAFEAhvMBAFgAifMBAF8AjPMBAGYAj/MBAGsAkvMBAG4AlfMBAG8AmPMBAGwAm/MBAGgAnvMBAGEAofMBAFgApPMBAE4Ap/MBAEQAqvMBADgArfMBACwAsPMBACEAs/MBABcAtvMBAA4AwvMBAPz/xfMBAPT/yPMBAOj/y/MBANj/zvMBAMb/0fMBALL/1PMBAJz/1/MBAIX/2vMBAG3/3fMBAFb/4PMBAED/4/MBACv/5vMBABj/6fMBAAn/7PMBAPz+7/MBAPX+8vMBAPL+9fMBAPD++PMBAO7++/MBAO3+/vMBAOv+AfQBAOn+BPQBAOf+B/QBAOb+CvQBAOT+DfQBAOL+EPQBAOH+E/QBAN/+FvQBAN7+GfQBANz+HPQBANv+H/QBANn+IvQBANj+JfQBANb+KPQBANX+K/QBANT+LvQBANP+MfQBANL+NPQBANH+N/QBAND+OvQBAM/+PfQBAM7+QPQBAM3+Q/QBAM3+RvQBAMz+SfQBAMz+TPQBAMz+T/QBAMz+UvQBAMz+VfQBAMz+WPQBAM3+W/QBAM3+XvQBAM7+YfQBAM/+ZPQBAND+Z/QBANH+avQBANP+bfQBANX+cPQBANb+c/QBANj+dvQBANv+efQBAN3+fPQBAOD+f/QBAOP+gvQBAOb+hfQBAOn+iPQBAO3+i/QBAPD+jvQBAPT+kfQBAPn+lPQBAP3+l/QBAAL/mvQBAAf/nfQBAAz/oPQBABH/o/QBABf/pvQBAB3/qfQBACP/rPQBACn/r/QBAC//svQBADb/tfQBAD3/uPQBAET/u/QBAEv/vvQBAFL/wfQBAFr/xPQBAGL/x/QBAGr/yvQBAHH/zfQBAHr/0PQBAIb/0/QBAJL/1vQBAKD/2fQBAK3/3PQBALv/3/QBAMj/4vQBANT/5fQBAN7/6PQBAOf/6/QBAO//7vQBAPX/8fQBAPr/9PQBAP3/APUBAPv/A/UBAPH/BvUBAOL/CfUBAM//DPUBALn/D/UBAJ//EvUBAIT/FfUBAGj/GPUBAEz/G/UBAC//HvUBABT/IfUBAPv+JPUBAOT+J/UBANH+KvUBAML+LfUBALn+MPUBALb+M/UBALT+NvUBALL+OfUBALD+PPUBAK7+P/UBAKz+QvUBAKr+RfUBAKj+SPUBAKb+S/UBAKT+TvUBAKL+UfUBAKD+VPUBAJ/+V/UBAJ3+WvUBAJv+XfUBAJn+YPUBAJf+Y/UBAJX+ZvUBAJP+afUBAJL+bPUBAJD+b/UBAI7+cvUBAI3+dfUBAIv+ePUBAIn+e/UBAIj+fvUBAIb+gfUBAIX+hPUBAIP+h/UBAIL+ivUBAIH+jfUBAID+kPUBAH7+k/UBAH3+lvUBAHz+mfUBAHv+nPUBAHv+n/UBAHr+ovUBAHn+pfUBAHn+qPUBAHj+q/UBAHj+rvUBAHf+sfUBAHf+tPUBAHf+t/UBAHf+uvUBAHf+vfUBAHf+wPUBAHj+w/UBAHj+xvUBAHn+yfUBAHr+zPUBAHv+z/UBAHz+0vUBAH3+1fUBAH7+2PUBAID+2/UBAIL+3vUBAIP+4fUBAIX+5PUBAIj+5/UBAIr+6vUBAI3+7fUBAJD+8PUBAJP+8/UBAJb+9vUBAJn++fUBAJ3+/PUBAKH+//UBAKX+AvYBAKn+BfYBAK7+CPYBALL+C/YBALr+DvYBAMf+EfYBANn+FPYBAO/+F/YBAAn/GvYBACT/HfYBAEH/IPYBAF7/I/YBAHv/JvYBAJb/KfYBALD/LPYBAMb/L/YBANr/MvYBAOr/PvYBAPr/QfYBAO7/RPYBAN3/R/YBAMb/SvYBAKz/TfYBAI//UPYBAG//U/YBAE7/VvYBAC3/WfYBAAz/XPYBAOz+X/YBAM/+YvYBALX+ZfYBAJ/+aPYBAI/+a/YBAIT+bvYBAIH+cfYBAH/+dPYBAH7+d/YBAHz+evYBAHr+ffYBAHn+gPYBAHf+g/YBAHX+hvYBAHT+ifYBAHL+jPYBAHD+j/YBAG/+kvYBAG3+lfYBAGv+mPYBAGr+m/YBAGj+nvYBAGf+ofYBAGX+pPYBAGT+p/YBAGL+qvYBAGH+rfYBAF/+sPYBAF7+s/YBAF3+tvYBAFv+ufYBAFr+vPYBAFn+v/YBAFj+wvYBAFb+xfYBAFX+yPYBAFT+y/YBAFP+zvYBAFL+0fYBAFH+1PYBAFD+1/YBAE/+2vYBAE/+3fYBAE7+4PYBAE3+4/YBAEz+5vYBAEz+6fYBAEv+7PYBAEv+7/YBAEr+8vYBAEr+9fYBAEn++PYBAEn++/YBAEn+/vYBAEj+AfcBAEj+BPcBAEj+B/cBAEj+CvcBAEj+DfcBAEj+EPcBAEn+E/cBAEn+FvcBAEn+GfcBAEr+HPcBAEr+H/cBAEv+IvcBAEz+JfcBAEz+KPcBAE3+K/cBAE7+LvcBAFD+MfcBAFH+NPcBAFL+N/cBAFT+OvcBAFX+PfcBAFf+QPcBAFn+Q/cBAFv+RvcBAF3+SfcBAGL+TPcBAG/+T/cBAIP+UvcBAJz+VfcBALr+WPcBANv+W/cBAP7+XvcBACP/YfcBAEj/ZPcBAGz/Z/cBAI7/avcBAK3/bfcBAMj/cPcBAN//fPcBAPr/f/cBAOz/gvcBANj/hfcBAL//iPcBAKL/i/cBAIH/jvcBAF7/kfcBADn/lPcBABT/l/cBAO/+mvcBAMz+nfcBAKz+oPcBAJD+o/cBAHj+pvcBAGb+qfcBAFz+rPcBAFn+r/cBAFj+svcBAFb+tfcBAFX+uPcBAFT+u/cBAFP+vvcBAFL+wfcBAFH+xPcBAFD+x/cBAE/+yvcBAE7+zfcBAE3+0PcBAEz+0/cBAEv+1vcBAEr+2fcBAEn+3PcBAEj+3/cBAEf+4vcBAEb+5fcBAEb+6PcBAEX+6/cBAET+7vcBAET+8fcBAEP+9PcBAEL+9/cBAEL++vcBAEH+/fcBAEH+APgBAED+A/gBAED+BvgBAED+CfgBAD/+DPgBAD/+D/gBAD/+EvgBAD/+FfgBAD/+GPgBAD7+G/gBAD7+HvgBAD7+IfgBAD7+JPgBAD7+J/gBAD7+KvgBAD7+LfgBAD/+MPgBAD/+M/gBAD/+NvgBAD/+OfgBAED+PPgBAED+P/gBAED+QvgBAEH+RfgBAEH+SPgBAEL+S/gBAEL+TvgBAEP+UfgBAET+VPgBAET+V/gBAEX+WvgBAEb+XfgBAEf+YPgBAEj+Y/gBAEn+ZvgBAEr+afgBAEv+bPgBAEz+b/gBAE3+cvgBAE7+dfgBAE/+ePgBAFH+e/gBAFL+fvgBAFT+gfgBAFX+hPgBAFf+h/gBAFv+ivgBAGj+jfgBAHv+kPgBAJT+k/gBALL+lvgBANP+mfgBAPf+nPgBABz/n/gBAEL/ovgBAGb/pfgBAIn/qPgBAKn/q/gBAMb/rvgBAN3/uvgBAPn/vfgBAOv/wPgBANX/w/gBALv/xvgBAJv/yfgBAHj/zPgBAFL/z/gBACv/0vgBAAT/1fgBAN3+2PgBALn+2/gBAJf+3vgBAHn+4fgBAGH+5PgBAE/+5/gBAET+6vgBAEL+7fgBAEH+8PgBAEH+8/gBAEH+9vgBAED++fgBAED+/PgBAD/+//gBAD/+AvkBAD/+BfkBAD/+CPkBAD7+C/kBAD7+DvkBAD7+EfkBAD7+FPkBAD7+F/kBAD7+GvkBAD7+HfkBAD7+IPkBAD7+I/kBAD7+JvkBAD/+KfkBAD/+LPkBAD/+L/kBAD/+MvkBAED+NfkBAED+OPkBAEH+O/kBAEH+PvkBAEL+QfkBAEL+RPkBAEP+R/kBAEP+SvkBAET+TfkBAEX+UPkBAEX+U/kBAEb+VvkBAEf+WfkBAEj+XPkBAEn+X/kBAEr+YvkBAEv+ZfkBAEz+aPkBAE3+a/kBAE7+bvkBAE/+cfkBAFD+dPkBAFH+d/kBAFL+evkBAFP+ffkBAFX+gPkBAFb+g/kBAFf+hvkBAFn+ifkBAFr+jPkBAFv+j/kBAF3+kvkBAF7+lfkBAGD+mPkBAGH+m/kBAGP+nvkBAGX+ofkBAGb+pPkBAGj+p/kBAGr+qvkBAGv+rfkBAG3+sPkBAG/+s/kBAHH+tvkBAHP+ufkBAHX+vPkBAHf+v/kBAHn+wvkBAHv+xfkBAH/+yPkBAIv+y/kBAJ7+zvkBALX+0fkBANH+1PkBAO/+1/kBABD/2vkBADL/3fkBAFT/4PkBAHX/4/kBAJX/5vkBALL/6fkBAMv/7PkBAOH/+PkBAPn/+/kBAOr//vkBANT/AfoBALn/BPoBAJn/B/oBAHX/CvoBAE//DfoBACf/EPoBAAD/E/oBANn+FvoBALT+GfoBAJL+HPoBAHX+H/oBAF3+IvoBAEz+JfoBAEL+KPoBAED+K/oBAED+LvoBAEH+MfoBAEH+NPoBAEL+N/oBAEL+OvoBAEP+PfoBAEP+QPoBAET+Q/oBAEX+RvoBAEX+SfoBAEb+TPoBAEf+T/oBAEj+UvoBAEn+VfoBAEr+WPoBAEv+W/oBAEz+XvoBAE3+YfoBAE7+ZPoBAE/+Z/oBAFD+avoBAFH+bfoBAFP+cPoBAFT+c/oBAFX+dvoBAFf+efoBAFj+fPoBAFr+f/oBAFv+gvoBAF3+hfoBAF7+iPoBAGD+i/oBAGH+jvoBAGP+kfoBAGX+lPoBAGb+l/oBAGj+mvoBAGr+nfoBAGv+oPoBAG3+o/oBAG/+pvoBAHH+qfoBAHP+rPoBAHX+r/oBAHf+svoBAHj+tfoBAHr+uPoBAHz+u/oBAH7+vvoBAIH+wfoBAIP+xPoBAIX+x/oBAIf+yvoBAIn+zfoBAIv+0PoBAI3+0/oBAJD+1voBAJL+2foBAJT+3PoBAJb+3/oBAJn+4voBAJv+5foBAJ3+6PoBAKD+6/oBAKL+7voBAKX+8foBAKf+9PoBAKr+9/oBAKz++voBAK/+/foBALH+APsBALT+A/sBALj+BvsBAMP+CfsBANT+DPsBAOj+D/sBAAD/EvsBABv/FfsBADf/GPsBAFT/G/sBAHD/HvsBAIz/IfsBAKf/JPsBAL//J/sBANT/KvsBAOb/NvsBAPn/OfsBAOv/PPsBANb/P/sBALv/QvsBAJz/RfsBAHn/SPsBAFT/S/sBAC7/TvsBAAj/UfsBAOP+VPsBAMD+V/sBAKD+WvsBAIX+XfsBAG7+YPsBAF7+Y/sBAFb+ZvsBAFX+afsBAFb+bPsBAFf+b/sBAFn+cvsBAFr+dfsBAFv+ePsBAF3+e/sBAF7+fvsBAGD+gfsBAGH+hPsBAGP+h/sBAGT+ivsBAGb+jfsBAGj+kPsBAGn+k/sBAGv+lvsBAG3+mfsBAG/+nPsBAHH+n/sBAHP+ovsBAHX+pfsBAHf+qPsBAHn+q/sBAHv+rvsBAH3+sfsBAH/+tPsBAIH+t/sBAIT+uvsBAIb+vfsBAIj+wPsBAIr+w/sBAI3+xvsBAI/+yfsBAJH+zPsBAJT+z/sBAJb+0vsBAJj+1fsBAJv+2PsBAJ3+2/sBAJ/+3vsBAKL+4fsBAKT+5PsBAKf+5/sBAKn+6vsBAKz+7fsBAK7+8PsBALH+8/sBALP+9vsBALb++fsBALj+/PsBALv+//sBAL3+AvwBAMD+BfwBAMP+CPwBAMX+C/wBAMj+DvwBAMr+EfwBAM3+FPwBAND+F/wBANL+GvwBANX+HfwBANj+IPwBANv+I/wBAN3+JvwBAOD+KfwBAOP+LPwBAOX+L/wBAOj+MvwBAOv+NfwBAO7+OPwBAPD+O/wBAPP+PvwBAPb+QfwBAPv+RPwBAAT/R/wBABL/SvwBACP/TfwBADb/UPwBAEz/U/wBAGL/VvwBAHn/WfwBAJD/XPwBAKb/X/wBALv/YvwBAM7/ZfwBAN//aPwBAOz/dPwBAPr/d/wBAO3/evwBANr/ffwBAMH/gPwBAKX/g/wBAIb/hvwBAGX/ifwBAEL/jPwBACD/j/wBAP/+kvwBAN/+lfwBAMP+mPwBAKv+m/wBAJj+nvwBAIr+ofwBAIP+pPwBAIP+p/wBAIX+qvwBAIf+rfwBAIj+sPwBAIr+s/wBAIz+tvwBAI7+ufwBAJH+vPwBAJP+v/wBAJX+wvwBAJf+xfwBAJn+yPwBAJz+y/wBAJ7+zvwBAKH+0fwBAKP+1PwBAKX+1/wBAKj+2vwBAKr+3fwBAK3+4PwBALD+4/wBALL+5vwBALX+6fwBALf+7PwBALr+7/wBAL3+8vwBAMD+9fwBAML++PwBAMX++/wBAMj+/vwBAMr+Af0BAM3+BP0BAND+B/0BANP+Cv0BANX+Df0BANj+EP0BANv+E/0BAN3+Fv0BAOD+Gf0BAOP+HP0BAOX+H/0BAOj+Iv0BAOv+Jf0BAO7+KP0BAPD+K/0BAPP+Lv0BAPb+Mf0BAPj+NP0BAPv+N/0BAP7+Ov0BAAH/Pf0BAAP/QP0BAAb/Q/0BAAn/Rv0BAAz/Sf0BAA7/TP0BABH/T/0BABT/Uv0BABf/Vf0BABn/WP0BABz/W/0BAB//Xv0BACH/Yf0BACT/ZP0BACf/Z/0BACr/av0BACz/bf0BAC//cP0BADL/c/0BADT/dv0BADf/ef0BADr/fP0BADz/f/0BAED/gv0BAEj/hf0BAFL/iP0BAF//i/0BAG7/jv0BAH7/kf0BAI//lP0BAKD/l/0BALD/mv0BAMD/nf0BAM//oP0BAN3/o/0BAOn/pv0BAPL/sv0BAPv/tf0BAPD/uP0BAOH/u/0BAM3/vv0BALf/wf0BAJ3/xP0BAIL/x/0BAGb/yv0BAEv/zf0BADD/0P0BABf/0/0BAAH/1v0BAO3+2f0BAN7+3P0BANT+3/0BAM/+4v0BAND+5f0BANL+6P0BANT+6/0BANb+7v0BANn+8f0BANv+9P0BAN7+9/0BAOD++v0BAOP+/f0BAOX+AP4BAOj+A/4BAOr+Bv4BAO3+Cf4BAPD+DP4BAPP+D/4BAPX+Ev4BAPj+Ff4BAPv+GP4BAP7+G/4BAAH/Hv4BAAT/If4BAAb/JP4BAAn/J/4BAAz/Kv4BAA//Lf4BABL/MP4BABX/M/4BABj/Nv4BABv/Of4BAB3/PP4BACD/P/4BACP/Qv4BACb/Rf4BACn/SP4BACv/S/4BAC7/Tv4BADH/Uf4BADT/VP4BADb/V/4BADn/Wv4BADz/Xf4BAD7/YP4BAEH/Y/4BAET/Zv4BAEb/af4BAEn/bP4BAEv/b/4BAE7/cv4BAFH/df4BAFP/eP4BAFb/e/4BAFj/fv4BAFv/gf4BAF3/hP4BAGD/h/4BAGL/iv4BAGX/jf4BAGf/kP4BAGr/k/4BAGz/lv4BAG//mf4BAHH/nP4BAHT/n/4BAHb/ov4BAHj/pf4BAHv/qP4BAH3/q/4BAID/rv4BAIL/sf4BAIT/tP4BAIf/t/4BAIn/uv4BAIv/vf4BAI7/wP4BAJP/w/4BAJr/xv4BAKP/yf4BAKz/zP4BALb/z/4BAMD/0v4BAMr/1f4BANT/2P4BAN3/2/4BAOX/3v4BAO3/4f4BAPP/5P4BAPn/8P4BAP3/8/4BAPb/9v4BAOz/+f4BAOD//P4BANH///4BAMH/Av8BALD/Bf8BAJ7/CP8BAIz/C/8BAHv/Dv8BAGz/Ef8BAF7/FP8BAFL/F/8BAEr/Gv8BAET/Hf8BAEH/IP8BAEP/I/8BAEX/Jv8BAEf/Kf8BAEr/LP8BAEz/L/8BAE//Mv8BAFH/Nf8BAFT/OP8BAFb/O/8BAFn/Pv8BAFz/Qf8BAF//RP8BAGH/R/8BAGT/Sv8BAGf/Tf8BAGr/UP8BAG3/U/8BAHD/Vv8BAHP/Wf8BAHX/XP8BAHj/X/8BAHv/Yv8BAH7/Zf8BAIH/aP8BAIT/a/8BAIf/bv8BAIr/cf8BAI3/dP8BAI//d/8BAJL/ev8BAJX/ff8BAJj/gP8BAJr/g/8BAJ3/hv8BAJ//if8BAKL/jP8BAKT/j/8BAKf/kv8BAKn/lf8BAKz/mP8BAK7/m/8BALD/nv8BALP/of8BALX/pP8BALf/p/8BALr/qv8BALz/rf8BAL7/sP8BAMH/s/8BAMP/tv8BAMX/uf8BAMf/vP8BAMn/v/8BAMz/wv8BAM7/xf8BAND/yP8BANL/y/8BANT/zv8BANb/0f8BANj/1P8BANr/1/8BANz/2v8BAN7/3f8BAOD/4P8BAOL/4/8BAOT/5v8BAOb/6f8BAOj/7P8BAOr/7/8BAOz/8v8BAO3/9f8BAO//+P8BAPH/+/8BAPP//v8BAPX/AQACAPj/BAACAPr/BwACAPz/CgACAP7/EAACAAEAEwACAAIAFgACAAIAGQACAAIAHAACAAIAHwACAAIAIgACAAEALgACAP//MQACAP3/NAACAPv/NwACAPf/OgACAPP/PQACAO7/QAACAOn/QwACAOT/RgACAOD/SQACANv/TAACANf/TwACANX/UgACANP/VQACANL/WAACANL/WwACANP/XgACANX/YQACANf/ZAACANn/ZwACANz/agACAN7/bQACAOD/cAACAOP/cwACAOb/dgACAOj/eQACAOv/fAACAO7/fwACAPD/ggACAPP/hQACAPb/iAACAPn/iwACAPv/jgACAP7/kQACAAEAlAACAAQAlwACAAcAmgACAAoAnQACAAwAoAACAA8AowACABIApgACABUAqQACABcArAACABoArwACAB0AsgACAB8AtQACACIAuAACACUAuwACACcAvgACACkAwQACACwAxAACAC4AxwACADAAygACADMAzQACADUA0AACADcA0wACADkA1gACADsA2QACAD0A3AACAD8A3wACAEEA4gACAEMA5QACAEUA6AACAEcA6wACAEkA7gACAEsA8QACAE0A9AACAE8A9wACAFAA+gACAFIA/QACAFQAAAECAFYAAwECAFgABgECAFkACQECAFsADAECAF0ADwECAF4AEgECAGAAFQECAGIAGAECAGMAGwECAGUAHgECAGYAIQECAGgAJAECAGkAJwECAGsAKgECAGwALQECAG4AMAECAG8AMwECAHEANgECAHIAOQECAHMAPAECAHIAPwECAG4AQgECAGkARQECAGMASAECAFsASwECAFEATgECAEgAUQECAD0AVAECADIAVwECACgAWgECAB4AXQECABQAYAECAAwAbAECAAEAbwECAAQAcgECAAgAdQECAA0AeAECABIAewECABkAfgECAB8AgQECACcAhAECAC4AhwECADYAigECAD4AjQECAEYAkAECAE0AkwECAFQAlgECAFkAmQECAF4AnAECAGAAnwECAGMAogECAGUApQECAGcAqAECAGoAqwECAGwArgECAG8AsQECAHEAtAECAHQAtwECAHYAugECAHkAvQECAHsAwAECAH4AwwECAIAAxgECAIMAyQECAIUAzAECAIgAzwECAIsA0gECAI0A1QECAJAA2AECAJIA2wECAJUA3gECAJcA4QECAJoA5AECAJwA5wECAJ4A6gECAKEA7QECAKMA8AECAKUA8wECAKcA9gECAKoA+QECAKwA/AECAK4A/wECALAAAgICALIABQICALQACAICALYACwICALgADgICALkAEQICALsAFAICAL0AFwICAL8AGgICAMAAHQICAMIAIAICAMQAIwICAMUAJgICAMcAKQICAMgALAICAMoALwICAMwAMgICAM0ANQICAM8AOAICANAAOwICANIAPgICANMAQQICANQARAICANYARwICANcASgICANgATQICANoAUAICANsAUwICANwAVgICAN4AWQICAN8AXAICAOAAXwICAOEAYgICAOMAZQICAOQAaAICAOUAawICAOYAbgICAOcAcQICAOgAdAICAOkAdwICAOkAegICAOQAfQICANsAgAICAM8AgwICAMAAhgICAK8AiQICAJwAjAICAIgAjwICAHMAkgICAF4AlQICAEkAmAICADYAmwICACUAngICABYAqgICAAIArQICAAcAsAICAA4AswICABgAtgICACMAuQICADAAvAICAD0AvwICAEwAwgICAFsAxQICAGoAyAICAHkAywICAIcAzgICAJQA0QICAJ8A1AICAKgA1wICAK4A2gICALEA3QICALMA4AICALUA4wICALcA5gICALkA6QICALsA7AICAL4A7wICAMAA8gICAMIA9QICAMQA+AICAMYA+wICAMgA/gICAMoAAQMCAMwABAMCAM4ABwMCANAACgMCANIADQMCANQAEAMCANYAEwMCANgAFgMCANoAGQMCANwAHAMCAN4AHwMCAN8AIgMCAOEAJQMCAOMAKAMCAOQAKwMCAOYALgMCAOgAMQMCAOkANAMCAOsANwMCAOwAOgMCAO4APQMCAO8AQAMCAPEAQwMCAPIARgMCAPMASQMCAPUATAMCAPYATwMCAPcAUgMCAPkAVQMCAPoAWAMCAPsAWwMCAPwAXgMCAP0AYQMCAP8AZAMCAAABZwMCAAEBagMCAAIBbQMCAAMBcAMCAAQBcwMCAAUBdgMCAAYBeQMCAAcBfAMCAAgBfwMCAAkBggMCAAoBhQMCAAoBiAMCAAsBiwMCAAwBjgMCAA0BkQMCAA4BlAMCAA4BlwMCAA8BmgMCABABnQMCABEBoAMCABEBowMCABIBpgMCABMBqQMCABMBrAMCABQBrwMCABUBsgMCABUBtQMCABQBuAMCAA0BuwMCAAIBvgMCAPMAwQMCAOAAxAMCAMsAxwMCALQAygMCAJwAzQMCAIMA0AMCAGsA0wMCAFMA1gMCAD0A2QMCACkA3AMCABkA6AMCAAIA6wMCAAcA7gMCAA4A8QMCABcA9AMCACEA9wMCAC4A+gMCADwA/QMCAEoAAAQCAFkAAwQCAGgABgQCAHcACQQCAIUADAQCAJIADwQCAJwAEgQCAKUAFQQCAKsAGAQCAK0AGwQCAK8AHgQCALEAIQQCALMAJAQCALQAJwQCALYAKgQCALcALQQCALkAMAQCALoAMwQCALwANgQCAL0AOQQCAL8APAQCAMAAPwQCAMEAQgQCAMIARQQCAMQASAQCAMUASwQCAMYATgQCAMcAUQQCAMgAVAQCAMkAVwQCAMoAWgQCAMsAXQQCAMwAYAQCAM0AYwQCAM4AZgQCAM4AaQQCAM8AbAQCANAAbwQCANEAcgQCANEAdQQCANIAeAQCANMAewQCANQAfgQCANQAgQQCANUAhAQCANYAhwQCANYAigQCANcAjQQCANgAkAQCANgAkwQCANkAlgQCANkAmQQCANoAnAQCANoAnwQCANsAogQCANsApQQCANwAqAQCANwAqwQCAN0ArgQCAN0AsQQCAN0AtAQCAN4AtwQCAN4AugQCAN4AvQQCAN8AwAQCAN8AwwQCAN8AxgQCAN8AyQQCAOAAzAQCAOAAzwQCAOAA0gQCAOAA1QQCAOAA2AQCAN8A2wQCAN8A3gQCAN8A4QQCAN4A5AQCAN0A5wQCAN0A6gQCANwA7QQCANsA8AQCANoA8wQCANcA9gQCANAA+QQCAMYA/AQCALkA/wQCAKkAAgUCAJcABQUCAIUACAUCAHEACwUCAF4ADgUCAEwAEQUCADoAFAUCACoAFwUCABwAGgUCABEAJgUCAAEAKQUCAAQALAUCAAgALwUCAA4AMgUCABUANQUCAB0AOAUCACYAOwUCADAAPgUCADoAQQUCAEQARAUCAE4ARwUCAFcASgUCAGAATQUCAGcAUAUCAG0AUwUCAHEAVgUCAHMAWQUCAHQAXAUCAHUAXwUCAHYAYgUCAHcAZQUCAHgAaAUCAHkAawUCAHoAbgUCAHsAcQUCAHwAdAUCAH0AdwUCAH0AegUCAH4AfQUCAH8AgAUCAH8AgwUCAIAAhgUCAIAAiQUCAIEAjAUCAIEAjwUCAIEAkgUCAIIAlQUCAIIAmAUCAIIAmwUCAIIAngUCAIMAoQUCAIMApAUCAIMApwUCAIMAqgUCAIMArQUCAIMAsAUCAIQAswUCAIQAtgUCAIQAuQUCAIQAvAUCAIQAvwUCAIQAwgUCAIQAxQUCAIUAyAUCAIUAywUCAIUAzgUCAIUA0QUCAIUA1AUCAIUA1wUCAIUA2gUCAIUA3QUCAIUA4AUCAIQA4wUCAIQA5gUCAIQA6QUCAIMA7AUCAIMA7wUCAIIA8gUCAIIA9QUCAIEA+AUCAIAA+wUCAIAA/gUCAH8AAQYCAH4ABAYCAH0ABwYCAHwACgYCAHsADQYCAHoAEAYCAHkAEwYCAHgAFgYCAHYAGQYCAHUAHAYCAHQAHwYCAHIAIgYCAHEAJQYCAHAAKAYCAG4AKwYCAG0ALgYCAGsAMQYCAGkANAYCAGUANwYCAF4AOgYCAFcAPQYCAE8AQAYCAEYAQwYCADwARgYCADMASQYCACoATAYCACEATwYCABkAUgYCABIAVQYCAAwAWAYCAAcAZwYCAAEAagYCAAMAbQYCAAUAcAYCAAgAcwYCAAsAdgYCAA8AeQYCABQAfAYCABgAfwYCAB0AggYCACEAhQYCACYAiAYCACoAiwYCAC0AjgYCADAAkQYCADIAlAYCADMAlwYCADQAmgYCADUAnQYCADYAoAYCADYAowYCADcApgYCADcAqQYCADgArAYCADgArwYCADkAsgYCADkAtQYCADkAuAYCADoAuwYCADoAvgYCADoAwQYCADoAxAYCADsAxwYCADsAygYCADsAzQYCADsA0AYCADsA0wYCADsA1gYCADsA2QYCADsA3AYCADsA3wYCADsA4gYCADsA5QYCADsA6AYCADsA6wYCADsA7gYCADoA8QYCADoA9AYCADoA9wYCADoA+gYCADkA/QYCADkAAAcCADkAAwcCADgABgcCADgACQcCADgADAcCADcADwcCADcAEgcCADYAFQcCADYAGAcCADUAGwcCADUAHgcCADQAIQcCADQAJAcCADMAJwcCADIAKgcCADIALQcCADEAMAcCADEAMwcCADAANgcCAC8AOQcCAC4APAcCAC4APwcCAC0AQgcCACwARQcCACsASAcCACsASwcCACoATgcCACkAUQcCACgAVAcCACgAVwcCACcAWgcCACYAXQcCACUAYAcCACQAYwcCACMAZgcCACMAaQcCACIAbAcCACEAbwcCACAAcgcCAB4AdQcCABwAeAcCABkAewcCABcAfgcCABQAgQcCABEAhAcCAA4AhwcCAAsAigcCAAkAjQcCAAcAkAcCAAUAkwcCAAMAlgcCAAIArgcCAAEAsQcCAAEAtAcCAAIAtwcCAAMAugcCAAQAvQcCAAUAwAcCAAcAwwcCAAgAxgcCAAkAyQcCAAoAzAcCAAsAzwcCAAwA0gcCAA0A1QcCAA0A2AcCAA4A2wcCAA4A3gcCAA4A4QcCAA8A5AcCAA8A5wcCABAA6gcCABAA7QcCABAA8AcCABAA8wcCABEA9gcCABEA+QcCABEA/AcCABEA/wcCABEAAggCABEABQgCABEACAgCABEACwgCABEADggCABEAEQgCABEAFAgCABEAFwgCABEAGggCABEAHQgCABEAIAgCABEAIwgCABAAJggCABAAKQgCABAALAgCABAALwgCABAAMggCABAANQgCABAAOAgCAA8AOwgCAA8APggCAA8AQQgCAA8ARAgCAA8ARwgCAA4ASggCAA4ATQgCAA4AUAgCAA4AUwgCAA4AVggCAA0AWQgCAA0AXAgCAA0AXwgCAA0AYggCAAwAZQgCAAwAaAgCAAwAawgCAAwAbggCAAsAcQgCAAsAdAgCAAsAdwgCAAsAeggCAAoAfQgCAAoAgAgCAAoAgwgCAAkAhggCAAkAiQgCAAkAjAgCAAkAjwgCAAgAkggCAAgAlQgCAAgAmAgCAAgAmwgCAAcAnggCAAcAoQgCAAcApAgCAAYApwgCAAYAqggCAAYArQgCAAYAsAgCAAUAswgCAAUAtggCAAQAuQgCAAQAvAgCAAMAvwgCAAMAwggCAAIAxQgCAAIAyAgCAAEAywgCAAEAzggCAAEA5ggCAP//6QgCAP//7AgCAP7/7wgCAP7/8ggCAP7/9QgCAP3/+AgCAP3/+wgCAP3//ggCAP3/AQkCAP3/BAkCAP3/BwkCAP3/CgkCAP7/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"], [20578, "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5sQAAPT/6cQAAPX/7MQAAPj/78QAAPv/8sQAAP//9cQAAAMA+MQAAAgA+8QAAAwA/sQAABAAAcUAABUABMUAABoAB8UAAB4ACsUAACMADcUAACgAEMUAAC0AE8UAADIAFsUAADYAGcUAADsAHMUAAD8AH8UAAEQAIsUAAEgAJcUAAEwAKMUAAFAAK8UAAFQALsUAAFgAMcUAAFwANMUAAF8AN8UAAGIAOsUAAGYAPcUAAGkAQMUAAGwAQ8UAAG8ARsUAAHIAScUAAHUATMUAAHgAT8UAAHsAUsUAAH4AVcUAAIEAWMUAAIQAW8UAAIYAXsUAAIkAYcUAAIsAZMUAAI4AZ8UAAJAAasUAAJMAbcUAAJUAcMUAAJMAc8UAAIkAdsUAAHoAecUAAGYAfMUAAE8Af8UAADcAgsUAACEAhcUAAA8AjsUAAAQAkcUAAA8AlMUAACEAl8UAADYAmsUAAE4AncUAAGcAoMUAAH8Ao8UAAJQApsUAAKQAqcUAAKsArMUAAK8Ar8UAALIAssUAALYAtcUAALoAuMUAAL4Au8UAAMIAvsUAAMUAwcUAAMkAxMUAAM0Ax8UAANAAysUAANQAzcUAANcA0MUAANoA08UAAN0A1sUAAOAA2cUAAOMA3MUAAOYA38UAAOkA4sUAAOwA5cUAAO4A6MUAAPEA68UAAPMA7sUAAPYA8cUAAPgA9MUAAPoA98UAAPwA+sUAAP4A/cUAAAABAMYAAAIBA8YAAAQBBsYAAAYBCcYAAAgBDMYAAAkBD8YAAAsBEsYAAAwBFcYAAA4BGMYAAA8BG8YAABEBHsYAABIBIcYAABMBJMYAABQBJ8YAABUBKsYAAA4BLcYAAPkAMMYAANkAM8YAALIANsYAAIgAOcYAAF4APMYAADgAP8YAABkASMYAAAMAS8YAAAwATsYAABsAUcYAAC4AVMYAAEMAV8YAAFoAWsYAAG8AXcYAAIEAYMYAAI8AY8YAAJQAZsYAAJcAacYAAJoAbMYAAJwAb8YAAJ4AcsYAAKAAdcYAAKIAeMYAAKQAe8YAAKUAfsYAAKYAgcYAAKgAhMYAAKkAh8YAAKoAisYAAKsAjcYAAKwAkMYAAK0Ak8YAAK0AlsYAAK4AmcYAAK8AnMYAAK8An8YAALAAosYAALEApcYAALEAqMYAALIAq8YAALMArsYAALMAscYAALMAtMYAALQAt8YAALQAusYAALQAvcYAALQAwMYAALQAw8YAALQAxsYAALMAycYAALIAzMYAALEAz8YAALAA0sYAAK4A1cYAAK0A2MYAAKsA28YAAKgA3sYAAKYA4cYAAKQA5MYAAJwA58YAAIwA6sYAAHcA7cYAAF4A8MYAAEYA88YAAC8A9sYAABsA+cYAAAwAAscAAAEABccAAAMACMcAAAcAC8cAAAwADscAABMAEccAABoAFMcAACEAF8cAACcAGscAACwAHccAAC4AIMcAADAAI8cAADEAJscAADIAKccAADMALMcAADMAL8cAADQAMscAADQANccAADUAOMcAADUAO8cAADUAPscAADYAQccAADYARMcAADYAR8cAADYASscAADUATccAADUAUMcAADUAU8cAADQAVscAADQAWccAADMAXMcAADMAX8cAADIAYscAADIAZccAADEAaMcAADAAa8cAAC8AbscAAC4AcccAAC0AdMcAACwAd8cAACsAescAACoAfccAACkAgMcAACgAg8cAACcAhscAACUAiccAACQAjMcAACMAj8cAACIAkscAACAAlccAAB8AmMcAAB4Am8cAABwAnscAABoAoccAABcApMcAABIAp8cAAA4AqscAAAoArccAAAYAsMcAAAMAs8cAAAEAv8cAAP//wscAAP//xccAAP7/yMcAAP7/y8cAAP7/zscAAP//0ccAAP//18cAAAEA2scAAAEA3ccAAAIA4McAAAIA48cAAAMA5scAAAMA6ccAAAMA7McAAAQA78cAAAQA8scAAAQA9ccAAAQA+McAAAQA+8cAAAQA/scAAAQAAcgAAAQABMgAAAQAB8gAAAQACsgAAAQADcgAAAQAEMgAAAQAE8gAAAQAFsgAAAQAGcgAAAQAHMgAAAQAH8gAAAQAIsgAAAQAJcgAAAMAKMgAAAMAK8gAAAMALsgAAAMAMcgAAAMANMgAAAMAN8gAAAMAOsgAAAIAPcgAAAIAQMgAAAIAQ8gAAAIARsgAAAIAScgAAAIATMgAAAIAT8gAAAEAUsgAAAEAVcgAAAEAWMgAAAEAW8gAAAEAXsgAAAEAecgAAP//fMgAAP//f8gAAP7/gsgAAP3/hcgAAP3/iMgAAP3/i8gAAPz/jsgAAP3/kcgAAP3/lMgAAP3/l8gAAP3/msgAAP7/ncgAAP7/oMgAAP7/o8gAAP7/psgAAP//qcgAAP//rMgAAP//r8gAAP//ssgAAP//tcgAAP//uMgAAP//u8gAAP//OckAAP//PMkAAP//P8kAAP//QskAAP//RckAAP//SMkAAP//S8kAAP//TskAAP//UckAAP//VMkAAP//V8kAAP//jM0AAP//j80AAP7/ks0AAP3/lc0AAP7/Ac4AAP7/BM4AAP3/B84AAPz/Cs4AAP//c84AAP//ds4AAP3/ec4AAPv/fM4AAP3/f84AAAIAgs4AAAEA5c4AAP//6M4AAP3/684AAPr/7s4AAPv/8c4AAAIA9M4AAAMAWs8AAP3/Xc8AAPr/YM8AAPn/Y88AAAEAZs8AAAcAac8AAAIAbM8AAP//z88AAPr/0s8AAPj/1c8AAP//2M8AAAkA288AAAUA3s8AAP7/4c8AAP//RNAAAPj/R9AAAP3/StAAAAoATdAAAAkAUNAAAP3/U9AAAPr/VtAAAP//udAAAP3/vNAAAAsAv9AAAA0AwtAAAP3/xdAAAPX/yNAAAPn/y9AAAP//LtEAAAsAMdEAAA8ANNEAAP3/N9EAAO//OtEAAPH/PdEAAPn/QNEAAP//o9EAABAAptEAAP3/qdEAAOv/rNEAAOr/r9EAAPL/stEAAPv/tdEAAP//GNIAAPv/G9IAAOf/HtIAAOP/IdIAAOv/JNIAAPT/J9IAAPz/KtIAAP//jdIAAOT/kNIAAN//k9IAAOX/ltIAAO7/mdIAAPf/nNIAAP3/AtMAAN3/BdMAAOH/CNMAAOr/C9MAAPP/DtMAAPr/EdMAAP7/d9MAAOH/etMAAOj/fdMAAPD/gNMAAPf/g9MAAP3/7NMAAOn/79MAAO//8tMAAPb/9dMAAP3/+NMAAAEA+9MAAAMA/tMAAAEAYdQAAPH/ZNQAAPf/Z9QAAP3/atQAAAQAbdQAAAcAcNQAAAUAc9QAAAEA1tQAAPn/3NQAAAgA39QAAAwA4tQAAAoA5dQAAAUA6NQAAAEAS9UAAAYATtUAAA4AUdUAABIAVNUAABAAV9UAAAkAWtUAAAMAwNUAABQAw9UAABgAxtUAABQAydUAAAsAzNUAAAQAz9UAAAEANdYAABgAONYAABMAO9YAAAoAPtYAAAQAQdYAAAEAqtYAAA0ArdYAAAcAsNYAAAMAs9YAAAEAH9cAAAMAItcAAAEA"]]
+
+function eqeMaterials(environment){
+ // Neutral softboxes for the comparison studio. Return to runway reflections when driving.
+ const studioMap=typeof document==="undefined"?{}:eqeMaterials.studio??=texture(1024,512,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h)
+  for(let [stop,color] of [[0,'#303136'],[.26,'#15161b'],[.42,'#252830'],[.472,'#6c7075'],[.489,'#1b1b1d'],[.5,'#08090b'],[.55,'#14151b'],[1,'#38373a']])g.addColorStop(stop,color)
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+  // Long, feathered light banks reflected by the door concavity and shoulders.
+  for(let [y,r,c1] of [[197,32,'#838993'],[238,10,'#858992'],[284,44,'#9498a0']]){
+   const bank=c.createLinearGradient(0,y-r,0,y+r)
+   bank.addColorStop(0,'#adb7c300');bank.addColorStop(.52,c1);bank.addColorStop(1,'#adb7c300')
+   c.fillStyle=bank;c.fillRect(0,y-r,w,r*2)
+  }
+  for(let x of [8,259,520,764]){
+   c.fillStyle='#969ca4';c.fillRect(x,138,200,12);c.fillRect(x+12,161,127,3)
+   c.fillStyle='#72777a';c.fillRect(x+32,219,159,6)
+   c.fillStyle='#4c5053';c.fillRect(x+180,16,41,115)
+  }
+ })
+ studioMap.mapping=T.EquirectangularReflectionMapping
+ const m={
+  paint:new T.MeshPhysicalMaterial({color:0x08090b,envMap:environment,envMapIntensity:.72,roughness:.152,metalness:.68,clearcoat:.97,clearcoatRoughness:.063,side:T.DoubleSide}),
+  clad:mat(0x202126,.23,.42),smoke:mat(0x393940,.28,.155,{envMap:environment}),guide:mat(0xf12710,.22,.16,{emissive:0xff2a08,emissiveIntensity:1.26}),
+  seal:mat(0x040406,.12,.71),rubber:mat(0x101012,.04,.66),caliper:mat(0x252426,.53,.27),rotor:mat(0x757882,.67,.39),
+  dark:mat(0x232327,.61,.28),black:mat(0x070709,.33,.211),chrome:mat(0xe8e9e9,.946,.112),alloy:mat(0xc3c6ce,.83,.225),
+  glass:mat(0x525055,.16,.103,{envMap:environment,envMapIntensity:.72}),optic:mat(0x0e1015,.57,.142),
+  red:mat(0x46070d,.24,.213),brake:mat(0xbe040b,.14,.16,{emissive:0xff0010,emissiveIntensity:.63}),
+  drl:mat(0xe7f4ff,.25,.185,{emissive:0xdbecff,emissiveIntensity:.86}),head:mat(0x1c2026,.55,.127,{emissive:0xe7f1ff,emissiveIntensity:0}),
+  reverse:mat(0x65676c,.5,.19,{emissive:0xffffff,emissiveIntensity:0})
+ }
+ for(let name of ['left','right'])m[name]=mat(0x995911,.36,.178,{emissive:0xff7600,emissiveIntensity:0})
+ for(const [key,material] of Object.entries(m))material.name=key
+ return m
+}
+function buildEQE(scene,p){
+ const M=eqeMaterials(scene.environment),root=group(scene),suspended=group(root,0,p.height),body=group(suspended,0,-p.height)
+ const low=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches
+ const {parts,wheels,handles}=sculptEQE(M,low)
+ const panel=parts.Coachwork.children.find(o=>o.material===M.paint).geometry
+ const xyz=panel.attributes.position,[count,encoded]=eqeBaked[+low]
+ if(xyz.count!==count)throw Error('Rebuild the EQE panel bake for this mesh')
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),data=new DataView(bytes.buffer)
+ for(let i=0;i<bytes.length;i+=6)xyz.array[data.getUint32(i,true)]+=data.getInt16(i+4,true)/50000
+ xyz.needsUpdate=true;panel.computeVertexNormals()
+ for(let part of Object.values(parts))body.add(part)
+ for(let w of wheels)root.add(w.pivot)
+ const badge=(str,w,x,y,z,rot=0)=>{
+  const tx=texture(384,64,c=>{c.fillStyle='#ebeff3';c.font='500 59px Arial';c.textBaseline='middle';c.textAlign='center';c.fillText(str,192,32,376)})
+  label(body,tx,x,y,z,w,.042,rot,false)
+ }
+ badge('EQE 350+',.256,-.525,.916,2.339,-.211)
+ for(let sign of [-1,1])badge('EQE',.105,sign*.895,1.102,-.919,sign*pi/2)
+ const beams=[-1,1].map(sign=>{
+  const b=new T.SpotLight(0xeef6ff,0,54,.341,.72,1.42)
+  body.add(b,b.target);b.position.set(sign*.742,.853,-2.324);b.target.position.set(sign*2.33,0,-17)
+  return b
+ })
+ const soft=texture(128,128,c=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'white');g.addColorStop(.42,'#ffffffbb');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,128,128)})
+ function shade(x,z,w,l,alpha){
+  let a=mesh(root,new T.PlaneGeometry(w,l),flat(0x060608,{map:soft,opacity:alpha,transparent:true,depthWrite:false}),x,.009,z)
+  a.rotation.x=-pi/2;a.castShadow=a.receiveShadow=false
+ }
+ shade(0,0,3.48,7.2,.96);shade(0,0,3.03,6.4,.85)
+ for(let w of wheels)shade(w.pivot.position.x,w.pivot.position.z,.68,1.16,.9)
+ let extension=0,last=0
+ return {root,suspended,wheels,M,setPaint:c=>M.paint.color.set(c),update(s,k,time){
+  const studioView=typeof compare!=='undefined'&&compare
+  M.paint.envMap=M.glass.envMap=studioView?eqeMaterials.studio:scene.environment
+  M.paint.envMapIntensity=studioView?2.35:.67
+  M.glass.envMapIntensity=studioView?1.17:.71
+  root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw;suspended.rotation.set(s.pitch,0,s.roll)
+  for(let w of wheels){w.spin.rotation.x=-s.rotation[+w.rear];w.pivot.rotation.y=w.rear?0:-s.steer}
+  M.brake.emissiveIntensity=s.ax< -1.3&&s.v>0||s.brake>.08||s.hold||k.space?4.3:k.lights?1:.53
+  M.head.emissiveIntensity=k.lights?6:.7;M.reverse.emissiveIntensity=s.gear?0:4
+  extension=lerp(extension,Math.abs(s.v)<.05&&!s.hold&&!s.throttle?1:0,clamp((time-last)*6))
+  last=time
+  for(let {handle,sign} of handles)handle.position.x=sign*.033*extension
+  M.guide.emissiveIntensity=k.lights?1.58:1.12
+  M.smoke.envMap=M.paint.envMap
+  M.smoke.envMapIntensity=studioView?1.21:.45
+  for(let i=0;i<2;i++){
+   beams[i].intensity=k.lights?481:0
+   M[i?'right':'left'].emissiveIntensity=(k.signal===2||k.signal===2*i-1)&&time%1<.5?5:0
+  }
+ }}
+}
+
+// Original electric soundscape. All continuous layers fall silent at rest.
+class EQESound{
+ constructor(){this.enabled=true}
+ begin(){
+  if(!this.enabled)return
+  if(this.ctx){this.ctx.resume();return}
+  const c=this.ctx=new (window.AudioContext||window.webkitAudioContext)()
+  this.start=c.currentTime
+  const out=this.out=c.createGain()
+  out.gain.value=0;out.connect(c.destination)
+  const noise=c.createBuffer(1,c.sampleRate*2,c.sampleRate)
+  const samples=noise.getChannelData(0),rand=randGen(294)
+  for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1
+  this.layers=Array.from({length:12},(_,i)=>{
+   const g=c.createGain();g.gain.value=0;g.connect(out)
+   if(i<9){
+    const osc=c.createOscillator()
+    osc.connect(g);osc.start()
+    return [osc.frequency,g.gain]
+   }
+   const src=c.createBufferSource(),filter=c.createBiquadFilter()
+   src.buffer=noise;src.loop=true;filter.type='bandpass';filter.Q.value=i===11?1.6:.67
+   src.connect(filter).connect(g);src.start(0,rand()*1.77)
+   return [filter.frequency,g.gain]
+  })
+  c.resume()
+ }
+ mix(s,pause){
+  if(!this.ctx)return
+  const t=this.ctx.currentTime,age=t-this.start
+  const active=this.enabled&&!pause&&s.p.bev
+  this.out.gain.setTargetAtTime(active?.33:0,t,.025)
+  if(!active)return
+  const tone=(i,hz,amp)=>{
+   const [freq,gain]=this.layers[i]
+   freq.setTargetAtTime(hz,t,.031);gain.setTargetAtTime(amp,t,.046)
+  }
+  for(let i=0;i<3;i++){
+   const a=Math.max(0,age-.134*i)
+   tone(i,[329.63,493.88,659.25][i],.09*(1-Math.exp(-24*a))*Math.exp(-3.6*a))
+  }
+  const v=Math.abs(s.v),moving=clamp(v*1.5),warn=moving*clamp((10-v)*.36)
+  const shaft=s.rpm/60,charge=s.regen/s.p.bev.regenLimit,work=s.load*moving
+  tone(3,(s.gear?244:322)+8*v,.051*warn)
+  tone(4,(s.gear?365:482)+12*v,.026*warn)
+  tone(5,54+shaft*3,.031*work+.006*moving)
+  tone(6,127+shaft*9,.012*work+.003*moving)
+  tone(7,86+shaft*1.13,.042*work+.028*charge)
+  tone(8,235+shaft*4.5,.027*Math.sqrt(charge))
+  tone(9,150+4*v,.205*clamp(v/37))
+  tone(10,630+15*v,.139*clamp(v/58)**2)
+  tone(11,1250,.28*clamp(s.slip+Math.abs(s.lat)*.22))
+ }
+}
+
 const garage={
  g90:{spec:G90,model:buildM5,audio:MotorAudio,year:2027,code:'G90',paint:'#f6f6f4',key:'sg001.paint',
   hp:717,lbft:738,drive:'M xDrive',engine:'4.4 L twin-turbo V8 hybrid',power:'M Hybrid',brand:'BMW',
@@ -80039,7 +80549,10 @@ const garage={
    let r=[20,10,26,16,19,13,26,10.9][i],fit=[2.87,4.52,5.47,5.43,2.698,5.22,6.045,5.32][i]
    return [[.014,.029,.015,.039,.017,.047,.015,.036][i],r,2*Math.atan(Math.max(fit/aspect,2.09)/(2*r))/D,[.707,.695,.784,.717,.716,.64,.90,.7][i],[.012,-.046,-.01,.018,0,-.04,-.01,.043][i]]
   }
- }
+ },
+ eqe:{...eqeCamera,spec:X294,model:buildEQE,audio:EQESound,year:2023,code:'X294',paint:'#08090b',key:'sg001.paint.eqe',
+  hp:288,lbft:417,drive:'RWD',engine:'Fully electric · Single-speed',power:'Electric',brand:'Mercedes-Benz',
+  refs:{60:6.3,qtr:14.4,trap:97.2,br60:122}}
 }
 function readKey(key){try{return localStorage.getItem(key)}catch{return null}}
 function saveKey(key,value){try{localStorage.setItem(key,value)}catch{}}
@@ -80070,11 +80583,13 @@ function record(){
 }
 function describe(){
  const a=active,p=a.spec
- $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code+(p.transaxle||p.programs?'   /   '+($('paintColor').value===a.paint?'Gloss black':$('paintColor').value):'')
+ $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code+(p.transaxle||p.programs||p.bev?'   /   '+($('paintColor').value===a.paint?'Gloss black':$('paintColor').value):'')
  $('summary').innerHTML=a.engine+'<i>/</i>'+a.hp+' hp<i>/</i>'+a.drive
- $('sourceCLS').hidden=!p.programs;$('sourceES').hidden=!p.transaxle;$('sourceBMW').hidden=!!p.mild||!!p.transaxle||!!p.programs;$('sourceAMG').hidden=!p.mild
+ $('sourceEQE').hidden=!p.bev
+ $('hero').classList.toggle('eqe',!!p.bev)
+ $('sourceCLS').hidden=!p.programs;$('sourceES').hidden=!p.transaxle;$('sourceBMW').hidden=!!p.bev||!!p.mild||!!p.transaxle||!!p.programs;$('sourceAMG').hidden=!p.mild
  $('whichPics').textContent=views.length+' original '+p.name
- $('stats').innerHTML=[['Power',a.hp+' hp'],[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',Math.round(p.mass/.45359237).toLocaleString('en-US')+' lb'],['0–60 mph',a.refs[60]+' s'],[p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',a.refs.qtr+' s'],['Top speed',p.limits[+s.extended]+' mph'],p.programs?['4MATIC','7G MCT']:p.transaxle?['FWD','eCVT']:['AWD',a.drive]].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
+ $('stats').innerHTML=[['Power',a.hp+' hp'],[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',Math.round(p.mass/.45359237).toLocaleString('en-US')+' lb'],['0–60 mph',a.refs[60]+' s'],[p.bev?'¼ mile · MT':p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',a.refs.qtr+' s'],['Top speed',p.limits[+s.extended]+' mph'],...(p.bev?[['Battery',p.pack+' kWh'],['Drive','RWD']]:[p.programs?['4MATIC','7G MCT']:p.transaxle?['FWD','eCVT']:['AWD',a.drive]])].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
  for(const b of $('cars').children)b.setAttribute('aria-pressed',b.dataset.id===vehicleId)
 }
 function preview(id){
@@ -80110,7 +80625,7 @@ function finishGarage(commit){
 }
 function initGarage(){
  for(let id of fleet){
-  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
+  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='eqe'?'EQE 350+':id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
  }
  $('rival').onkeydown=e=>e.stopPropagation()
  install('vehicles',openGarage);install('choose',()=>finishGarage(true));install('back',()=>finishGarage(false))
@@ -80177,6 +80692,11 @@ function raceReport(){
 
 function sampleDrive(h){
  const m=s.meter
+ if(s.p.bev){
+  if(!m.trace){m.trace=[];m.ticks=0}
+  if(m.ticks++%24===0&&m.trace.length<3000)
+   m.trace.push([(m.ticks-1)*h,Math.abs(s.v)*mph,s.rpm,s.throttle*100,s.soc*100,s.assist,s.torque,s.regen,s.draw,s.usedWh,s.recoveredWh,s.slip*100,s.gear?s.p.bev.levels[s.recup]:'R'].map(n=>typeof n==='number'?n.toFixed(3):n))
+ }
  if(s.p.programs){
   if(!m.trace){m.trace=[];m.ticks=0}
   if(m.ticks++%24===0&&m.trace.length<3000)
@@ -80209,17 +80729,22 @@ function labels(){
  $('hero').classList.toggle('choosing',!!selection)
  $('rotate').textContent=spinning?'Pause orbit':'Auto orbit'
  $('ev').hidden=!s.p.evLimit
- const cvt=!!s.p.transaxle
+ const bev=!!s.p.bev,cvt=!!s.p.transaxle||bev
+ $('regenHelp').hidden=$('energy').hidden=!bev
+ if(bev)$('program').textContent='Regen · '+s.p.bev.levels[s.recup]+' · Y'
  if(rival&&car!==rival.model)rival.model.root.visible=!race&&!s.pad&&!hero&&!compare&&!selection
  $('dash').classList.toggle('hybrid',cvt||!!s.p.programs)
- $('eco').hidden=$('ecoHelp').hidden=!cvt
+ $('eco').hidden=!cvt;$('ecoHelp').hidden=!s.p.transaxle
  $('auto').hidden=cvt;$('limit').hidden=cvt||!!s.p.programs
- $('program').hidden=$('programHelp').hidden=!s.p.programs
+ $('program').hidden=!s.p.programs&&!bev;$('programHelp').hidden=!s.p.programs
  if(s.p.programs)$('program').textContent=s.p.programs[s.program].title+' · Y'
- for(const button of touchDrive.querySelectorAll('[data-action=up],[data-action=down]'))button.hidden=cvt
+ for(const button of touchDrive.querySelectorAll('[data-action=up],[data-action=down]')){button.hidden=!!s.p.transaxle;button.textContent=bev?(button.dataset.action==='up'?'− Regen':'+ Regen'):(button.dataset.action==='up'?'+ Gear':'− Gear')}
  for(const b of $('keys').children){
   const key=b.querySelector('kbd').textContent
-  b.hidden=key==='Y'?!s.p.programs:key==='V'&&s.p.programs?true:key==='J'?!cvt:['Q','M','V'].includes(key)&&cvt
+  if(key==='J')b.firstChild.nodeValue=bev?'Light throttle · EV':'Light throttle · hybrid'
+  if(key==='Y')b.firstChild.nodeValue=bev?'Cycle regeneration':'MCT program'
+  if(key==='Q')b.firstChild.nodeValue=bev?'More / less regen':'Down / upshift'
+  b.hidden=key==='Y'?!s.p.programs&&!bev:key==='Q'&&bev?false:key==='V'&&s.p.programs?true:key==='J'?!cvt:['Q','M','V'].includes(key)&&cvt
  }
  $('dash').hidden=hero||compare
  $('cameraBtn').innerHTML='<kbd>C</kbd> '+cameraNames[cam]
@@ -80240,7 +80765,7 @@ function clearKeys(){for(let key of ['a','d','w','s','space','launch','gentle'])
 function reset(pad=false,inspect=false){
  endRace()
  record();clearKeys();clearTimeout(tipTimer);$('toast').hidden=true;s.reset(pad);hero=inspect;restage();cam=inspect?5:0
- orbit={a:-2.23,h:.135,r:8.05,pan:V()};angle=inspect?orbit.a:0;elev=inspect?orbit.h:.22;dist=inspect?orbit.r*(s.p.programs?Math.max(1,1.53*innerHeight/innerWidth)*(innerHeight<530?1.24:1):1):7.2
+ orbit={a:-2.23,h:.135,r:8.05,pan:V()};angle=inspect?orbit.a:0;elev=inspect?orbit.h:.22;dist=inspect?orbit.r*((s.p.programs||s.p.bev)?Math.max(1,1.53*innerHeight/innerWidth)*(innerHeight<530?1.24:1):1):7.2
  fov=inspect?29:48;aim.set(0,inspect?active.cameras(0,orbit)[5][4]:1,0);labels()
 }
 function toDrive(){
@@ -80270,7 +80795,16 @@ function endCompare(){
  compare=false;studio(false);$('comparebar').hidden=$('reference').hidden=true;$('menu').hidden=false
  resize();labels()
 }
+function changeRecovery(level){
+ s.recup=level;labels()
+ if(!paused)showTip(s.p.bev.levels[level]+' · '+['Coast','Normal recovery','Strong recovery','Automatic recovery'][level])
+}
 function toggle(name){
+ if(s.p.bev&&name!=='dsc'){
+  if(name==='program')changeRecovery((s.recup+1)%4)
+  else showTip('Electric · Single-speed')
+  return
+ }
  if(s.p.transaxle&&name!=='dsc'){showTip('Automatic hybrid · eCVT');return}
  if(s.p.programs&&name!=='dsc'){
   if(name==='program')s.setProgram((s.program+1)%s.p.programs.length)
@@ -80291,6 +80825,7 @@ function audioSwitch(){
  labels();showTip(motor.enabled?'Sound on':'Sound off')
 }
 function shiftBy(dir){
+ if(s.p.bev){changeRecovery(clamp((s.recup===3?1:s.recup)-dir,0,2));return}
  if(s.p.transaxle){showTip('eCVT · Continuous drive');return}
  if(s.auto){if(s.p.programs)s.setProgram(3);else s.auto=false}
  let ok=s.shiftBy(dir);labels()
@@ -80346,13 +80881,13 @@ window.addEventListener('keydown',e=>{
  }
  if(keyMap[code]){
    k[keyMap[code]]=true
-   if(code==='KeyW'||code==='KeyS'||code==='KeyJ'&&s.p.transaxle){
+   if(code==='KeyW'||code==='KeyS'||code==='KeyJ'&&(s.p.transaxle||s.p.bev)){
      k.launch=e.shiftKey
      if(hero)setCam(0)
      motor.begin()
    }
  }
- const actions={KeyY:()=>{if(s.p.programs)toggle('program')},KeyM:()=>toggle('auto'),KeyV:()=>toggle('ev'),KeyT:()=>toggle('dsc'),KeyN:audioSwitch,KeyB:()=>modal('report'),
+ const actions={KeyY:()=>{if(s.p.programs||s.p.bev)toggle('program')},KeyM:()=>toggle('auto'),KeyV:()=>toggle('ev'),KeyT:()=>toggle('dsc'),KeyN:audioSwitch,KeyB:()=>modal('report'),
    KeyR:()=>reset(),KeyI:()=>reset(true,true),KeyC:()=>setCam((cam+1)%6),KeyP:()=>$('photo').click(),
    KeyL:()=>{k.lights=!k.lights;showTip('Headlights '+(k.lights?'on':'off'))},
    KeyE:()=>shiftBy(1),KeyQ:()=>shiftBy(-1),Escape:()=>{quiet=false;$('overlay').hidden=false;modal('instructions')},
@@ -80449,7 +80984,7 @@ function measurements(){
  let m=s.meter,g=m.gates
  return [['0–60 mph',60,'s'],['0–100 mph',100,'s'],['60–130 mph','roll','s'],['¼ mile','qtr','s'],['Trap speed','trap','mph'],['½ mile','half','s'],['1 mile','mile','s'],['Maximum speed','peak','mph'],['60–0 mph','br60','ft'],['70–0 mph','br70','ft']].map(([name,key,unit])=>{
   let peak=key==='peak',value=peak?s.p.limits[+s.extended]:active.refs[key]
-  let ref=value?(key===60||peak?(peak&&s.p.transaxle?'KBB':active.brand):s.p.programs?'C/D ’14':s.p.transaxle?'C/D ’19':'C/D')+' · '+value+' '+unit+(!s.p.transaxle&&[100,'qtr'].includes(key)?'*':''):'—'
+  let ref=value?(key===60||peak?(peak&&s.p.transaxle?'KBB':active.brand):s.p.bev?'MT':s.p.programs?'C/D ’14':s.p.transaxle?'C/D ’19':'C/D')+' · '+value+' '+unit+(!s.p.transaxle&&[100,'qtr'].includes(key)?'*':''):'—'
   return [name,peak?m.max:g[key],unit,ref,key]
  })
 }
@@ -80460,6 +80995,11 @@ function report(){
  const val=(v,u)=>v==null?'—':v.toFixed(u==='s'?3:1)+' '+u
  $('data').innerHTML=measurements().map(([title,v,unit,ref])=>'<tr><td>'+title+'</td><td>'+val(v,unit)+'</td><td>'+ref+'</td></tr>').join('')
  $('records').innerHTML='<tr><th>Personal bests</th>'+fleet.map(id=>'<th>'+garage[id].spec.name+'</th>').join('')+'</tr>'+measurements().map(([title,v,unit,ref,key])=>'<tr><td>'+title+'</td>'+fleet.map(id=>'<td class="'+(id===vehicleId?'current':'')+'">'+val(records[id][key],unit)+'</td>').join('')+'</tr>').join('')
+ if(s.p.bev){
+  const foot=g.foot
+  $('rollout').textContent='SG times start at first motion. MotorTrend subtracts one foot of rollout. '+(foot&&g[60]?'With rollout, 0–60 took '+(g[60]-foot).toFixed(3)+' s'+(g.qtr?' and the quarter took '+(g.qtr-foot).toFixed(3)+' s':'')+'. ':'')+'Battery used '+s.usedWh.toFixed(1)+' Wh · recovered '+s.recoveredWh.toFixed(1)+' Wh.'
+  return
+ }
  if(s.p.transaxle){$('rollout').textContent='Timing starts at first motion. Trap speed averages the last 66 ft.';return}
  $('rollout').textContent='* Simulation times start at first motion. Trap speed averages the last 66 ft. '+(g.foot?'Subtract '+g.foot.toFixed(3)+' s for one-foot rollout. '+(g.qtr?'Adjusted quarter mile '+(g.qtr-g.foot).toFixed(3)+' s.':''):'Reset with R for a new pass.')
 }
@@ -80469,6 +81009,10 @@ install('export',()=>{
    const time=rival.state.meter.gates[key]
    if(time)data+='\r\n'+[rival.state.p.name,key,time.toFixed(4),'s','Opponent'].join(',')
  }
+ if(s.p.bev&&s.meter.gates.foot)for(let [key,name] of [[60,'0-60'],['qtr','Quarter mile']]){
+  if(s.meter.gates[key])data+='\r\n'+[s.p.name,name+' (1 ft rollout)',(s.meter.gates[key]-s.meter.gates.foot).toFixed(4),'s',key===60?'MotorTrend 5.7 s':'MotorTrend 14.4 s'].join(',')
+ }
+ if(s.p.bev)data+='\r\n\r\nSession s,Speed mph,Motor RPM,Throttle %,Battery %,Output kW,Torque Nm,Regen kW,Battery draw kW,Consumed Wh,Recovered Wh,Wheelspin %,Drive\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  if(s.p.programs)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Boost psi,Wheelspin %,Race Start,Program\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  if(s.p.transaxle)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Throttle %,Charge %,Motor kW,Regen kW,Engine charging kW,EV\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='SG-'+vehicleId+'-run.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -80479,9 +81023,9 @@ function hud(){
  let m=s.meter,g=m.gates
  function set(id,v){let a=$(id);if(a.textContent!==String(v))a.textContent=v}
  function scale(id,v){$(id).style.transform='scaleX('+clamp(v)+')'}
- set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?s.p.transaxle?'D':(s.auto?'D':'M')+s.gear:'R')
+ set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?s.p.bev?'D':s.p.transaxle?'D':(s.auto?'D':'M')+s.gear:'R')
  set('rpm',Math.round(s.ev?0:s.rpm).toLocaleString('en-US')+' RPM')
- set('power',s.p.programs?'M157 · '+s.p.programs[s.program].id:s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
+ set('power',s.p.bev?'Electric · '+(s.gear?s.p.bev.levels[s.recup]:'R'):s.p.programs?'M157 · '+s.p.programs[s.program].id:s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
  set('assist',s.p.programs?(s.boost*s.p.boostPSI).toFixed(1)+' PSI':s.regen>.05?s.regen.toFixed(1)+' kW regen':s.charging>.1&&s.assist<.1?s.charging.toFixed(1)+' kW charge':Math.round(s.assist)+' kW electric')
  $('assist').style.color=s.regen>.05?'#65e3b2':''
  $('duel').hidden=!!race||!rival||s.pad
@@ -80490,15 +81034,16 @@ function hud(){
   set('duel',split?(g.half?'½ · ':'¼ · ')+raceResult(split):'vs '+rival.state.p.name)
  }
  set('spin',s.slip>.075?'Wheelspin':k.space?'Handbrake':!s.dsc?(s.p.programs?'ESP off':'DSC off'):'')
- scale('revs',s.ev?s.assist/s.p.motorKW:s.rpm/s.p.redline)
- $('revs').style.background=s.rpm>s.p.redline-650&&!s.ev&&!s.p.transaxle?'#ff3020':'#ff6429'
- scale('gas',s.throttle);scale('pack',s.p.programs?s.slip:s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',s.p.programs?'SLIP '+(100*s.slip).toFixed(1)+'%':(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
+ if(s.p.bev)set('energy',Math.round(s.torque)+' Nm · '+Math.round(s.usedWh-s.recoveredWh)+' Wh net · '+(s.slip*100).toFixed(1)+'% slip')
+ scale('revs',s.p.bev?s.regen>.05?s.regen/s.p.bev.regenLimit:s.assist/s.p.kw:s.ev?s.assist/s.p.motorKW:s.rpm/s.p.redline)
+ $('revs').style.background=s.p.bev?s.regen>.05?'#65e3b2':'#60d2ff':s.rpm>s.p.redline-650&&!s.ev&&!s.p.transaxle?'#ff3020':'#ff6429'
+ scale('gas',s.throttle);scale('pack',s.p.programs?s.slip:s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',s.p.bev?(s.soc*100).toFixed(2)+'%':s.p.programs?'SLIP '+(100*s.slip).toFixed(1)+'%':(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
  set('time',m.time.toFixed(3)+' s');set('distance',Math.round((s.pad||!m.live?m.odometer:m.dist)*ft).toLocaleString('en-US')+' ft')
- set('status',m.end||(s.pad?'Free drive':s.p.programs&&s.launch?(s.hold?'Race Start · Ready':'Race Start · Go'):s.hold?(s.p.transaxle?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
+ set('status',m.end||(s.pad?'Free drive':s.p.programs&&s.launch?(s.hold?'Race Start · Ready':'Race Start · Go'):s.hold?(s.p.transaxle||s.p.bev?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
  let info=g.mile?['1 mi',g.mile,5100]:g.half?['½ mi',g.half,1609.344]:g.qtr?['¼ mi',g.qtr,804.672]:g[100]?['0–100',g[100],402.336]:g[60]?['0–60',g[60],402.336]:['Peak',0,402.336]
  set('gate',info[0]);set('split',info[1]?info[1].toFixed(3)+' s':Math.round(m.max)+' mph')
  scale('progressBar',s.z/info[2])
- const msg=s.pad?'R to stage':s.impact?'Track limit  ·  R to reset':s.z>4500&&s.v>1?'BRAKE   /   HOLD S':!m.live&&!s.ev?(s.p.transaxle?'Shift + W to stage   ·   J for light throttle':'Hold Shift + W to launch'):'B  Results   ·   R  Reset'
+ const msg=s.pad?'R to stage':s.impact?'Track limit  ·  R to reset':s.z>4500&&s.v>1?'BRAKE   /   HOLD S':!m.live&&!s.ev?(s.p.transaxle||s.p.bev?'Shift + W to stage   ·   J for light throttle':'Hold Shift + W to launch'):'B  Results   ·   R  Reset'
  set('launchHint',msg)
  $('count').hidden=!s.tree||s.tree>2.35
  if(!$('count').hidden)$('count').innerHTML=s.hold?[0,.5,1].map(n=>'<i class="'+(s.tree>=n?'lit':'')+'"></i>').join(''):'GO'
@@ -80688,7 +81233,7 @@ function startRace(ids){
   let model=rivalModels.get(key);
   if(!model){
    model=carSpec.model(scene,state.p);
-   model.setPaint(carSpec.spec.transaxle?carSpec.paint:rivalColors[index]);
+   model.setPaint((carSpec.spec.transaxle||carSpec.spec.bev)?carSpec.paint:rivalColors[index]);
    rivalModels.set(key,model);
   }
   model.root.visible=true;
