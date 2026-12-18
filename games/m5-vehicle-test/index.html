@@ -82131,15 +82131,15 @@ class CSSound{
   const filter=(dest,type,f,q)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(dest);return b}
   const osc=(dest,f)=>{const o=c.createOscillator();o.frequency.value=f;o.connect(dest);o.start();return o}
   const limiter=c.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.connect(c.destination)
-  this.out=gain(limiter,.62)
+  this.out=gain(limiter,.73)
   this.paths=[0,1].map(i=>{
-   const cab=filter(this.out,'peaking',i?212:118,1.16);cab.gain.value=4
+   const cab=filter(this.out,'peaking',i?187:97,1.54);cab.gain.value=6
    const lp=filter(cab,'lowpass',480,.72),amp=gain(lp),wave=osc(amp,8)
    const a=new Float32Array(105),b=new Float32Array(105)
    for(let n=1;n<a.length;n++)for(let j=0;j<8;j++){
-    const phase=tau*n*(j/8+.0015*Math.sin(4*j)+i*.005)
-    const w=([0,1,1,0,1,0,0,1][j]===i?1:.31)*(1+.09*Math.cos(j*5))
-    const h=w*(.22+Math.min(1,n/7))/(1+(n/14)**1.34)
+    const phase=tau*n*(j/8+.0015*Math.sin(4*j)+i*.023)
+    const w=([0,1,1,0,1,0,0,1][j]===i?1:.08)*(1+.27*Math.cos(j*5))
+    const h=w*(.38+Math.min(.51,n/4))/(1+(n/13)**1.14)
     a[n]+=h*Math.cos(phase);b[n]+=h*Math.sin(phase)
    }
    wave.setPeriodicWave(c.createPeriodicWave(a,b))
@@ -82148,13 +82148,21 @@ class CSSound{
   const noise=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),data=buf.getChannelData(0),random=randGen(6390)
   for(let i=0;i<data.length;i++)data[i]=2*random()-1
   noise.buffer=buf;noise.loop=true;noise.start()
+  // Modulate pulse strength with turbulent flow and slight cycle-to-cycle jitter.
+  for(const {amp,wave} of this.paths){
+   const pressure=filter(gain(amp.gain,.84),'lowpass',205,.72)
+   const jitter=filter(gain(wave.detune,242),'lowpass',46,.84)
+   noise.connect(pressure);noise.connect(jitter)
+   const exhaust=filter(gain(amp,.48),'bandpass',310,1.32)
+   noise.connect(exhaust)
+  }
   this.bands=[1.2,2.8,3.7,.79,.49,9,18].map(q=>{const g=gain(this.out),f=filter(g,'bandpass',600,q);noise.connect(f);return {g,f}})
   this.notes=[1,2,3].map(i=>{const g=gain(this.out);return {g,o:osc(g,65)}})
  }
  mix(s,quiet){
   if(!this.ctx)return
   const t=this.ctx.currentTime,at=(p,v,d=.02)=>p.setTargetAtTime(v,t,d)
-  at(this.out.gain,this.enabled&&!quiet?.69:0)
+  at(this.out.gain,this.enabled&&!quiet?.86:0)
   if(!this.enabled||quiet||!s.p.cs)return
   const cold=Math.exp(-s.age*2),rpm=s.rpm+12*Math.sin(t*16)+cold*720*(1-s.throttle),n=rpm/7200
   const shift=s.shift?Math.sin(pi*s.shift/s.shiftDuration):0,load=clamp(s.load+s.blip*.72+.7*cold+.48*+s.hold)
@@ -82162,22 +82170,22 @@ class CSSound{
   const over=clamp((n-.26)*3)*(1-s.throttle),drive=(s.cut?.2:1)*(1-.44*shift)
   for(const {amp,wave,lp} of this.paths){
    at(wave.frequency,rpm/120,.011)
-   at(amp.gain,drive*(.22+load*.32+n*.13+valve*.12))
+   at(amp.gain,drive*(.187+load*.251+n*.088+valve*.078))
    at(lp.frequency,306+n*1180+valve*(200+load*1730))
   }
   const speed=Math.abs(s.v),squeal=s.burnout?clamp(s.burnTime*4):clamp(s.slip*.85+Math.abs(s.lat)*.13)
   const band=(i,hz,v)=>{const {f,g}=this.bands[i];at(f.frequency,hz);at(g.gain,v)}
-  band(0,240+840*n,.31*load+.056*n)
-  band(1,2900+1600*s.boost,s.boost*(.27-.21*s.throttle))
-  band(2,112+32*n,.56*shift+over*valve*(.205+.135*Math.sin(t*41+Math.sin(t*16)*2)))
-  band(3,225+speed*3,.149*clamp(speed/41))
-  band(4,1250,.165*(speed/86)**2)
-  band(5,1090+90*Math.sin(t*11),.48*squeal)
-  band(6,2110+113*Math.sin(t*15),.29*squeal)
+  band(0,240+840*n,.316*load+.055*n)
+  band(1,2900+1600*s.boost,s.boost*(.335-.265*s.throttle))
+  band(2,104+42*n,.79*shift+.25*cold+over*valve*(.54+.5*Math.sin(t*41+Math.sin(t*16)*2)))
+  band(3,225+speed*3,.185*clamp(speed/41))
+  band(4,1250,.184*(speed/86)**2)
+  band(5,1090+90*Math.sin(t*11),1.02*squeal)
+  band(6,2110+113*Math.sin(t*15),.43*squeal)
   const note=(i,hz,v)=>{const {o,g}=this.notes[i];at(o.frequency,hz);at(g.gain,v)}
-  note(0,rpm/30,drive*(.078+.066*load))
-  note(1,920+1950*s.boost+n*247,.012*s.boost)
-  note(2,994+88*Math.sin(t*12)+37*Math.cos(t*41),.044*squeal)
+  note(0,rpm/30,drive*(.063+.034*load))
+  note(1,920+1950*s.boost+n*247,.017*s.boost)
+  note(2,994+88*Math.sin(t*12)+37*Math.cos(t*41),.088*squeal)
  }
 }
 
