@@ -82772,22 +82772,26 @@ class ActiveFoils {
  constructor(profile){Object.assign(this,{profile,angle:0,front:0,rear:0,drag:0,down:0,available:false,active:false,airbrake:false,manual:false})}
  step(s,u,h){
   const p=this.profile
-  this.available=s.mode===2&&s.v>100/3.6&&s.throttle>.95&&s.rpm>5500&&Math.abs(s.ay)<8.829&&s.brake<.01
+  this.available=p.enable(s)
   if(!this.available)this.manual=false
   this.active=this.available&&(s.drs===0||this.manual)
   this.airbrake=s.v>p.minBrake&&s.brake>.72
-  const target=this.airbrake?p.max:this.active||s.mode!==2?0:p.high*clamp((u-12)/15)
+  const target=this.airbrake?p.max:this.active||!p.highMode(s)?0:p.high*clamp((u-12)/15)
   this.angle=lerp(this.angle,target,1-Math.exp(-h*17))
   const f=this.angle/p.high
   this.area=p.A*table(p.drag,f)
   this.drag=.6125*this.area*u*u
   const k=u*3.6
-  this.down=Math.min(900,409*(k/200)**2*(1+.0356*clamp((k-200)/85))*lerp(p.low,1,f))
+  this.down=Math.min(p.cap,p.kgf(k)*lerp(p.low,1,f))
   this.front=this.down*9.81*p.balance;this.rear=this.down*9.81-this.front
  }
  status(){return this.airbrake?'AIRBRAKE':this.active?'DRS ON':this.available?'DRS READY':'DRS —'}
 }
-const rsAero={minBrake:25,high:23,max:34,A:2.21,drag:[[0,.39],[1,.465],[1.5,.63]],low:.32,balance:.32}
+const rsAero={
+ highMode:s=>s.mode===2,
+ enable:s=>s.mode===2&&s.v>100/3.6&&s.throttle>.95&&s.rpm>5500&&Math.abs(s.ay)<8.829&&s.brake<.01,
+ kgf:k=>409*(k/200)**2*(1+.0356*clamp((k-200)/85)),cap:900,
+ minBrake:25,high:23,max:34,A:2.21,drag:[[0,.39],[1,.465],[1.5,.63]],low:.32,balance:.32}
 const RS992={
  name:'Porsche 911 GT3 RS',rs:true,curb:3197,mass:1525,length:4.572,width:1.9,roof:1.322,base:2.457,track:[1.63,1.582],front:.39,height:.446,
  tyres:[[275,35,20],[335,30,21]],rollingRadius:[.341,.357],radius:.357,cdA:.862,split:0,
@@ -83037,14 +83041,27 @@ function buildRS(scene,p,rivalLOD=false){
   const signal=j===1?M.right:M.left
   patch(half,black,[[.14,0,.79],[.32,0,.751],[.364,0,.732]],(y,x)=>end(false,x,y,.017),24,18)
   line(half,optic,span(12,t=>end(false,.507+.198*t,.392+.005*t,.016)),.019)
-  line(half,M.drl,span(12,t=>end(false,.526+.159*t,.398+.005*t,.036)),.004)
-  line(half,signal,span(12,t=>end(false,.523+.184*t,.395+.005*t,.035)),.008)
+  line(half,M.drl,span(12,t=>end(false,.526+.159*t,.402+.005*t,.033)),.004)
+  line(half,signal,span(12,t=>end(false,.523+.174*t,.391+.005*t,.033)),.005)
   line(half,carbon,span(22,t=>end(false,.843*t,.139,.073)),.026)
   patch(half,seal,[[.166,0,.461],[.195,0,.499],[.323,0,.483],[.347,0,.442]],(y,x)=>end(false,x,y,.035),20,10)
-  for(let n=0;n<(low?8:26);n++)line(half,dark,[end(false,.018*n,.176,.04),end(false,.018*n,.338,.04)],.002)
-  let flap=group(suspended,j*.611,.249-p.height,-2.197)
+  const bars=low?13:31
+  for(let n=0;n<bars;n++){
+   const x=.453*n/bars
+   line(half,dark,[end(false,x,.176,.04),end(false,x,.338,.04)],.002)
+  }
+  for(let n=0;n<(low?5:10);n++){
+   const y=.18+n*(low?.037:.017)
+   line(half,dark,span(14,t=>end(false,.453*t,y,.041)),.0018)
+  }
+  // Rotate around a spanwise shaft aligned with the swept outer intake.
+  const mount=group(suspended,j*.612,.249-p.height,end(false,.612,.249,.024)[2])
+  mount.rotation.y=-j*.403
+  const flap=group(mount)
   flap.name="Front active vane "+j
-  box(flap,dark,0,0,0,.191,.017,.109);flaps.push(flap)
+  grid(flap,dark,12,14,(u,v)=>[(u-.5)*.211,.008*Math.sin(v*tau),.034*Math.cos(v*tau)])
+  flaps.push(flap)
+  for(let x of [.514,.709])line(half,black,[end(false,x,.189,.021),end(false,x,.317,.022)],.012)
   patch(half,carbon,[[.182,0,.797],[.325,0,.784],[.481,0,.747],[.51,0,.678]],(y,x)=>end(true,x,y,.019),32,15)
   grid(half,black,20,6,(u,v)=>side(1.597+.422*u,lerp(.174,.481-.092*u,v),.014))
   line(half,carbon,span(16,t=>side(1.578+.502*t,.173+.038*t,.039)),.019)
@@ -83053,8 +83070,6 @@ function buildRS(scene,p,rivalLOD=false){
   line(half,alloy,span(10,t=>end(true,.567+.165*t,.363,.031)),.013)
   for(let n=0;n<3;n++)box(half,carbon,.169+n*.127,.159,2.14,.013,.112,.324)
   line(half,M.reverse,span(10,t=>end(true,.576+.156*t,.366,.043)),.012)
-  line(half,optic,span(12,t=>end(false,.507+.198*t,.392+.005*t,.016)),.019)
-  line(half,M.drl,span(12,t=>end(false,.526+.159*t,.398+.005*t,.036)),.004)
   line(half,signal,span(12,t=>end(true,.55+.22*t,.686,.057)),.007)
   line(half,black,[side(1.991,.768,.004),side(2.127,.746,.009),side(2.247,.723,.01),end(true,.793,.716,.021)],.024,false,true)
   line(half,M.brake,[side(2.005,.766,.028),side(2.127,.744,.032),side(2.247,.72,.035),end(true,.802,.726,.041),end(true,.78,.731,.055)],.006,false,true)
@@ -84113,7 +84128,17 @@ const touchActions={drs:()=>toggle('ev'),
  zoomIn:()=>{if(cam!==5)setCam(5);orbit.r=clamp(orbit.r*.85,2.7,16)},
  zoomOut:()=>{if(cam!==5)setCam(5);orbit.r=clamp(orbit.r/ .85,2.7,16)}
 }
-for(const button of touchDrive.querySelectorAll('[data-action]'))button.onclick=()=>{touchActions[button.dataset.action]();updateTouchState()}
+for(const button of touchDrive.querySelectorAll('[data-action]')){
+ const action=button.dataset.action
+ const run=()=>{touchActions[action]();updateTouchState()}
+ // Secondary touch contacts don't synthesize clicks while the accelerator is held.
+ button.onpointerdown=e=>{
+  if(e.pointerType!=='touch'||e.isPrimary||!s.p.rs||!['drs','up','down'].includes(action))return
+  e.preventDefault()
+  if(!paused&&!compare&&!selection)run()
+ }
+ button.onclick=run
+}
 window.addEventListener('blur',()=>{heldPointers.clear();clearKeys()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!selection)record();heldPointers.clear();clearKeys()}})
 updateTouchState()
