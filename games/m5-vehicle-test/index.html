@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M5, Mercedes-AMG G 63, Lexus ES 300h &amp; CLS 63 AMG S · EQE 350+ SUV · Camry XSE AWD</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SG • Drag Racing · BMW M8 Competition, M5 CS, BMW M5, Mercedes-AMG G 63, Lexus ES 300h &amp; CLS 63 AMG S · EQE 350+ SUV · Camry XSE AWD · Urus SE</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--orange:#ff5c23;--edge:clamp(18px,3.3vw,68px);--glass:rgba(16,20,24,.7);--muted:#c0c7cc;color-scheme:dark}
@@ -187,12 +187,18 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 }
 @media(max-width:630px){#hero:not(.choosing){display:block}#hero .right .buttons{justify-content:flex-start}#hero:not(.choosing) #modelName{font-size:23px}}
 @media(max-height:540px) and (min-width:700px){
- header .brand::after{content:"008";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
+ header .brand::after{content:"009";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
 }
+@media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
+@media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
+@media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 </style><style>
 #program{font-size:12px} .settings{flex-wrap:wrap}
 @media(max-width:1000px){#cars button{padding:0 7px;font-size:11px}}
 @media(max-width:630px){#hero.choosing #modelName{font-size:clamp(18px,5.5vw,29px)}#cars button{padding:0 3px;font-size:clamp(9px,2.65vw,11px)}}
+@media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
+@media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
+@media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 </style><style>
 #raceSetup{box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:20px;background:#111a24;color:#fff;border:1px solid #ffffff35;border-radius:14px;box-shadow:0 18px 80px #0009;font:15px system-ui}
 #raceSetup::backdrop{background:#070d15bd}
@@ -202,6 +208,9 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 #raceSetup .race-setup-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #raceSetup button{min-height:44px;touch-action:manipulation}
 @media(max-height:500px){#raceSetup{padding:12px 16px;max-height:94dvh}#raceSetup select{min-height:36px}#raceSetup label{margin:5px 0}#raceSetup p{margin-bottom:6px}}
+@media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
+@media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
+@media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 </style>
 <style>
 #hero.eqe h1{font-size:clamp(26px,3.7vw,61px)}
@@ -223,6 +232,9 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
  #hero.eqe h1{font-size:5.2vw}
  #hero.eqe .desc{font-size:10px}
 }
+@media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
+@media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
+@media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 </style><style>
 @media(min-width:916px){#chooser #cars button{white-space:nowrap;padding-inline:11px;font-size:13px}}
 #hero.urus #modelName{font-size:clamp(23px,3.4vw,55px)}
@@ -234,6 +246,9 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 #dash.csTrack #speed,#dash.csSport #gear{color:#ffd887}
 #dash.csTrack #gear{font-size:32px}
 @media(min-width:916px) and (max-width:1380px){#chooser #cars button{font-size:12px;padding-inline:8px}}
+@media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
+@media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
+@media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 </style></head><body>
 <div id="touchDrive" class="inactive">
 <div class="touchLeft"><button data-hold="a" aria-label="Steer left">◀</button><button data-hold="d" aria-label="Steer right">▶</button></div>
@@ -245,7 +260,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <img id="reference" hidden alt="Your local vehicle reference">
 <header><div class="brand">
 <svg viewBox="0 0 95 39" fill="white" aria-label="SG"><g transform="skewX(-15) translate(11 1)"><path d="M40 0H9L0 8V19L6 23H28V28H0V37H32L40 30V18L34 14H12V9H40Z"/><path d="M84 0H53L44 8V31L50 37H84V14H64V22H73V28H56V9H84Z"/></g></svg>
-<div class="divider"></div><div><b>Drag Racing &nbsp; 008</b><span id="mode">Exterior inspection</span></div></div>
+<div class="divider"></div><div><b>Drag Racing &nbsp; 009</b><span id="mode">Exterior inspection</span></div></div>
 <div id="chooser" hidden><div id="cars"></div><button id="rotate">Pause orbit</button><button id="back" aria-label="Cancel selection">✕</button></div>
 <div class="buttons" id="menu">
 <button id="vehicles" title="Vehicles (G)">Vehicles</button>
@@ -286,7 +301,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <div id="modal" hidden><article>
 <div class="top"><div><div class="tag k">SG &nbsp; / &nbsp; Test paused</div><h2 id="title">Controls</h2></div><button id="close" class="icon" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
 <section id="instructions"><div id="csMenu" hidden>
-<b>M Setup &nbsp; / &nbsp; F90 CS</b><div id="csOptions"></div>
+<b id="mSetupTitle">M Setup &nbsp; / &nbsp; F90 CS</b><div id="csOptions"></div>
 <div class="settings"><button id="cs1">M1</button><button id="cs2">M2</button><button id="save1">Save M1</button><button id="save2">Save M2</button></div>
 <p id="csNote">1 / 2 recall a setup. T cycles DSC. With DSC off, switch M xDrive with V while stopped. Y changes Drivelogic. M Mode changes the display. Hold W + S or Gas + Brake to spin the rear tires. Release the brake to launch.</p></div><div class="grid" id="keys"></div>
 <div class="settings"><button id="auto"></button><button id="dsc"></button><button id="program" hidden></button><button id="limit"></button><button id="ev"></button></div><div class="settings"><button id="headlights">Headlights</button><button id="hazards">Hazards</button><button id="leftTurn">Signal left</button><button id="rightTurn">Signal right</button></div>
@@ -294,7 +309,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <p hidden id="urusHelp">Y cycles Strada, Sport, Corsa and Rally. V changes the electric strategy for that mode. Choose Strada for Hybrid or EV. Corsa with Performance is the default launch setup. AWD shows the front and rear shares. Boost is estimated.</p><p hidden id="camryHelp">Y cycles Eco, Normal and Sport. V requests EV operation at low speed with sufficient charge. Hold J or Eco to accelerate gently. Tap Q or E while moving to set D1–D5 lift-off braking or return to D. F and R show electric motor output.</p><p hidden id="regenHelp">Q increases lift-off recovery and E reduces it. Y cycles D+ coast, D normal, D− strong and D Auto. Auto anticipates the end of the runway. Use J or Eco for light throttle. S blends regeneration and friction braking.</p><p id="programHelp"  hidden>Y cycles Controlled Efficiency, Sport, Sport Plus and Manual. Hold Shift + W or Launch at the line for Race Start. Use Q and E to shift in Manual.</p><p id="ecoHelp" hidden>Hold J or Eco for light throttle. The hybrid chooses EV operation automatically. Shift + W or Launch stages the start without revving the engine. D is continuous drive.</p><p>Race lets you select a distance and choose every opponent before the three-second countdown. Hold Gas or W through GO. Choose a rival in Vehicles for a timed quarter and half mile in the next lane. Cars can pass through each other.</p><p>Drag anywhere on the car to orbit. Scroll to zoom. Shift-drag to pan. Double-click to recenter. The pad is free drive. Reset with R to start a timed run.</p></section>
 <section id="report" hidden><table><thead><tr><th>Measurement</th><th>Simulation</th><th>Reference</th></tr></thead><tbody id="data"></tbody></table>
 <p id="matchup" hidden></p><p id="rollout"></p>
-<p hidden id="sourceCS">BMW introduced the M5 CS in 2021 (US model year 2022). Weight uses DIN. C/D times exclude one foot of rollout. MT measured braking on a different tire setup.</p><p hidden id="sourceUrus"><a href="https://www.lamborghini.com/en-en/models/urus/urus-se-performante">Lamborghini</a> rates the 2027 SE Performante at 812 CV and 1,000 Nm. The 0–60 and quarter-mile figures are SG simulations from first motion.</p><p hidden id="sourceCamry"><a href="https://pressroom.toyota.com/vehicle/2027-toyota-camry/">Toyota</a> rates the AWD hybrid at 232 combined hp. Provisional benchmarks use the 2025 XSE AWD tested by <a href="https://www.caranddriver.com/reviews/a60499379/2025-toyota-camry-drive/">Car and Driver</a> and <a href="https://www.motortrend.com/reviews/2025-toyota-camry-xse-awd-first-test-review">MotorTrend</a> for 60–0.</p><p hidden id="sourceEQE"><a href="https://media.mbusa.com/news/2023-eqe-suv-quick-reference-guide" target="_blank" rel="noopener">Mercedes-Benz USA</a> estimates 6.3 s to 60 mph. <a href="https://www.motortrend.com/reviews/2023-mercedes-eqe350-suv-first-test-review" target="_blank" rel="noopener">MotorTrend</a> measured 5.7 s with rollout, 14.4 s at 97.2 mph and 122 ft braking. Motor RPM uses an estimated fixed reduction.</p><p id="sourceCLS"  hidden>The <a href="https://cdn.dealereprocess.org/cdn/brochures/mercedesbenz/2016-cls.pdf#page=21" target="_blank" rel="noopener">2016 US brochure</a> lists 3.6 s to 60 mph. Quarter mile, trap and braking use <a href="https://www.caranddriver.com/reviews/comparison-test/a15111166/2014-audi-rs7-vs-2014-bmw-m6-gran-coupe-2014-mercedes-benz-cls63-amg-s-model-comparison-test/" target="_blank" rel="noopener">Car and Driver’s 2014 S test</a>. Boost and slip are simulated. CSV includes five minutes of driving data.</p><p id="sourceES"><a href="https://www.lexus.com/content/dam/lexus/documents/brochures/models/2024/MY24-Lexus-ES-ESh-Brochure.pdf#page=23" target="_blank" rel="noopener">Lexus</a> estimates 8.1 s to 60 mph. The 112 mph limit is from <a href="https://www.kbb.com/lexus/es/2024/es-300h-sedan-4d/" target="_blank" rel="noopener">KBB</a>. Other comparisons use <a href="https://www.caranddriver.com/reviews/a22560932/2019-lexus-es300h-hybrid-test-review/" target="_blank" rel="noopener">Car and Driver’s 2019 ES 300h Ultra Luxury test</a>. That car was heavier and used a different battery. CSV includes the first five minutes of hybrid telemetry.</p><p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
+<p hidden id="sourceM8">2020 M8 Competition Coupe · 8-speed M Steptronic. BMW estimates 3.0 s to 60 mph. C/D excludes one foot of rollout. For launch control use DSC Off, 4WD or 4WD Sport and Drivelogic 3. Stock limits speed to 155 mph. M Driver’s raises it to 189 mph.</p><p hidden id="sourceCS">BMW introduced the M5 CS in 2021 (US model year 2022). Weight uses DIN. C/D times exclude one foot of rollout. MT measured braking on a different tire setup.</p><p hidden id="sourceUrus"><a href="https://www.lamborghini.com/en-en/models/urus/urus-se-performante">Lamborghini</a> rates the 2027 SE Performante at 812 CV and 1,000 Nm. The 0–60 and quarter-mile figures are SG simulations from first motion.</p><p hidden id="sourceCamry"><a href="https://pressroom.toyota.com/vehicle/2027-toyota-camry/">Toyota</a> rates the AWD hybrid at 232 combined hp. Provisional benchmarks use the 2025 XSE AWD tested by <a href="https://www.caranddriver.com/reviews/a60499379/2025-toyota-camry-drive/">Car and Driver</a> and <a href="https://www.motortrend.com/reviews/2025-toyota-camry-xse-awd-first-test-review">MotorTrend</a> for 60–0.</p><p hidden id="sourceEQE"><a href="https://media.mbusa.com/news/2023-eqe-suv-quick-reference-guide" target="_blank" rel="noopener">Mercedes-Benz USA</a> estimates 6.3 s to 60 mph. <a href="https://www.motortrend.com/reviews/2023-mercedes-eqe350-suv-first-test-review" target="_blank" rel="noopener">MotorTrend</a> measured 5.7 s with rollout, 14.4 s at 97.2 mph and 122 ft braking. Motor RPM uses an estimated fixed reduction.</p><p id="sourceCLS"  hidden>The <a href="https://cdn.dealereprocess.org/cdn/brochures/mercedesbenz/2016-cls.pdf#page=21" target="_blank" rel="noopener">2016 US brochure</a> lists 3.6 s to 60 mph. Quarter mile, trap and braking use <a href="https://www.caranddriver.com/reviews/comparison-test/a15111166/2014-audi-rs7-vs-2014-bmw-m6-gran-coupe-2014-mercedes-benz-cls63-amg-s-model-comparison-test/" target="_blank" rel="noopener">Car and Driver’s 2014 S test</a>. Boost and slip are simulated. CSV includes five minutes of driving data.</p><p id="sourceES"><a href="https://www.lexus.com/content/dam/lexus/documents/brochures/models/2024/MY24-Lexus-ES-ESh-Brochure.pdf#page=23" target="_blank" rel="noopener">Lexus</a> estimates 8.1 s to 60 mph. The 112 mph limit is from <a href="https://www.kbb.com/lexus/es/2024/es-300h-sedan-4d/" target="_blank" rel="noopener">KBB</a>. Other comparisons use <a href="https://www.caranddriver.com/reviews/a22560932/2019-lexus-es300h-hybrid-test-review/" target="_blank" rel="noopener">Car and Driver’s 2019 ES 300h Ultra Luxury test</a>. That car was heavier and used a different battery. CSV includes the first five minutes of hybrid telemetry.</p><p id="sourceAMG"><a href="https://media.mbusa.com/news/2025-mercedes-amg-g-63-quick-reference-guide" target="_blank" rel="noopener">Mercedes-AMG</a> estimates 4.2 s to 60. <a href="https://www.caranddriver.com/reviews/a65575451/2025-mercedes-amg-g63-test/" target="_blank" rel="noopener">Car and Driver</a> tested a 5,907 lb SUV with 22-inch wheels and the Performance package. Its 3.7 s to 60, 9.6 s to 100 and 12.3 s quarter exclude one foot of rollout.</p><p id="sourceBMW"><a href="https://www.bmwusa.com/vehicles/m-series/m5-series/m5-series-sedan-2024-g90.html" target="_blank" rel="noopener">BMW USA</a> lists 3.4 s to 60 mph for 2027. <a href="https://www.caranddriver.com/reviews/a64524571/2025-bmw-m5-test/" target="_blank" rel="noopener">Car and Driver</a> (C/D) tested a lighter 2025 sedan with carbon-ceramic brakes and excluded 0.2 s of rollout. Dashes indicate no comparison or an incomplete measurement.</p>
 <div class="settings"><button id="export">Save results · CSV</button><button id="again">Reset to start</button></div><table id="records"></table><p>Best individual measurements on this device, across all runs and settings. Times include the first foot.</p></section>
 <section id="compareHelp" hidden><p>Select the <span id="whichPics"></span> images together from your device. The test matches their filenames to the corresponding 3D views. Use the arrows to check the silhouette, lights and wheels side by side.</p><p>Images stay on this device and are used only for this session. Camera alignment is approximate.</p><div class="settings"><button id="load">Choose images</button><button id="noPics">View angles only</button></div></section>
 </article></div>
@@ -81638,7 +81653,7 @@ class UrusSound{
 
 // F90 LCI CS • 2021 introduction / US MY22. DIN plus 75 kg.
 const F90={
- name:'BMW M5 CS',cs:true,curb:Math.round(1825/.45359237),mass:1900,
+ name:'BMW M5 CS',cs:true,mSetup:true,curb:Math.round(1825/.45359237),mass:1900,
  length:5.001,width:1.903,roof:1.468,base:2.982,track:[1.625,1.594],height:.493,front:.56,
  tyres:[[275,35,20],[285,35,20]],radius:.34,cdA:.33*2.4,
  ratios:[-3.478,5,3.2,2.143,1.72,1.313,1,.823,.64],final:3.154,
@@ -82189,6 +82204,556 @@ class CSSound{
  }
 }
 
+// US F92, launch-year Competition. Vehicle mass includes a 75 kg driver.
+// The CG, load split, turbine response and chassis rates are estimates.
+const m8Choices={...csChoices,steering:['Comfort','Sport'],pedal:['Comfort','Sport'],sound:['Quiet','M Sound']}
+const m8Stock={...csStock,pedal:0,sound:1}
+const F92={
+ name:'BMW M8 Competition',m8:true,mSetup:true,curb:4295,mass:4295*.45359237+75,
+ length:4.867,width:1.907,roof:1.362,base:2.827,track:[1.627,1.632],height:.466,front:.551,
+ tyres:[[275,35,20],[285,35,20]],radius:.342,cdA:.33*2.25,
+ ratios:[-3.478,5,3.2,2.143,1.72,1.313,1,.823,.64],final:3.154,
+ nm:750,kw:460,boostPSI:24.5,idle:705,redline:7200,limits:[155,189],
+ curve:[[0,0],[705,304],[1100,475],[1500,655],[1800,750],[5860,750],[6000,732.1],[6350,683],[6650,633],[6950,584],[7200,536]],
+ tune:{eff:.881,inertia:1.023,rolling:.0111,mu:1.116,brakeMu:1.139,side:1.035,frontStiff:12.26,rearStiff:12.94,
+ yaw:1.817,steer:.558,falloff:.00655,rollSpeed:14},
+ chassis:{init(s){
+  if(!s.cfg)s.extended=false
+  setupM8(s)
+  Object.assign(s,{engine:true,age:0,lift:0,vectorYaw:0,rearSteer:0,temp:26,abs:false,bias:.657,systemKW:0,cut:false,lock:0})
+ },drive:driveM8,allocate:allocateM8,braking:brakeM8,account(s,h,u,grip,force){
+  s.temp+=h*(force*u/23700-(s.temp-25)*(.0059+.00062*u))
+ },rear:()=>0,traction:gripCS,rearGrip:s=>1-(s.dsc?.218:.61)*clamp(s.spin[1]/8.5)}
+}
+function setupM8(s,changes){
+ const cfg={...m8Stock,...s.cfg,...changes}
+ for(let k in m8Choices)if(!m8Choices[k][cfg[k]])cfg[k]=m8Stock[k]
+ if(cfg.stability<2)cfg.axles=cfg.stability
+ const {engine:e,damper:d,steering:t,logic:l,stability:a,axles:x}=cfg
+ if(s.cfg?.axles!==x)s.split=x===2?0:x===1?.095:.205
+ s.cfg=cfg;s.dsc=a!==2
+ s.map={response:[6.6,12.6,19.5][e],volume:[.49,.76,.97][e],spool:[4.8,6.3,7.7][e],
+  up:[6380,6640,6820][l],kick:[2680,3460,4080][l]}
+ s.tune={...s.p.tune,shift:[.218,.149,.097][l],response:[9.8,15.7][t],
+  stiffness:[186,222,261][d],damping:[17.3,21.8,26][d],pitch:[.00305,.00267,.00242][d],
+  roll:[.00271,.00245,.00218][d],esp:[7.5,2.2,0][a]}
+}
+function launchM8(s){return s.launch&&!s.dsc&&s.cfg.axles!==2&&s.cfg.logic===2&&Math.abs(s.v)<28}
+function driveM8(s,h,u,braking,reverse){
+ const p=s.p,m=s.map,gas=braking?0:s.throttle
+ const ease=(a,b,k)=>lerp(a,b,1-Math.exp(-k*h))
+ s.age+=h;s.shift=Math.max(0,s.shift-h)
+ const scale=()=>Math.abs(p.ratios[s.gear])*p.final/p.radius
+ const shaft=()=>u*scale()*60/tau
+ const spin=Math.max(...s.spin)
+ const lc=launchM8(s)
+ if(!reverse&&!s.shift&&(s.auto||lc)){
+  const rpm=shaft()+Math.min(.27*u,spin)*scale()*60/tau
+  const up=gas>.62||lc?m.up:gas>.05?1810+595*s.cfg.logic+510*gas:6900
+  if(gas>.04&&(rpm>=up||s.rpm>up&&spin>2&&u>5*s.gear))s.shiftBy(1)
+  else if(s.gear>1&&rpm<(gas>.62?m.kick*(s.slip>.13?.66:1):1190))s.shiftBy(-1)
+ }
+ const wheel=shaft(),stall=p.idle+823*Math.exp(-s.age*3.1)+gas*((lc||s.burnLaunch)?2095:s.launch?1895:1490)/Math.sqrt(Math.max(1,s.gear))
+ s.blip=s.shift&&s.down?Math.sin(pi*s.shift/s.shiftDuration):0
+ s.rpm=ease(s.rpm,Math.min(p.redline,Math.max(stall,wheel+spin*scale()*60/tau)+s.blip*210),s.shift?41:32)
+ const target=gas*clamp((s.rpm-720)/1230)*clamp(1-.16*(s.rpm-5900)/1300)
+ s.boost=ease(s.boost,target,target>s.boost?m.spool*(.66+.34*clamp(s.rpm/2800)):10.6)
+ const omega=Math.max(s.rpm,wheel)*tau/60
+ const full=Math.min(p.kw*1000/omega,table(p.curve,s.rpm)*(.472+.528*Math.min(1,s.boost/Math.max(.84,target))))
+ s.cut=wheel>=7190||s.rpm>7160&&Math.sin(s.age*76)>0
+ const limit=clamp(((reverse?19:p.limits[+s.extended])/mph-u)*5)*clamp((p.redline-wheel)/95)
+ const coupling=s.shift?1-(s.down?.84:.61)*Math.sin(pi*s.shift/s.shiftDuration):1
+ s.load=(s.hold||s.cut)?0:gas*limit*coupling
+ s.torque=full*s.load;s.systemKW=s.torque*omega/1000
+ return s.torque*scale()*p.tune.eff
+}
+function allocateM8(s,drive,af,ar,h){
+ const mode=s.cfg.axles,request=clamp(drive/(af+ar+1)),sport=mode===1
+ const lc=(launchM8(s)||s.burnLaunch)&&mode!==2
+ const feed=lerp(sport?.048:.131,af/(af+ar+1)*(sport?.79:1),request**1.6)
+ const target=feed+.031*(s.spin[1]-s.spin[0])
+ s.split=mode===2?0:lerp(s.split,clamp(target,0,.54),1-Math.exp(-h*32))
+ let f=s.split*drive,r=drive-f
+ if(s.dsc||lc){
+  const allow=sport?clamp(1.037-1.58*s.slip,.76,1.037):s.dsc?1:clamp(1.01-1.5*s.slip,.79,1.01)
+  f=Math.min(af,.54*drive,Math.max(f,drive-ar*allow))
+  r=Math.min(drive-f,ar*allow)
+  if(f+r>1)s.split=f/(f+r)
+ }
+ s.lock=lerp(s.lock,clamp(.71*request+.085*s.spin[1]+.023*Math.abs(s.ay)),1-Math.exp(-22*h))
+ s.vectorYaw=s.lock*Math.min(r,Math.max(0,ar-r))*.095*clamp(s.steer*10,-1,1)*s.p.track[1]*Math.sign(s.v)
+ return [f,r]
+}
+function brakeM8(s,h,u,af,ar,scale){
+ const p=s.p,pedal=s.brake**(s.cfg.pedal?.78:1.19)
+ const request=p.mass*9.81*1.38*pedal*(1-.41*clamp((s.temp-575)/266))
+ const bias=clamp(p.front-s.ax*p.height/(9.81*p.base),.552,.802)
+ const front=Math.min(af*scale,request*bias),rear=Math.min(ar*scale,request*(1-bias))
+ s.bias=front+rear>1?front/(front+rear):bias;s.abs=request>front+rear+1&&u>1
+ return front+rear
+}
+
+function sculptM8(M,low=false){
+ const shell=new T.Group(),parts={}
+ function part(name){const obj=group(shell);obj.name=name;parts[name]=obj;return obj}
+ const bod=part('Coachwork'),pipes=part('Black chrome outlets'),glass=part('Greenhouse'),face=part('Kidneys and intakes'),tail=part('Diffuser and exhaust'),trim=part('Trim'),lamps=part('Laserlight and rear LEDs')
+ const {paint,carbon,rimMetal,dark,black,chrome,alloy,glass:tint,seal,optic,red,brake,drl,head,reverse,rubber,rotor,caliper,guide,blue}=M
+ const F=-1.53,R=F+F92.base,A=-1.988,B=1.923
+ const ln=(o,m,p,r,loop=false)=>line(o,m,p,r,loop,false,low?4:7)
+ const skin=(o,m,n,k,fn)=>grid(o,m,low&&n>14?Math.ceil(n*.48):n,low&&k>14?Math.ceil(k*.51):k,fn)
+ const ease=x=>clamp(x)**2*(3-2*clamp(x)),gauss=x=>Math.exp(-x*x)
+ const mix=(a,b,t)=>a.map((x,i)=>lerp(x,b[i],t))
+ // F92 stations: longitudinal position, crown, flank and waist.
+ const P=[[A,.85,.926,.797],[-1.83,.894,.94,.834],[F,.935,.9535,.862],[-1.14,.967,.927,.891],[-.86,.989,.921,.908],[-.57,.964,.92,.92],[0,.97,.916,.949],[.55,1.004,.923,.974],[.98,1.038,.945,1.001],[R,1.062,.9535,1.019],[1.61,1.074,.946,1.012],[B,1.063,.927,.99]]
+ const belt=z=>spline(P,z,3)
+ const bottom=z=>.156+.072*ease((z-1.64)/.61)
+ function side(z,h){
+  const door=ease((z+1.2)/.31)*(1-ease((z-.52)/.69))
+  const c=.763+.049*z+.022*Math.cos(z*3)
+  return spline(P,z,2)-.061*ease((h-belt(z)+.118)/.118)
+    -.028*ease((.45-h)/.29)-door*(.012*gauss((h-c+.081)/.109)+.027*gauss((h-.38-.033*z)/.104))
+    -.012*ease((Math.abs(z)-1.71)/.28)-.008*gauss((h-.241)/.03)
+ }
+ function deck(z,t){
+  const q=Math.abs(t),ridge=.41+.2*(z-A)
+  const relief=.025*gauss((q-ridge)/.071)-.014*gauss((q-ridge-.113)/.104)+.01*gauss((q-.89)/.085)
+  return [t*side(z,belt(z)),lerp(spline(P,z),belt(z),q**2.83)+ease((-z-.865)/.4)*ease((z-A)/.24)*relief,z]
+ }
+ skin(bod,paint,98,78,(u,v)=>deck(lerp(A,B,v),2*u-1))
+ box(bod,seal,0,.185,-.19,1.33,.072,3.972)
+ const noseZ=[[.135,2.39],[.18,2.384],[.23,2.361],[.365,2.382],[.403,2.409],[.452,2.4],[.565,2.393],[.664,2.382],[.725,2.331],[.81,2.22]]
+ const sternZ=[[.199,2.304],[.316,2.379],[.417,2.4107],[.493,2.4082],[.611,2.388],[.728,2.366],[.76,2.377],[.896,2.4],[.975,2.406],[1.032,2.353]]
+ function end(rear,t,h,d=0){
+  const z=rear?B:A,q=Math.abs(t),length=table(rear?sternZ:noseZ,h)
+  const r=rear?.108:.183,corner=q**(rear?9:6.6)
+  const inset=rear?.064*(1-ease((q-.31-.88*(h-.54))/.06))*ease((h-.505)/.032)*(1-ease((h-.704)/.022)):0
+  return [t*side(z,h)+Math.sign(t)*.026*ease((q-.79)/.21)*Math.sin(Math.PI*clamp((q-.79)/.21)),h,(rear?1:-1)*(length-r*q*q-(length-r-Math.abs(z))*corner+d-inset)]
+ }
+ for(let rear of [false,true]){
+  const z=rear?B:A,upper=t=>lerp(rear?1.013-.029*t*t:.704+.061*t*t,belt(z),t**10)
+  const boundary=t=>rear?.404+.029*ease((Math.abs(t)-.29)/.115)-.181*ease((Math.abs(t)-.713)/.165):.169
+  for(const lower of [true,false])skin(bod,lower?seal:paint,116,lower?16:62,(u,v)=>end(rear,u*2-1,lower?lerp(bottom(z),boundary(2*u-1),v):lerp(boundary(2*u-1),upper(2*u-1),v)))
+  skin(bod,paint,90,22,(u,v)=>{
+   const t=2*u-1,a=end(rear,t,upper(t)),b=deck(z,t),p=mix(a,b,v)
+   p[1]+=(rear?.023:.024)*Math.sin(v*pi)*(1-t*t)
+   return p
+  })
+  skin(bod,seal,54,3,(u,v)=>mix(end(rear,2*u-1,bottom(z)),[(2*u-1)*.865,rear?.249:.164,z],v))
+ }
+ const roof=[[-.957,.977,.799],[-.866,1.026,.762],[-.52,1.201,.683],[-.231,1.315,.606],[-.034,1.349,.579],[.268,1.3667,.566],[.54,1.351,.561],[.813,1.319,.572],[1.062,1.272,.586],[1.396,1.191,.605],[1.709,1.109,.624],[1.897,1.059,.654]]
+ const top=(z,t,d=0)=>[t*spline(roof,z,2),spline(roof,z)-.037*t*t-.014*(1-ease((Math.abs(t)-.316)/.078))*ease((z+.249)/.22)*ease((1.084-z)/.2)+d,z]
+ for(const [a,b,m] of [[-.957,-.914,black],[-.914,-.241,tint],[-.241,-.206,black],[-.206,1.017,carbon],[1.017,1.067,black],[1.067,1.803,tint],[1.803,1.897,paint]])skin(glass,m,58,b-a<.1?4:34,(u,v)=>top(lerp(a,b,v),2*u-1))
+ for(const z of [-.957,1.897])skin(glass,paint,48,1,(u,v)=>top(z,u*2-1,-.071*v))
+ ln(lamps,M.stop,span(20,u=>top(1.062,.34*(u*2-1),.005)),.005)
+ function emblem(obj,p,r,angle){
+  const pos=(a,q,d)=>[r*q*Math.cos(a),p[1]+Math.cos(angle)*r*q*Math.sin(a)+Math.sin(angle)*d,p[2]-Math.sin(angle)*r*q*Math.sin(a)+Math.cos(angle)*d]
+  for(const [m,q,d] of [[rimMetal,1,.003],[black,.92,.004]])grid(obj,m,40,2,(u,v)=>pos(tau*u,v*q,d))
+  for(let j=0;j<4;j++)grid(obj,j%2?blue:M.plate,10,2,(u,v)=>pos((j+u)*pi/2,.614*v,.005))
+ }
+ emblem(face,[0,.751,-2.278],.043,2.148)
+ emblem(tail,end(true,0,.859,.003),.043,0)
+ for(const sign of [-1,1]){
+  const wall=(z,y,d=0)=>[sign*(side(z,y)+d),y,z]
+  const turn=M[sign<0?'left':'right'],radius=.392
+  for(const [a,b,c] of [[A,F-radius,0],[F-radius,F+radius,F],[F+radius,R-radius,0],[R-radius,R+radius,R],[R+radius,B,0]]){
+   const center=c===F?.35:.354
+   skin(bod,paint,Math.ceil(65*(b-a)),57,(u,v)=>{
+    const z=c?c-radius*Math.cos(pi*u):lerp(a,b,u)
+    return wall(z,lerp(c?center+.381*Math.sin(pi*u):bottom(z),belt(z),v))
+   })
+   if(!c)continue
+   const arch=(u,v)=>{
+    const a=pi*u,rad=radius+.037*v,z=c-rad*Math.cos(a),h=center+(rad-.011)*Math.sin(a)
+    return wall(z,h,.004*Math.sin(v*pi)+.001)
+   }
+   skin(trim,paint,76,7,arch)
+   skin(trim,seal,74,2,(u,v)=>{const p=arch(u,0);p[0]-=sign*.327*v;return p})
+   for(let i of [-1,1])skin(trim,seal,1,2,(u,v)=>wall(c+i*radius,lerp(bottom(c+i*radius),center,u),-.33*v))
+   box(bod,seal,sign*.62,.442,c,.029,.57,.801)
+  }
+  skin(trim,paint,62,6,(u,v)=>{
+   const z=lerp(F+radius,R-radius,u),k=Math.round(v*6)
+   return [sign*[.827,.901,.913,.917,.901,.887,.862][k],[.143,.148,.185,.211,.218,.246,.268][k]+.006*u,z]
+  })
+  const pillar=(z,v,d=0)=>{
+   const h=belt(z)
+   return [sign*(lerp(side(z,h),spline(roof,z,2),v)+.022*Math.sin(pi*v)+d),lerp(h,spline(roof,z)-.037,v),z]
+  }
+  skin(bod,paint,148,26,(u,v)=>pillar(lerp(-.957,1.897,u),v))
+  for(const [z1,z2] of [[-.914,-.241],[1.067,1.803]])skin(glass,black,6,34,(u,v)=>top(lerp(z1,z2,v),sign*(1-u*(.036+.044*(v*2-1)**6)),.002))
+  const windows=[[-.806,.929],[-.517,1.094],[-.219,1.223],[.008,1.272],[.35,1.28],[.69,1.247],[1.008,1.187],[1.216,1.127],[1.252,1.099]]
+  const base=[[-.806,.929],[-.45,.951],[.413,.992],[1.108,1.046],[1.19,1.06],[1.252,1.099]]
+  const win=(z,v,d=.008)=>{
+   const y=lerp(spline(base,z),spline(windows,z),v)
+   return [pillar(z,(y-belt(z))/(spline(roof,z)-.037-belt(z)),d)[0],y,z]
+  }
+  skin(glass,tint,136,16,(u,v)=>win(lerp(-.806,1.252,u),v))
+  for(const [a,b,w] of [[-.789,-.622,.106],[.433,.516,.106]])skin(glass,black,6,24,(u,v)=>win(lerp(a,b,v)+w*u,v,.015))
+  ln(trim,black,[...span(84,u=>win(lerp(-.806,1.252,u),1,.017)),...span(84,u=>win(lerp(1.252,-.806,u),0,.017)).slice(1,-1)],.013,true)
+  ln(trim,dark,span(62,u=>win(lerp(-.799,1.24,u),1,.022)),.004)
+  for(const pts of [[[-.822,.233],[-.858,.563],[-.85,.84],[-.803,.916]],[[.273,.255],[.454,.321],[.537,.599],[.528,.875],[.452,.976]]]){
+   const rows=pts.map(([z,h])=>[h,z])
+   ln(trim,dark,span(56,u=>{const h=lerp(rows[0][0],rows.at(-1)[0],u);return wall(spline(rows,h),h,.003)}),.0018)
+  }
+  ln(trim,dark,span(50,u=>wall(lerp(-.822,.273,u),.233+.022*u,.002)),.0016)
+  oval(trim,alloy,...wall(.317,.884,.003),.009,.039,.105)
+  oval(trim,paint,...wall(.317,.885,.014),.016,.017,.106)
+  if(sign>0)ln(trim,alloy,span(53,u=>{const f=a=>Math.sign(a)*Math.abs(a)**.366;return wall(1.16+.121*f(Math.cos(tau*u)),.885+.069*f(Math.sin(tau*u)),.003)}),.002,true)
+  const gill=[[.354,-.895,-.892],[.445,-.964,-.905],[.613,-1.075,-.967],[.655,-1.087,-.971],[.72,-1.05,-.975],[.759,-1.005,-.979]]
+  skin(trim,black,9,31,(u,v)=>{let h=.354+.405*v;return wall(lerp(spline(gill,h),spline(gill,h,2),u),h,.007+.005*Math.sin(u*pi))})
+  poly(trim,black,[[-1.086,.653],[-.88,.677],[-.901,.64],[-1.071,.608]],(z,h)=>wall(z,h,.017))
+  ln(trim,alloy,[wall(-1.076,.627,.019),wall(-.898,.65,.019)],.0026)
+  for(let j=0;j<3;j++)ln(trim,[blue,dark,red][j],[wall(-1.044+.007*j,.639,.021),wall(-1.04+.007*j,.649,.021)],.003)
+  ln(trim,black,[wall(-.636,.93),[sign*.922,.949,-.614],[sign*.966,.989,-.59]],.019)
+  const round=t=>Math.sign(t)*Math.abs(t)**.56
+  grid(trim,black,low?24:40,18,(u,v)=>{
+   const a=tau*u,b=pi*(v-.5),scale=round(Math.cos(b))
+   return [sign*(.96+.105*round(Math.cos(a))*scale),1.01+.061*round(Math.sin(b)),-.58+.09*round(Math.sin(a))*scale]
+  })
+  oval(trim,alloy,sign*.965,1.009,-.509,.09,.048,.034)
+  ln(trim,black,[[sign*.972,1.059,-.58],[sign*.905,1.068,-.571],[sign*.836,1.074,-.546]],.007)
+  for(let i=0;i<2;i++)ln(lamps,i?turn:chrome,span(22,u=>[sign*(.913+.151*Math.sin(1.57*u)),1.009-.006*i,-.579-.096*Math.cos(1.57*u)]),.0038)
+  ln(trim,dark,span(46,u=>deck(lerp(A,-.925,u),sign*(.811+.157*u))),.002)
+  ln(trim,dark,span(21,u=>{
+   const t=sign*(.845-.034*u),h=lerp(.704+.061*t*t,belt(A),t**10)
+   const p=mix(end(false,t,h),deck(A,t),u);p[1]+=.024*Math.sin(pi*u)*(1-t*t)+.001;return p
+  }),.002)
+  const front=(x,y,d=.009)=>end(false,x*sign,y,d)
+  const rear=(x,y,d=.009)=>end(true,x*sign,y,d)
+  const patch=(obj,m,rows,map,d=.01,n=38)=>{
+   skin(obj,m,n,10,(u,v)=>{const x=lerp(rows[0][0],rows.at(-1)[0],u);return map(x,lerp(spline(rows,x),spline(rows,x,2),v),d)})
+  }
+  const arc=(obj,m,pts,map,d,r,loop=false)=>line(obj,m,pts.map(([x,y])=>map(x,y,d)),r,loop,true,low?4:7)
+  function rim(obj,m,rows,map,d,r){
+   const path=span(low?24:49,u=>lerp(rows[0][0],rows.at(-1)[0],u))
+   ln(obj,m,[...path.map(x=>map(x,spline(rows,x),d)),...path.reverse().map(x=>map(x,spline(rows,x,2),d))],r,true)
+  }
+  const kidneys=[[.013,.527,.596],[.025,.486,.639],[.078,.464,.664],[.284,.467,.673],[.426,.491,.669],[.493,.522,.634],[.551,.556,.579]]
+  patch(face,seal,kidneys,front,.01,49)
+  rim(face,black,kidneys,front,.025,.012)
+  rim(face,alloy,kidneys,front,.036,.0022)
+  if(!low)for(let j=0;j<17;j++){
+   const y=.48+j*.0105
+   const p=span(42,u=>.02+.506*u).filter(x=>y>spline(kidneys,x)&&y<spline(kidneys,x,2))
+   if(p.length>1)ln(face,dark,p.map(x=>front(x,y,.012)),.00145)
+  }
+  for(let j=0;j<6;j++)for(let k of [-1,1]){
+   const x=.06+.078*j+.011*k
+   skin(face,black,5,10,(u,v)=>front(x+.014*(u-.5)+.01*Math.sin(v*pi),lerp(spline(kidneys,x),spline(kidneys,x,2),v),.014+.019*Math.sin(pi*u)))
+  }
+  ln(face,dark,span(18,u=>front(.158+.294*u,.661-.151*u,.021)),.0075)
+  if(sign<0){
+   ln(face,black,[front(.395,.593,.035),front(.469,.593,.035)],.014)
+   for(let i=0;i<3;i++)ln(face,[blue,alloy,red][i],[front(.445+.007*i,.599,.048),front(.45+.007*i,.587,.048)],.0032)
+  }
+  const lens=[[.516,.649,.654],[.605,.582,.675],[.699,.581,.699],[.889,.611,.746],[.955,.659,.751],[.998,.706,.719]]
+  patch(lamps,optic,lens,front,.015,61)
+  rim(lamps,black,lens,front,.019,.004)
+  for(let j=0;j<2;j++){
+   const x=.616+.178*j,y=.605+.024*j
+   const projector=[[x-.027,y+.043,y+.056],[x+.008,y+.008,y+.075],[x+.073,y+.009,y+.088],[x+.121,y+.047,y+.088]]
+   patch(lamps,dark,projector,front,.023,19)
+   patch(lamps,head,[[x+.012,y+.052,y+.061],[x+.051,y+.025,y+.077],[x+.091,y+.05,y+.068]],front,.03,16)
+   arc(lamps,drl,[[x-.044,y+.051],[x-.014,y+.008],[x+.012,y],[x+.074,y+.004],[x+.11,y+.036],[x+.122,y+.077]],front,.036,.0047)
+   arc(lamps,guide,[[x+.004,y+.057],[x+.033,y+.043],[x+.077,y+.047],[x+.094,y+.06]],front,.038,.0037)
+  }
+  ln(lamps,turn,span(31,u=>{let x=.557+.392*u;return front(x,spline(lens,x,2)-.009,.024)}),.0044)
+  const center=[[0,.197,.356],[.397,.202,.358],[.45,.212,.348],[.496,.227,.27],[.5,.238,.25]]
+  const outside=[[.532,.422,.439],[.562,.373,.455],[.641,.246,.471],[.709,.229,.483],[.885,.232,.49],[.927,.27,.439],[.933,.313,.38]]
+  for(const rows of [center,outside]){
+   patch(face,seal,rows,front,.009)
+   if(rows===outside)rim(face,black,rows,front,.017,.008)
+   else for(const i of [1,2])ln(face,dark,span(45,u=>front(.498*u,spline(rows,.498*u,i),.014)),.004)
+   if(!low)for(let x=rows[0][0]+.011;x<rows.at(-1)[0]-.009;x+=.03){
+    let y=spline(rows,x),a=spline(rows,x,2)
+    ln(face,black,span(16,u=>front(x+.007*Math.sin(u*6*pi),lerp(y,a,u),.013)),.0027)
+   }
+  }
+  patch(face,black,[[.546,.415,.438],[.597,.396,.45],[.802,.415,.478],[.895,.427,.457]],front,.022)
+  skin(face,carbon,58,7,(u,v)=>front(.96*u,.126+.027*v+.013*ease((u-.53)/.18),.023*v))
+  ln(face,dark,span(34,u=>front(.919*u,.151+.015*ease((u-.53)/.18),.021)),.004)
+  const tailLens=[[.337,.855,.865],[.393,.812,.886],[.674,.804,.913],[.819,.809,.93],[.913,.824,.954],[.98,.855,.942],[1,.916,.922]]
+  patch(lamps,optic,tailLens,rear,.012,69)
+  rim(lamps,black,tailLens,rear,.015,.004)
+  patch(lamps,red,[[.365,.849,.854],[.416,.818,.863],[.785,.819,.858],[.85,.823,.916],[.941,.84,.945],[.992,.893,.913]],rear,.018,61)
+  arc(lamps,brake,[[.369,.85],[.572,.853],[.681,.842],[.823,.85],[.879,.918],[.896,.927],[.969,.922]],rear,.029,.0085)
+  ln(lamps,turn,span(40,u=>{let x=.385+.447*u;return rear(x,spline(tailLens,x,2)-.02,.023)}),.008)
+  ln(lamps,reverse,span(16,u=>rear(.432+.134*u,.825+.001*u,.022)),.0044)
+  ln(tail,dark,span(22,u=>rear(.712-.155*u,.912-.178*u,.031)),.002)
+  ln(tail,seal,span(14,u=>rear(.556*u,.733,.009)),.002)
+  patch(tail,M.reflector,[[.857,.551,.582],[.876,.494,.639],[.896,.423,.652],[.905,.415,.591],[.913,.436,.489]],rear,.014)
+  ln(tail,black,span(48,u=>{let x=u*.851;return rear(x,.397+.03*ease((x-.29)/.115)-.17*ease((x-.713)/.165),.015)}),.012)
+  patch(tail,black,[[.31,.233,.375],[.396,.219,.42],[.729,.226,.41],[.817,.247,.32]],rear,.018)
+  for(const x of [.511,.634]){
+   const z=2.425-.095*x*x
+   cyl(pipes,dark,sign*x,.302,z-.072,.056,.144,36,'z')
+   cyl(pipes,seal,sign*x,.302,z,.048,.004,36,'z')
+   ln(pipes,alloy,span(36,u=>[sign*x+.051*Math.cos(tau*u),.302+.051*Math.sin(tau*u),z+.004]),.004,true)
+  }
+  for(let x of [.201,.414])box(tail,black,sign*x,.287,2.309,.013,.132,.217)
+ }
+ box(tail,M.plate,0,.615,2.347,.333,.147,.017)
+ skin(tail,black,63,9,(u,v)=>{
+  const t=2*u-1
+  return [t*.638,1.038+.038*v-.042*t*t+.009*ease((Math.abs(t)-.27)/.18),2.254+.101*v-.053*t*t]
+ })
+ skin(tail,black,63,4,(u,v)=>{let t=2*u-1;return [t*.638,1.076-.042*t*t+.009*ease((Math.abs(t)-.27)/.18)-.048*v,2.355-.053*t*t-.019*v]})
+ skin(tail,black,63,6,(u,v)=>{let t=u*2-1;return [t*.638,1.038+.038*v-.042*t*t+.009*ease((Math.abs(t)-.27)/.18)-.042,2.254+.101*v-.053*t*t]})
+ for(let sign of [-1,1]){
+  skin(tail,black,8,2,(u,v)=>[sign*.638,1.005+.038*u-.042*v,2.201+.101*u])
+  const map=(x,y,d)=>end(false,x*sign,y,d)
+  skin(face,black,39,6,(u,v)=>map(.49+.393*u,.151+(.019+.028*Math.sin(pi*u)**.45)*v,.015))
+  ln(face,alloy,span(34,u=>map(.49+.382*u,.18+.027*Math.sin(pi*u),.018)),.0023)
+  for(const x of [.325,.795])cyl(tail,alloy,...end(true,sign*x,.48,.001),.007,.002,16,'z')
+ }
+ const wheels=[]
+ for(let rear of [false,true])for(let sign of [-1,1]){
+  const edge=F92.tyres[+rear][0]/2000,r=.254+edge*.7
+  const pivot=group(shell,sign*F92.track[+rear]/2,r,rear?R:F),spin=group(pivot),fixed=group(pivot)
+  pivot.name=(rear?'Rear':'Front')+(sign===1?' right':' left')
+  spin.name='Forged twin spokes and M compound disc';fixed.name='Fixed caliper'
+  const profile=[[.242,-.85],[.289,-1],[r-.018,-.967],[r,-.84],[r,.84],[r-.013,.957],[.301,1],[.261,.974],[.25,.9]]
+  grid(spin,rubber,low?52:86,profile.length-1,(u,v)=>{
+   const [d,x]=profile[Math.round(v*(profile.length-1))];return [sign*edge*x,d*Math.cos(tau*u),d*Math.sin(tau*u)]
+  })
+  const ring=(m,r,x,d)=>ln(spin,m,span(low?42:72,u=>[sign*x,r*Math.sin(tau*u),r*Math.cos(tau*u)]),d,true)
+  if(!low){
+   for(let x of [-.58,-.18,.18,.58])ring(seal,r-.001,edge*x,.003)
+   for(let d of [.277,.299,.316])ring(black,d,.99*edge,.0014)
+  }
+  cyl(spin,seal,0,0,0,.257,.091,48,'x')
+  const rr=rear?.19:.1975
+  cyl(spin,rotor,sign*(edge-.068),0,0,rr,.032,64,'x')
+  cyl(spin,dark,sign*(edge-.052),0,0,.104,.025,40,'x')
+  oval(fixed,caliper,sign*(edge-.043),0,rear?-.165:.178,.018,rear?.086:.11,.036)
+  if(!low)for(let j=0;j<26;j++)for(let k=0;k<3;k++){
+   let a=tau*j/26+.038*k
+   cyl(spin,seal,sign*(edge-.051),(.118+.028*k)*Math.sin(a),(.118+.028*k)*Math.cos(a),.003,.004,6,'x')
+  }
+  ring(black,.251,edge-.014,.014);ring(rimMetal,.256,edge-.004,.0043)
+  for(let j=0;j<5;j++){
+   const a=tau*j/5+pi/2
+   const radial=(d,q,h)=>[sign*h,d*Math.cos(a)+q*Math.sin(a),d*Math.sin(a)-q*Math.cos(a)]
+   for(let k of [-1,1]){
+    const point=(u,v)=>radial(.033+.221*v,k*(.012+.025*ease(1.55*v))+(u-.5)*(.037-.013*v),edge-.024+.022*ease(v*1.4)-.016*(2*u-1)**6)
+    grid(spin,black,8,12,point)
+    for(let x of [.185,.815])ln(spin,rimMetal,span(12,v=>point(x,v)),.0033)
+   }
+   ln(spin,rimMetal,[radial(.251,-.043,edge-.003),radial(.251,.043,edge-.003)],.003)
+   cyl(spin,alloy,...radial(.048,0,edge-.02),.012,.013,6,'x')
+   cyl(spin,seal,...radial(.048,0,edge-.012),.007,.004,6,'x')
+  }
+  cyl(spin,black,sign*(edge-.029),0,0,.063,.027,32,'x')
+  cyl(spin,chrome,sign*(edge-.011),0,0,.027,.009,32,'x')
+  cyl(spin,black,sign*(edge-.006),0,0,.025,.005,32,'x')
+  for(let j=0;j<4;j++)grid(spin,j%2?blue:M.plate,9,1,(u,v)=>[sign*(edge-.002),.016*v*Math.cos(pi/2*(j+u)),.016*v*Math.sin(pi/2*(j+u))])
+  batch(spin)
+  wheels.push({pivot,spin,fixed,rear,sign})
+ }
+ for(const obj of Object.values(parts)){
+  batch(obj)
+  for(const child of obj.children){
+   if(obj===pipes||child.position.lengthSq()>0)continue
+   const xyz=child.geometry.attributes.position
+   for(let i=0;i<xyz.count;i++){
+    const z=xyz.getZ(i),y=xyz.getY(i)
+    const rise=.057*ease((z-1.67)/.54)*ease((.409-y)/.236)
+    xyz.setY(i,y+rise)
+   }
+   child.geometry.computeVertexNormals()
+  }
+ }
+ return {shell,parts,wheels}
+}
+
+const m8Baked=[[65071, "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1HUBAG0A13UBAGwA2nUBAGsA3XUBAGkA4HUBAGgA43UBAGYA5nUBAGUA6XUBAGMA7HUBAGIA73UBAGEA8nUBAF8A9XUBAF4A+HUBAFwA+3UBAFsA/nUBAFoAAXYBAFgABHYBAFcAB3YBAFYACnYBAFQADXYBAFMAEHYBAFIAE3YBAFEAFnYBAE8AGXYBAE4AHHYBAE0AH3YBAEwAInYBAEsAJXYBAEoAKHYBAEkAK3YBAEcALnYBAEYAMXYBAEUANHYBAEQAN3YBAEMAOnYBAEIAPXYBAEEAQHYBAEAAQ3YBAD8ARnYBAD4ASXYBAD0ATHYBADwAT3YBADsAUnYBADoAVXYBADkAWHYBADgAW3YBADcAXnYBADYAYXYBADUAZHYBADQAZ3YBADMAanYBADMAbXYBADIAcHYBADEAc3YBADAAdnYBAC8AeXYBAC4AfHYBAC0Af3YBAC0AgnYBACwAhXYBACsAiHYBACoAi3YBACoAjnYBACkAkXYBACgAlHYBACcAl3YBACYAmnYBACQAnXYBACIAoHYBAB8Ao3YBAB0ApnYBABkAqXYBABYArHYBABMAr3YBABAAsnYBAA0AtXYBAAoAuHYBAAcAu3YBAAUAvnYBAAMAwXYBAAIAxHYBAAEAIXcBAAEAJHcBAAUAJ3cBAA0AKncBABcALXcBACQAMHcBADMAM3cBAEIANncBAFMAOXcBAGQAPHcBAHUAP3cBAIYAQncBAJUARXcBAKMASHcBALAAS3cBALoATncBAMIAUXcBAMcAVHcBAMgAV3cBAMcAWncBAMUAXXcBAMMAYHcBAMEAY3cBAL8AZncBAL0AaXcBALoAbHcBALgAb3cBALYAcncBALQAdXcBALIAeHcBAK8Ae3cBAK0AfncBAKsAgXcBAKkAhHcBAKcAh3cBAKQAincBAKIAjXcBAKAAkHcBAJ4Ak3cBAJwAlncBAJoAmXcBAJgAnHcBAJUAn3cBAJMAoncBAJEApXcBAI8AqHcBAI0Aq3cBAIwArncBAIoAsXcBAIgAtHcBAIYAt3cBAIQAuncBAIMAvXcBAIEAwHcBAH8Aw3cBAH4AxncBAHwAyXcBAHoAzHcBAHkAz3cBAHcA0ncBAHUA1XcBAHQA2HcBAHIA23cBAHAA3ncBAG8A4XcBAG0A5HcBAGsA53cBAGoA6ncBAGgA7XcBAGcA8HcBAGUA83cBAGQA9ncBAGIA+XcBAGEA/HcBAF8A/3cBAF4AAngBAF0ABXgBAFsACHgBAFoAC3gBAFgADngBAFcAEXgBAFYAFHgBAFQAF3gBAFMAGngBAFIAHXgBAFEAIHgBAE8AI3gBAE4AJngBAE0AKXgBAEsALHgBAEcAL3gBAEMAMngBAD4ANXgBADgAOHgBADIAO3gBACwAPngBACYAQXgBACAARHgBABoAR3gBABQASngBAA8ATXgBAAsAUHgBAAcAU3gBAAQAVngBAAIAs3gBAAEAtngBAAcAuXgBABEAvHgBACAAv3gBADEAwngBAEUAxXgBAFoAyHgBAHEAy3gBAIkAzngBAKAA0XgBALcA1HgBAMwA13gBAOAA2ngBAPIA3XgBAAAB4HgBAAsB43gBABMB5ngBABUB6XgBABQB7HgBABIB73gBAA8B8ngBAAwB9XgBAAoB+HgBAAcB+3gBAAUB/ngBAAIBAXkBAP8ABHkBAPwAB3kBAPkACnkBAPcADXkBAPQAEHkBAPEAE3kBAO4AFnkBAOsAGXkBAOgAHHkBAOYAH3kBAOMAInkBAOAAJXkBAN0AKHkBANsAK3kBANgALnkBANUAMXkBANMANHkBANAAN3kBAM4AOnkBAMsAPXkBAMkAQHkBAMYAQ3kBAMQARnkBAMIASXkBAMAATHkBAL0AT3kBALsAUnkBALkAVXkBALcAWHkBALUAW3kBALMAXnkBALEAYXkBAK8AZHkBAK0AZ3kBAKsAankBAKkAbXkBAKcAcHkBAKUAc3kBAKMAdnkBAKEAeXkBAJ8AfHkBAJ0Af3kBAJsAgnkBAJkAhXkBAJcAiHkBAJUAi3kBAJQAjnkBAJIAkXkBAJAAlHkBAI4Al3kBAI0AmnkBAIsAnXkBAIkAoHkBAIgAo3kBAIYApnkBAIQAqXkBAIMArHkBAIEAr3kBAIAAsnkBAH4AtXkBAH0AuHkBAHsAu3kBAHgAvnkBAHMAwXkBAGwAxHkBAGUAx3kBAFwAynkBAFMAzXkBAEkA0HkBAD8A03kBADQA1nkBACsA2XkBACEA3HkBABkA33kBABIA4nkBAAsA5XkBAAYA6HkBAAMA63kBAAEARXoBAAEASHoBAAgAS3oBABMATnoBACMAUXoBADcAVHoBAE0AV3oBAGYAWnoBAIAAXXoBAJsAYHoBALYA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lX4BADIAmH4BACEAm34BABIAnn4BAAgAoX4BAAIA+34BAAEA/n4BAAUAAX8BAA4ABH8BABkAB38BACgACn8BADkADX8BAE0AEH8BAGMAE38BAHoAFn8BAJEAGX8BAKkAHH8BAMEAH38BANgAIn8BAO0AJX8BAAABKH8BABABK38BAB0BLn8BACUBMX8BACkBNH8BACsBN38BAC4BOn8BADEBPX8BADMBQH8BADUBQ38BADgBRn8BADoBSX8BADwBTH8BAD4BT38BAEABUn8BAEIBVX8BAEQBWH8BAEUBW38BAEcBXn8BAEkBYX8BAEoBZH8BAEsBZ38BAE0Ban8BAE4BbX8BAE8BcH8BAFEBc38BAFIBdn8BAFMBeX8BAFQBfH8BAFUBf38BAFYBgn8BAFcBhX8BAFgBiH8BAFkBi38BAFoBjn8BAFsBkX8BAFwBlH8BAF0Bl38BAF4Bmn8BAF8BnX8BAGABoH8BAGEBo38BAGIBpn8BAGIBqX8BAGMBrH8BAGQBr38BAGQBsn8BAGUBtX8BAGYBuH8BAGYBu38BAGcBvn8BAGcBwX8BAGgBxH8BAGgBx38BAGgByn8BAGkBzX8BAGkB0H8BAGkB038BAGoB1n8BAGoB2X8BAGoB3H8BAGoB338BAGoB4n8BAGsB5X8BAGsB6H8BAGsB638BAGsB7n8BAGsB8X8BAGsB9H8BAGsB938BAGoB+n8BAGoB/X8BAGoBAIABAGkBA4ABAGMBBoABAFgBCYABAEcBDIABADMBD4ABABsBEoABAAABFYABAOMAGIABAMYAG4ABAKgAHoABAIsAIYABAG4AJIABAFQAJ4ABADwAKoABACcALYABABYAMIABAAoAM4ABAAIAkIABAAMAk4ABAAgAloABAA8AmYABABgAnIABACQAn4ABADAAooABAD8ApYABAE8AqIABAF8Aq4ABAHAAroABAIEAsYABAJIAtIABAKMAt4ABALEAuoABAL8AvYABAMkAwIABANEAw4ABANYAxoABANoAyYABAN4AzIABAOEAz4ABAOUA0oABAOkA1YABAOwA2IABAPAA24ABAPQA3oABAPcA4YABAPoA5IABAP4A54ABAAEB6oABAAQB7YABAAcB8IABAAsB84ABAA4B9oABABEB+YABABQB/IABABYB/4ABABkBAoEBABwBBYEBAB8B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3ZABAL//4JABAL7/45ABAL3/5pABALz/6ZABALv/7JABALr/75ABALj/8pABALf/9ZABALb/+JABALX/+5ABALT//pABALP/AZEBALL/BJEBALH/B5EBALD/CpEBAK7/DZEBAK3/EJEBAKz/E5EBAKv/FpEBAKr/GZEBAKn/HJEBAKf/H5EBAKb/IpEBAKX/JZEBAKT/KJEBAKP/K5EBAKL/LpEBAKD/MZEBAJ//NJEBAJ7/N5EBAJ3/OpEBAJz/PZEBAJv/QJEBAJr/Q5EBAJn/RpEBAJj/SZEBAJj/TJEBAJv/T5EBAJ//UpEBAKT/VZEBAKr/WJEBALH/W5EBALn/XpEBAML/YZEBAMv/ZJEBANP/Z5EBANz/apEBAOT/bZEBAOz/cJEBAPP/c5EBAPj/dpEBAP3/eZEBAP//2ZEBAP//3JEBAP7/35EBAP7/4pEBAPz/5ZEBAPv/6JEBAPr/65EBAPj/7pEBAPf/8ZEBAPX/9JEBAPP/95EBAPL/+pEBAPD//ZEBAO//AJIBAO3/A5IBAOz/BpIBAOz/CZIBAOv/DJIBAOv/D5IBAOr/EpIBAOr/FZIBAOn/GJIBAOn/G5IBAOj/HpIBAOj/IZIBAOj/JJIBAOf/J5IBAOf/KpIBAOb/LZIBAOb/MJIBAOX/M5IBAOX/NpIBAOT/OZIBAOT/PJIBAOP/P5IBAOP/QpIBAOL/RZIBAOL/SJIBAOH/S5IBAOH/TpIBAOD/UZIBAOD/VJIBAN//V5IBAN//WpIBAN7/XZIBAN3/YJIBAN3/Y5IBANz/ZpIBANz/aZIBANv/bJIBANr/b5IBANr/cpIBANn/dZIBANj/eJIBANj/e5IBANf/fpIBANb/gZIBANX/hJIBANX/h5IBANT/ipIBANP/jZIBANL/kJIBANH/k5IBAND/lpIBAND/mZIBAM//nJIBAM7/n5IBAM3/opIBAMz/pZIBAMv/qJIBAMr/q5IBAMn/rpIBAMj/sZIBAMf/tJIBAMb/t5IBAMb/upIBAMX/vZIBAMT/wJIBAMP/w5IBAML/xpIBAMH/yZIBAMD/zJIBAL//z5IBAL7/0pIBAL3/1ZIBALz/2JIBALz/25IBALz/3pIBAL3/4ZIBAL//5JIBAMP/55IBAMf/6pIBAMv/7ZIBANH/8JIBANb/85IBANz/9pIBAOL/+ZIBAOj//JIBAO3//5IBAPP/ApMBAPf/BZMBAPv/CJMBAP7/bpMBAP//cZMBAP//dJMBAP7/d5MBAP7/epMBAP3/fZMBAPz/gJMBAPz/g5MBAPv/hpMBAPr/iZMBAPn/jJMBAPj/j5MBAPj/kpMBAPf/lZMBAPb/mJMBAPb/m5MBAPb/npMBAPb/oZMBAPX/pJMBAPX/p5MBAPX/qpMBAPX/rZMBAPT/sJMBAPT/s5MBAPT/tpMBAPT/uZMBAPP/vJMBAPP/v5MBAPP/wpMBAPP/xZMBAPL/yJMBAPL/y5MBAPL/zpMBAPH/0ZMBAPH/1JMBAPH/15MBAPH/2pMBAPD/3ZMBAPD/4JMBAPD/45MBAO//5pMBAO//6ZMBAO//7JMBAO7/75MBAO7/8pMBAO7/9ZMBAO3/+JMBAO3/+5MBAO3//pMBAOz/AZQBAOz/BJQBAOv/B5QBAOv/CpQBAOv/DZQBAOr/EJQBAOr/E5QBAOn/FpQBAOn/GZQBAOj/HJQBAOj/H5QBAOf/IpQBAOf/JZQBAOb/KJQBAOb/K5QBAOX/LpQBAOT/MZQBAOT/NJQBAOP/N5QBAOP/OpQBAOL/PZQBAOH/QJQBAOH/Q5QBAOD/RpQBAOD/SZQBAN//TJQBAN7/T5QBAN7/UpQBAN3/VZQBANz/WJQBANz/W5QBANv/XpQBANv/YZQBANr/ZJQBANn/Z5QBANn/apQBANj/bZQBANj/cJQBANn/c5QBANr/dpQBANz/eZQBAN7/fJQBAOH/f5QBAOT/gpQBAOf/hZQBAOv/iJQBAO7/i5QBAPL/jpQBAPX/kZQBAPj/lJQBAPv/l5QBAP3/mpQBAP//BpUBAP//CZUBAP//DJUBAP//D5UBAP7/EpUBAP7/FZUBAP7/GJUBAP3/G5UBAP3/HpUBAP3/IZUBAPz/JJUBAPz/J5UBAPz/KpUBAPz/LZUBAPv/MJUBAPv/M5UBAPv/NpUBAPv/OZUBAPv/PJUBAPv/P5UBAPv/QpUBAPv/RZUBAPv/SJUBAPr/S5UBAPr/TpUBAPr/UZUBAPr/VJUBAPr/V5UBAPr/WpUBAPr/XZUBAPr/YJUBAPn/Y5UBAPn/ZpUBAPn/aZUBAPn/bJUBAPn/b5UBAPn/cpUBAPj/dZUBAPj/eJUBAPj/e5UBAPj/fpUBAPj/gZUBAPj/hJUBAPf/h5UBAPf/ipUBAPf/jZUBAPf/kJUBAPf/k5UBAPb/lpUBAPb/mZUBAPb/nJUBAPb/n5UBAPb/opUBAPX/pZUBAPX/qJUBAPX/q5UBAPX/rpUBAPT/sZUBAPT/tJUBAPT/t5UBAPP/upUBAPP/vZUBAPP/wJUBAPL/w5UBAPL/xpUBAPL/yZUBAPH/zJUBAPH/z5UBAPH/0pUBAPD/1ZUBAPD/2JUBAPD/25UBAO//3pUBAO//4ZUBAO//5JUBAO7/55UBAO7/6pUBAO7/7ZUBAO3/8JUBAO3/85UBAOz/9pUBAOz/+ZUBAOz//JUBAOv//5UBAOv/ApYBAOz/BZYBAOz/CJYBAO3/C5YBAO7/DpYBAPD/EZYBAPH/FJYBAPP/F5YBAPX/GpYBAPf/HZYBAPj/IJYBAPr/I5YBAPz/JpYBAP3/KZYBAP7/LJYBAP//oZYBAP//pJYBAP//p5YBAP//qpYBAP//rZYBAP//sJYBAP//s5YBAP//tpYBAP7/uZYBAP7/vJYBAP7/v5YBAP7/wpYBAP7/xZYBAP7/yJYBAP7/y5YBAP7/zpYBAP7/0ZYBAP7/1JYBAP7/15YBAP7/2pYBAP7/3ZYBAP7/4JYBAP7/45YBAP7/5pYBAP7/6ZYBAP3/7JYBAP3/75YBAP3/8pYBAP3/9ZYBAP3/+JYBAP3/+5YBAP3//pYBAP3/AZcBAP3/BJcBAP3/B5cBAP3/CpcBAP3/DZcBAP3/EJcBAP3/E5cBAPz/FpcBAPz/GZcBAPz/HJcBAPz/H5cBAPz/IpcBAPz/JZcBAPz/KJcBAPz/K5cBAPz/LpcBAPz/MZcBAPz/NJcBAPv/N5cBAPv/OpcBAPv/PZcBAPv/QJcBAPv/Q5cBAPv/RpcBAPv/SZcBAPr/TJcBAPr/T5cBAPr/UpcBAPr/VZcBAPr/WJcBAPr/W5cBAPr/XpcBAPn/YZcBAPn/ZJcBAPn/Z5cBAPn/apcBAPn/bZcBAPj/cJcBAPj/c5cBAPj/dpcBAPj/eZcBAPj/fJcBAPj/f5cBAPf/gpcBAPf/hZcBAPf/iJcBAPf/i5cBAPf/jpcBAPb/kZcBAPb/lJcBAPf/l5cBAPf/mpcBAPf/nZcBAPj/oJcBAPj/o5cBAPn/ppcBAPr/qZcBAPv/rJcBAPz/r5cBAPz/spcBAP3/tZcBAP7/uJcBAP//u5cBAP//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I18CAN//Jl8CAO7/KV8CAPj/LF8CAP7/hl8CAP//iV8CAPv/jF8CAPL/j18CAOf/kl8CANj/lV8CAMf/mF8CALP/m18CAJ3/nl8CAIb/oV8CAG//pF8CAFf/p18CAD//ql8CACj/rV8CABP/sF8CAAD/s18CAPD+tl8CAOP+uV8CANv+vF8CANf+v18CANX+wl8CANL+xV8CAM/+yF8CAM3+y18CAMv+zl8CAMj+0V8CAMb+1F8CAMT+118CAML+2l8CAMD+3V8CAL7+4F8CALz+418CALv+5l8CALn+6V8CALf+7F8CALb+718CALX+8l8CALP+9V8CALL++F8CALH++18CAK/+/l8CAK7+AWACAK3+BGACAKz+B2ACAKv+CmACAKr+DWACAKn+EGACAKj+E2ACAKf+FmACAKb+GWACAKX+HGACAKT+H2ACAKP+ImACAKL+JWACAKH+KGACAKD+K2ACAJ/+LmACAJ7+MWACAJ7+NGACAJ3+N2ACAJz+OmACAJz+PWACAJv+QGACAJr+Q2ACAJr+RmACAJn+SWACAJn+TGACAJj+T2ACAJj+UmACAJj+VWACAJf+WGACAJf+W2ACAJf+XmACAJb+YWACAJb+ZGACAJb+Z2ACAJb+amACAJb+bWACAJX+cGACAJX+c2ACAJX+dmACAJX+eWACAJX+fGACAJX+f2ACAJX+gmACAJb+hWACAJb+iGACAJb+i2ACAJf+jmACAJ3+kWACAKj+lGACALn+l2ACAM3+mmACAOX+nWACAAD/oGACAB3/o2ACADr/pmACAFj/qWACAHX/rGACAJL/r2ACAKz/smACAMT/tWACANn/uGACAOr/u2ACAPb/vmACAP7/G2ECAP3/HmECAPj/IWECAPH/JGECAOj/J2ECANz/KmECAND/LWECAMH/MGECALH/M2ECAKH/NmECAJD/OWECAH//PGECAG7/P2ECAF3/QmECAE//RWECAEH/SGECADf/S2ECAC//TmECACr/UWECACb/VGECACL/V2ECAB//WmECABv/XWECABf/YGECABT/Y2ECABD/ZmECAAz/aWECAAn/bGECAAb/b2ECAAL/cmECAP/+dWECAPz+eGECAPn+e2ECAPX+fmECAPL+gWECAO/+hGECAOz+h2ECAOr+imECAOf+jWECAOT+kGECAOH+k2ECAN7+lmECANz+mWECANn+nGECANb+n2ECANT+omECANH+pWECAM/+qGECAMz+q2ECAMr+rmECAMf+sWECAMX+tGECAML+t2ECAMD+umECAL3+vWECALv+wGECALn+w2ECALb+xmECALT+yWECALL+zGECALD+z2ECAK7+0mECAKv+1WECAKn+2GECAKf+22ECAKX+3mECAKP+4WECAKL+5GECAKD+52ECAJ7+6mECAJz+7WECAJr+8GECAJn+82ECAJf+9mECAJb++WECAJT+/GECAJP+/2ECAJH+AmICAJD+BWICAI/+CGICAI7+C2ICAIz+DmICAIv+EWICAIr+FGICAIr+F2ICAIn+GmICAIj+HWICAIj+IGICAI7+I2ICAJn+JmICAKr+KWICAL7+LGICANf+L2ICAPL+MmICAA//NWICAC7/OGICAE3/O2ICAGz/PmICAIn/QWICAKb/RGICAL//R2ICANb/SmICAOj/TWICAPb/UGICAP7/rWICAP//sGICAP7/s2ICAPz/tmICAPn/uWICAPT/vGICAO//v2ICAOn/wmICAOL/xWICANr/yGICANL/y2ICAMn/zmICAL//0WICALb/1GICAK3/12ICAKX/2mICAJ3/3WICAJf/4GICAJL/42ICAI7/5mICAIr/6WICAIb/7GICAIH/72ICAH3/8mICAHn/9WICAHX/+GICAHH/+2ICAG3//mICAGj/AWMCAGT/BGMCAGD/B2MCAFz/CmMCAFj/DWMCAFT/EGMCAFD/E2MCAEz/FmMCAEj/GWMCAET/HGMCAEH/H2MCAD3/ImMCADn/JWMCADX/KGMCADH/K2MCAC7/LmMCACr/MWMCACb/NGMCACL/N2MCAB//OmMCABv/PWMCABf/QGMCABT/Q2MCABD/RmMCAAz/SWMCAAn/TGMCAAX/T2MCAAH/UmMCAP7+VWMCAPr+WGMCAPf+W2MCAPP+XmMCAO/+YWMCAOz+ZGMCAOn+Z2MCAOX+amMCAOL+bWMCAN7+cGMCANv+c2MCANj+dmMCANX+eWMCANH+fGMCAM7+f2MCAMv+gmMCAMj+hWMCAMX+iGMCAML+i2MCAMD+jmMCAL3+kWMCALr+lGMCALj+l2MCALX+mmMCALP+nWMCALD+oGMCAK7+o2MCAKz+pmMCAKr+qWMCAKj+rGMCAKb+r2MCAKX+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vWoCAJ8AwGoCAJ8Aw2oCAKAAxmoCAKEAyWoCAKEAzGoCAKEAz2oCAKIA0moCAKIA1WoCAKMA2GoCAKMA22oCAKMA3moCAKQA4WoCAKQA5GoCAKQA52oCAKQA6moCAKUA7WoCAKUA8GoCAKUA82oCAKUA9moCAKUA+WoCAKUA/GoCAKUA/2oCAKUAAmsCAKUABWsCAKUACGsCAKUAC2sCAKUADmsCAKUAEWsCAKQAFGsCAKQAF2sCAKQAGmsCAKMAHWsCAKMAIGsCAKMAI2sCAKIAJmsCAKIAKWsCAKEALGsCAKAAL2sCAKAAMmsCAJ8ANWsCAJ4AOGsCAJ0AO2sCAJ0APmsCAJwAQWsCAJsARGsCAJoAR2sCAJkASmsCAJgATWsCAJYAUGsCAJUAU2sCAJQAVmsCAJMAWWsCAJEAXGsCAJAAX2sCAI4AYmsCAI0AZWsCAIsAaGsCAIoAa2sCAIgAbmsCAIYAcWsCAIUAdGsCAIMAd2sCAIEAemsCAH8AfWsCAH4AgGsCAHwAg2sCAHoAhmsCAHgAiWsCAHYAjGsCAHIAj2sCAG0AkmsCAGYAlWsCAF4AmGsCAFYAm2sCAE0AnmsCAEMAoWsCADoApGsCADAAp2sCACcAqmsCAB8ArWsCABcAsGsCABAAs2sCAAoAtmsCAAYAuWsCAAIAvGsCAAEAGWwCAAMAHGwCAAYAH2wCAAwAImwCABMAJWwCABoAKGwCACMAK2wCAC0ALmwCADcAMWwCAEIANGwCAE0AN2wCAFcAOmwCAGEAPWwCAGsAQGwCAHMAQ2wCAHoARmwCAH8ASWwCAIMATGwCAIQAT2wCAIUAUmwCAIYAVWwCAIgAWGwCAIkAW2wCAIoAXmwCAIsAYWwCAIwAZGwCAI0AZ2wCAI0AamwCAI4AbWwCAI8AcGwCAJAAc2wCAJEAdmwCAJIAeWwCAJMAfGwCAJQAf2wCAJUAgmwCAJUAhWwCAJYAiGwCAJcAi2wCAJgAjmwCAJgAkWwCAJkAlGwCAJoAl2wCAJsAmmwCAJsAnWwCAJwAoGwCAJ0Ao2wCAJ0ApmwCAJ4AqWwCAJ8ArGwCAJ8Ar2wCAKAAsmwCAKAAtWwCAKEAuGwCAKEAu2wCAKIAvmwCAKIAwWwCAKMAxGwCAKMAx2wCAKMAymwCAKQAzWwCAKQA0GwCAKQA02wCAKUA1mwCAKUA2WwCAKUA3GwCAKUA32wCAKUA4mwCAKUA5WwCAKUA6GwCAKUA62wCAKUA7mwCAKUA8WwCAKUA9GwCAKUA92wCAKQA+mwCAKQA/WwCAKQAAG0CAKMAA20CAKMABm0CAKMACW0CAKIADG0CAKIAD20CAKEAEm0CAKEAFW0CAKAAGG0CAKAAG20CAJ8AHm0CAJwAIW0CAJYAJG0CAI4AJ20CAIUAKm0CAHoALW0CAG8AMG0CAGIAM20CAFUANm0CAEgAOW0CADwAPG0CADAAP20CACQAQm0CABoARW0CABEASG0CAAkAS20CAAQATm0CAAEAq20CAAIArm0CAAQAsW0CAAgAtG0CAA0At20CABMAum0CABkAvW0CACAAwG0CACgAw20CAC8Axm0CADcAyW0CAD8AzG0CAEcAz20CAE4A0m0CAFQA1W0CAFkA2G0CAF4A220CAGEA3m0CAGIA4W0CAGMA5G0CAGQA520CAGUA6m0CAGcA7W0CAGgA8G0CAGkA820CAGoA9m0CAGsA+W0CAGwA/G0CAG0A/20CAG4AAm4CAHAABW4CAHEACG4CAHIAC24CAHMADm4CAHQAEW4CAHUAFG4CAHYAF24CAHcAGm4CAHgAHW4CAHkAIG4CAHoAI24CAHsAJm4CAHwAKW4CAH0ALG4CAH8AL24CAIAAMm4CAIEANW4CAIIAOG4CAIMAO24CAIQAPm4CAIUAQW4CAIYARG4CAIcAR24CAIgASm4CAIkATW4CAIoAUG4CAIsAU24CAIwAVm4CAI0AWW4CAI4AXG4CAI8AX24CAJAAYm4CAJEAZW4CAJIAaG4CAJMAa24CAJQAbm4CAJUAcW4CAJYAdG4CAJcAd24CAJgAem4CAJkAfW4CAJkAgG4CAJoAg24CAJsAhm4CAJwAiW4CAJ0AjG4CAJ0Aj24CAJ4Akm4CAJ8AlW4CAJ8AmG4CAKAAm24CAKAAnm4CAKEAoW4CAKEApG4CAKIAp24CAKIAqm4CAKIArW4CAKMAsG4CAKAAs24CAJwAtm4CAJUAuW4CAIwAvG4CAIEAv24CAHYAwm4CAGkAxW4CAFwAyG4CAE4Ay24CAEEAzm4CADQA0W4CACgA1G4CABwA124CABMA2m4CAAsA3W4CAAUA4G4CAAEAPW8CAAEAQG8CAAMAQ28CAAUARm8CAAgASW8CAAwATG8CABAAT28CABQAUm8CABkAVW8CAB4AWG8CACQAW28CACkAXm8CAC4AYW8CADMAZG8CADcAZ28CADsAam8CAD4AbW8CAEAAcG8CAEEAc28CAEIAdm8CAEMAeW8CAEQAfG8CAEUAf28CAEYAgm8CAEcAhW8CAEgAiG8CAEkAi28CAEoAjm8CAEsAkW8CAEwAlG8CAE0Al28CAE4Amm8CAE8AnW8CAFAAoG8CAFEAo28CAFIApm8CAFMAqW8CAFQArG8CAFUAr28CAFYAsm8CAFcAtW8CAFgAuG8CAFkAu28CAFoAvm8CAFsAwW8CAFwAxG8CAF0Ax28CAF4Aym8CAF8AzW8CAGAA0G8CAGIA028CAGMA1m8CAGQA2W8CAGUA3G8CAGYA328CAGcA4m8CAGgA5W8CAGoA6G8CAGsA628CAGwA7m8CAG0A8W8CAG8A9G8CAHAA928CAHEA+m8CAHIA/W8CAHMAAHACAHUAA3ACAHYABnACAHcACXACAHgADHACAHoAD3ACAHsAEnACAHwAFXACAH0AGHACAH4AG3ACAIAAHnACAIEAIXACAIIAJHACAIMAJ3ACAIQAKnACAIUALXACAIYAMHACAIcAM3ACAIgANnACAIkAOXACAIoAPHACAIsAP3ACAIwAQnACAIoARXACAIcASHACAIEAS3ACAHoATnACAHEAUXACAGgAVHACAF0AV3ACAFEAWnACAEYAXXACADoAYHACAC8AY3ACACQAZnACABoAaXACABEAbHACAAoAb3ACAAQAcnACAAEAz3ACAAEA0nACAAIA1XACAAMA2HACAAUA23ACAAcA3nACAAkA4XACAAwA5HACAA8A53ACABIA6nACABUA7XACABgA8HACABsA83ACAB4A9nACACAA+XACACMA/HACACUA/3ACACYAAnECACcABXECACgACHECACgAC3ECACkADnECACoAEXECACoAFHECACsAF3ECACwAGnECACwAHXECAC0AIHECAC4AI3ECAC8AJnECAC8AKXECADAALHECADEAL3ECADIAMnECADIANXECADMAOHECADQAO3ECADUAPnECADUAQXECADYARHECADcAR3ECADgASnECADkATXECADkAUHECADoAU3ECADsAVnECADwAWXECAD0AXHECAD4AX3ECAD8AYnECAEAAZXECAEEAaHECAEEAa3ECAEIAbnECAEMAcXECAEQAdHECAEUAd3ECAEYAenECAEgAfXECAEkAgHECAEoAg3ECAEsAhnECAEwAiXECAE0AjHECAE4Aj3ECAE8AknECAFAAlXECAFIAmHECAFMAm3ECAFQAnnECAFUAoXECAFYApHECAFcAp3ECAFkAqnECAFoArXECAFsAsHECAFwAs3ECAF0AtnECAF4AuXECAGAAvHECAGEAv3ECAGIAwnECAGMAxXECAGQAyHECAGUAy3ECAGYAznECAGcA0XECAGgA1HECAGgA13ECAGUA2nECAGEA3XECAFwA4HECAFYA43ECAE8A5nECAEcA6XECAD4A7HECADUA73ECAC0A8nECACQA9XECABwA+HECABQA+3ECAA0A/nECAAgAAXICAAMABHICAAEAZHICAAEAZ3ICAAIAanICAAIAbXICAAQAcHICAAUAc3ICAAYAdnICAAgAeXICAAkAfHICAAsAf3ICAA0AgnICAA4AhXICABAAiHICABEAi3ICABMAjnICABQAkXICABQAlHICABUAl3ICABUAmnICABYAnXICABYAoHICABcAo3ICABcApnICABgAqXICABgArHICABgAr3ICABkAsnICABkAtXICABoAuHICABoAu3ICABsAvnICABsAwXICABwAxHICABwAx3ICAB0AynICAB0AzXICAB4A0HICAB4A03ICAB8A1nICAB8A2XICACAA3HICACAA33ICACEA4nICACEA5XICACIA6HICACMA63ICACMA7nICACQA8XICACQA9HICACUA93ICACYA+nICACYA/XICACcAAHMCACgAA3MCACgABnMCACkACXMCACoADHMCACsAD3MCACsAEnMCACwAFXMCAC0AGHMCAC4AG3MCAC8AHnMCADAAIXMCADAAJHMCADEAJ3MCADIAKnMCADMALXMCADQAMHMCADUAM3MCADYANnMCADcAOXMCADgAPHMCADkAP3MCADoAQnMCADoARXMCADsASHMCADwAS3MCAD0ATnMCAD4AUXMCAD8AVHMCAEAAV3MCAEEAWnMCAEIAXXMCAEMAYHMCAEQAY3MCAEQAZnMCAEQAaXMCAEMAbHMCAEEAb3MCAD0AcnMCADkAdXMCADUAeHMCAC8Ae3MCACoAfnMCACQAgXMCAB4AhHMCABgAh3MCABMAinMCAA0AjXMCAAkAkHMCAAUAk3MCAAIA+XMCAAEA/HMCAAEA/3MCAAIAAnQCAAIABXQCAAMACHQCAAQAC3QCAAQADnQCAAUAEXQCAAYAFHQCAAcAF3QCAAgAGnQCAAgAHXQCAAkAIHQCAAoAI3QCAAoAJnQCAAoAKXQCAAoALHQCAAsAL3QCAAsAMnQCAAsANXQCAAsAOHQCAAwAO3QCAAwAPnQCAAwAQXQCAAwARHQCAA0AR3QCAA0ASnQCAA0ATXQCAA0AUHQCAA4AU3QCAA4AVnQCAA4AWXQCAA8AXHQCAA8AX3QCAA8AYnQCAA8AZXQCABAAaHQCABAAa3QCABAAbnQCABEAcXQCABEAdHQCABEAd3QCABIAenQCABIAfXQCABIAgHQCABMAg3QCABMAhnQCABMAiXQCABQAjHQCABQAj3QCABUAknQCABUAlXQCABUAmHQCABYAm3QCABYAnnQCABcAoXQCABcApHQCABgAp3QCABgAqnQCABkArXQCABkAsHQCABoAs3QCABoAtnQCABsAuXQCABwAvHQCABwAv3QCAB0AwnQCAB0AxXQCAB4AyHQCAB8Ay3QCAB8AznQCACAA0XQCACAA1HQCACEA13QCACIA2nQCACIA3XQCACMA4HQCACQA43QCACQA5nQCACUA6XQCACUA7HQCACYA73QCACcA8nQCACcA9XQCACgA+HQCACgA+3QCACcA/nQCACYAAXUCACQABHUCACIAB3UCAB8ACnUCABwADXUCABkAEHUCABUAE3UCABIAFnUCAA4AGXUCAAsAHHUCAAgAH3UCAAUAInUCAAMAJXUCAAEAkXUCAAEAlHUCAAEAl3UCAAEAmnUCAAIAnXUCAAIAoHUCAAIAo3UCAAMApnUCAAMAqXUCAAMArHUCAAQAr3UCAAQAsnUCAAQAtXUCAAQAuHUCAAUAu3UCAAUAvnUCAAUAwXUCAAUAxHUCAAUAx3UCAAUAynUCAAUAzXUCAAUA0HUCAAUA03UCAAYA1nUCAAYA2XUCAAYA3HUCAAYA33UCAAYA4nUCAAYA5XUCAAYA6HUCAAYA63UCAAcA7nUCAAcA8XUCAAcA9HUCAAcA93UCAAcA+nUCAAcA/XUCAAgAAHYCAAgAA3YCAAgABnYCAAgACXYCAAgADHYCAAgAD3YCAAkAEnYCAAkAFXYCAAkAGHYCAAkAG3YCAAkAHnYCAAoAIXYCAAoAJHYCAAoAJ3YCAAoAKnYCAAoALXYCAAsAMHYCAAsAM3YCAAsANnYCAAsAOXYCAAwAPHYCAAwAP3YCAAwAQnYCAA0ARXYCAA0ASHYCAA0AS3YCAA4ATnYCAA4AUXYCAA4AVHYCAA8AV3YCAA8AWnYCAA8AXXYCABAAYHYCABAAY3YCABAAZnYCABEAaXYCABEAbHYCABEAb3YCABIAcnYCABIAdXYCABIAeHYCABMAe3YCABMAfnYCABQAgXYCABQAhHYCABQAh3YCABUAinYCABUAjXYCABQAkHYCABQAk3YCABMAlnYCABIAmXYCABAAnHYCAA8An3YCAA0AonYCAAsApXYCAAkAqHYCAAgAq3YCAAYArnYCAAQAsXYCAAMAtHYCAAIAt3YCAAEALHcCAAEAL3cCAAEAMncCAAEANXcCAAEAOHcCAAEAO3cCAAEAPncCAAEAQXcCAAIARHcCAAIAR3cCAAIASncCAAIATXcCAAIAUHcCAAIAU3cCAAIAVncCAAIAWXcCAAIAXHcCAAIAX3cCAAIAYncCAAIAZXcCAAIAaHcCAAIAa3cCAAIAbncCAAIAcXcCAAIAdHcCAAMAd3cCAAMAencCAAMAfXcCAAMAgHcCAAMAg3cCAAMAhncCAAMAiXcCAAMAjHcCAAMAj3cCAAMAkncCAAMAlXcCAAMAmHcCAAMAm3cCAAMAnncCAAQAoXcCAAQApHcCAAQAp3cCAAQAqncCAAQArXcCAAQAsHcCAAQAs3cCAAQAtncCAAQAuXcCAAQAvHcCAAQAv3cCAAUAwncCAAUAxXcCAAUAyHcCAAUAy3cCAAUAzncCAAUA0XcCAAUA1HcCAAYA13cCAAYA2ncCAAYA3XcCAAYA4HcCAAYA43cCAAYA5ncCAAYA6XcCAAcA7HcCAAcA73cCAAcA8ncCAAcA9XcCAAcA+HcCAAgA+3cCAAgA/ncCAAgAAXgCAAgABHgCAAgAB3gCAAgACngCAAkADXgCAAkAEHgCAAkAE3gCAAkAFngCAAkAGXgCAAoAHHgCAAoAH3gCAAkAIngCAAkAJXgCAAkAKHgCAAgAK3gCAAgALngCAAcAMXgCAAYANHgCAAUAN3gCAAQAOngCAAQAPXgCAAMAQHgCAAIAQ3gCAAEARngCAAEA0HgCAAEA03gCAAEA1ngCAAEA2XgCAAEA3HgCAAEA33gCAAEA4ngCAAEA5XgCAAEA6HgCAAEA63gCAAEA7ngCAAEA8XgCAAEA9HgCAAEA93gCAAEA+ngCAAEA/XgCAAEAAHkCAAEAA3kCAAEABnkCAAEACXkCAAEADHkCAAEAD3kCAAEAEnkCAAEAFXkCAAEAGHkCAAEAG3kCAAEAHnkCAAEAIXkCAAEAJHkCAAEAJ3kCAAEAKnkCAAEALXkCAAEAMHkCAAEAM3kCAAEANnkCAAEAOXkCAAEAPHkCAAEAP3kCAAIAQnkCAAIARXkCAAIASHkCAAIAS3kCAAIATnkCAAIAUXkCAAIAVHkCAAIAV3kCAAIAWnkCAAIAXXkCAAIAYHkCAAIAY3kCAAIAZnkCAAIAaXkCAAIAbHkCAAIAb3kCAAIAcnkCAAIAdXkCAAIAeHkCAAMAe3kCAAMAfnkCAAMAgXkCAAMAhHkCAAMAh3kCAAMAinkCAAMAjXkCAAMAkHkCAAMAk3kCAAMAlnkCAAMAmXkCAAMAnHkCAAQAn3kCAAQAonkCAAQApXkCAAQAqHkCAAQAq3kCAAQArnkCAAQAsXkCAAQAtHkCAAQAt3kCAAQAunkCAAMAvXkCAAMAwHkCAAMAw3kCAAMAxnkCAAIAyXkCAAIAzHkCAAEAz3kCAAEA0nkCAAEA1XkCAAEAznoCAAEA0XoCAAEA1HoCAAEA13oCAAEA2noCAAEA3XoCAAEA4HoCAAEA43oCAAEA5noCAAEA6XoCAAEA7HoCAAEA73oCAAEA8noCAAEA9XoCAAEA+HoCAAEA+3oCAAEA/noCAAEAAXsCAAEABHsCAAEAB3sCAAEACnsCAAEADXsCAAEAEHsCAAEAE3sCAAEAFnsCAAEAGXsCAAEAHHsCAAEAH3sCAAEAInsCAAEAJXsCAAEAKHsCAAEAK3sCAAEALnsCAAEAMXsCAAEANHsCAAEAN3sCAAEAOnsCAAEAPXsCAAEAQHsCAAEAQ3sCAAEARnsCAAEASXsCAAEATHsCAAEAT3sCAAEAUnsCAAEAVXsCAAEAWHsCAAEAW3sCAAEAXnsCAAEA"], [17315, "tQAAAAQAuAAAABQAuwAAADkAvgAAAFgAwQAAAEkAxAAAACAAxwAAAAgAygAAAAEA7gAAAAEA8QAAAAgA9AAAACAA9wAAAEkA+gAAAFgA/QAAADkAAAEAABQAAwEAAAQARQEAAAMASAEAABcASwEAAGkATgEAAPgAUQEAADcBVAEAAM8AVwEAAEkAWgEAAA4AXQEAAAEAgQEAAAEAhAEAAA4AhwEAAEkAigEAAM8AjQEAADcBkAEAAPgAkwEAAGkAlgEAABcAmQEAAAMA1QEAAAEA2AEAAAkA2wEAAD0A3gEAANwA4QEAAKEB5AEAAJ0B5wEAANYA6gEAADoA7QEAAAgA8AEAAAEAFAIAAAEAFwIAAAgAGgIAADoAHQIAANYAIAIAAJ0BIwIAAKEBJgIAANwAKQIAAD0ALAIAAAkALwIAAAEAaAIAAAIAawIAABUAbgIAAHAAcQIAADcBdAIAAMEBdwIAAFIBegIAAIQAfQIAABsAgAIAAAMAqgIAAAMArQIAABsAsAIAAIQAswIAAFIBtgIAAMEBuQIAADcBvAIAAHAAvwIAABUAwgIAAAIA+wIAAAcA/gIAADMAAQMAAMYABAMAAJMBBwMAAKkBCgMAAOoADQMAAEMAEAMAAAoAEwMAAAEAPQMAAAEAQAMAAAoAQwMAAEMARgMAAOoASQMAAKkBTAMAAJMBTwMAAMYAUgMAADMAVQMAAAcAjgMAABcAkQMAAHYAlAMAAD8BlwMAAMIBmgMAAE0BnQMAAIEAoAMAABoAowMAAAMA0wMAAAMA1gMAABoA2QMAAIEA3AMAAE0B3wMAAMIB4gMAAD8B5QMAAHYA6AMAABcAIQQAAEAAJAQAANoAJwQAAI0BKgQAAH8BLQQAAMQAMAQAADUAMwQAAAgANgQAAAEAZgQAAAEAaQQAAAgAbAQAADUAbwQAAMQAcgQAAH8BdQQAAI0BeAQAANoAewQAAEAAtAQAAFYAtwQAAMcAugQAAPcAvQQAAKQAwAQAADoAwwQAAAsAxgQAAAEA/AQAAAEA/wQAAAsAAgUAADoABQUAAKQACAUAAPcACwUAAMcADgUAAFYARwUAACIASgUAADYATQUAAC8AUAUAABYAUwUAAAYAVgUAAAEAkgUAAAEAlQUAAAYAmAUAABYAmwUAAC8AngUAADYAoQUAACIAqmEAAAEArWEAAAMAsGEAAAgAs2EAAA0AtmEAABIAuWEAABYAvGEAABoAv2EAABwAwmEAABwAxWEAABwAyGEAABsAy2EAABoAzmEAABkA0WEAABkA1GEAABgA12EAABcA2mEAABYA3WEAABUA4GEAABUA42EAABQA5mEAABMA6WEAABMA7GEAABIA72EAABEA8mEAABEA9WEAABAA+GEAAA8A+2EAAA8A/mEAAA4AAWIAAA4ABGIAAA0AB2IAAA0ACmIAAAwADWIAAAwAEGIAAAsAE2IAAAsAFmIAAAoAGWIAAAoAHGIAAAkAH2IAAAkAImIAAAgAJWIAAAgAKGIAAAcAK2IAAAcALmIAAAUAMWIAAAQANGIAAAMAN2IAAAIAOmIAAAEAbWIAAAMAcGIAABAAc2IAACQAdmIAADwAeWIAAFUAfGIAAGwAf2IAAH8AgmIAAIoAhWIAAI0AiGIAAIkAi2IAAIYAjmIAAIMAkWIAAH8AlGIAAHwAl2IAAHgAmmIAAHUAnWIAAHEAoGIAAG4Ao2IAAGsApmIAAGgAqWIAAGQArGIAAGEAr2IAAF4AsmIAAFwAtWIAAFkAuGIAAFYAu2IAAFQAvmIAAFEAwWIAAE8AxGIAAEwAx2IAAEoAymIAAEcAzWIAAEUA0GIAAEIA02IAAEAA1mIAAD4A2WIAADwA3GIAADoA32IAADgA4mIAADYA5WIAADQA6GIAADIA62IAADAA7mIAACoA8WIAACMA9GIAABsA92IAABIA+mIAAAsA/WIAAAUAAGMAAAEAMGMAAAYAM2MAACAANmMAAEcAOWMAAHcAPGMAAKoAP2MAANoAQmMAAAABRWMAABoBSGMAACABS2MAABsBTmMAABYBUWMAABABVGMAAAsBV2MAAAUBWmMAAP8AXWMAAPkAYGMAAPMAY2MAAO4AZmMAAOgAaWMAAOIAbGMAAN0Ab2MAANgAcmMAANMAdWMAAM4AeGMAAMkAe2MAAMUAfmMAAMEAgWMAAL0AhGMAALgAh2MAALQAimMAALAAjWMAAKwAkGMAAKgAk2MAAKQAlmMAAKAAmWMAAJwAnGMAAJgAn2MAAJUAomMAAJEApWMAAI4AqGMAAIsAq2MAAIcArmMAAIIAsWMAAHQAtGMAAGEAt2MAAEsAumMAADQAvWMAACAAwGMAAA8Aw2MAAAQA82MAAAcA9mMAACMA+WMAAE8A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mKYAADoAm6YAACsAnqYAABsAoaYAAA4ApKYAAAQA16YAAAEA2qYAAAEA3aYAAAIA4KYAAAQA46YAAAUA5qYAAAYA6aYAAAcA7KYAAAgA76YAAAgA8qYAAAkA9aYAAAkA+KYAAAoA+6YAAAoA/qYAAAoAAacAAAsABKcAAAsAB6cAAAwACqcAAAwADacAAA0AEKcAAA0AE6cAAA4AFqcAAA8AGacAAA8AHKcAABAAH6cAABEAIqcAABEAJacAABIAKKcAABMAK6cAABQALqcAABUAMacAABYANKcAABcAN6cAABgAOqcAABkAPacAABoAQKcAABsAQ6cAABwARqcAAB0ASacAAB4ATKcAACAAT6cAACEAUqcAACEAVacAAB8AWKcAABsAW6cAABYAXqcAABAAYacAAAsAZKcAAAUAZ6cAAAIAo6cAAAEApqcAAAEAqacAAAEArKcAAAEAr6cAAAEAsqcAAAIAtacAAAIAuKcAAAIAu6cAAAIAvqcAAAIAwacAAAIAxKcAAAIAx6cAAAIAyqcAAAIAzacAAAIA0KcAAAMA06cAAAMA1qcAAAMA2acAAAMA3KcAAAMA36cAAAMA4qcAAAMA5acAAAQA6KcAAAQA66cAAAQA7qcAAAQA8acAAAUA9KcAAAUA96cAAAUA+qcAAAUA/acAAAYAAKgAAAYAA6gAAAYABqgAAAcACagAAAcADKgAAAcAD6gAAAgAEqgAAAgAFagAAAgAGKgAAAgAG6gAAAcAHqgAAAYAIagAAAQAJKgAAAMAJ6gAAAEAqKgAAAEAq6gAAAEArqgAAAEAsagAAAEAtKgAAAEAt6gAAAEAuqgAAAEAvagAAAEAwKgAAAEAw6gAAAEAxqgAAAEAyagAAAEAzKgAAAEAz6gAAAEA0qgAAAEA1agAAAEA2KgAAAEA26gAAAEA3qgAAAEA4agAAAEA5KgAAAEA"]]
+
+function m8Materials(environment){
+ // Neutral softboxes for the comparison studio. Return to runway reflections when driving.
+ const studioMap=typeof document==="undefined"?{}:m8Materials.studio??=texture(1024,512,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h)
+  for(let [stop,color] of [[0,'#303136'],[.26,'#15161b'],[.42,'#252830'],[.472,'#6c7075'],[.489,'#1b1b1d'],[.5,'#08090b'],[.55,'#14151b'],[1,'#38373a']])g.addColorStop(stop,color)
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+  for(let x of [8,259,520,764]){
+   c.fillStyle='#e2e6ed';c.fillRect(x,138,200,12);c.fillRect(x+12,161,127,3)
+   c.fillStyle='#aeb3b7';c.fillRect(x+32,219,159,6)
+   c.fillStyle='#4c5053';c.fillRect(x+180,16,41,115)
+  }
+ })
+ studioMap.mapping=T.EquirectangularReflectionMapping
+ const m={
+  plate:mat(0xd6d8db,.16,.37),carbon:mat(0x1f2024,.47,.255),rimMetal:mat(0xbac0c8,.77,.228,{emissive:0x36373b}),
+  paint:new T.MeshPhysicalMaterial({color:0xeeeef1,envMap:environment,envMapIntensity:.72,roughness:.24,metalness:.096,clearcoat:.89,clearcoatRoughness:.134,side:T.DoubleSide}),
+  seal:mat(0x040406,.12,.71),rubber:mat(0x101012,.04,.66),caliper:mat(0x131d30,.53,.27),rotor:mat(0x444446,.67,.39),
+  dark:mat(0x252527,.61,.28),black:mat(0x0d0d10,.33,.211),chrome:mat(0xe8e9e9,.946,.112),alloy:mat(0x626366,.83,.225),
+  glass:mat(0x222934,.16,.103,{envMap:environment,envMapIntensity:.72}),optic:mat(0x0e1015,.57,.142),
+  reflector:mat(0x94070e,.35,.29,{emissive:0x9d1117,emissiveIntensity:.17}),red:mat(0x690510,.24,.213),brake:mat(0x92040a,.14,.16,{emissive:0xff070d,emissiveIntensity:.63}),
+  blue:mat(0x308ddc,.3,.2),guide:mat(0x176ad4,.1,.27,{emissive:0x3081de,emissiveIntensity:.84}),drl:mat(0xcdddeb,.25,.185,{emissive:0xdaf2ff,emissiveIntensity:.52}),head:mat(0x33363e,.55,.127,{emissive:0xe7f1ff,emissiveIntensity:0}),
+  stop:mat(0x440108,.12,.2,{emissive:0xff0900,emissiveIntensity:0}),
+  reverse:mat(0x414242,.5,.19,{emissive:0xffffff,emissiveIntensity:0})
+ }
+ for(let name of ['left','right'])m[name]=mat(0x241814,.36,.178,{emissive:0xff7600,emissiveIntensity:0})
+ for(const [key,material] of Object.entries(m))material.name=key
+ return m
+}
+function buildM8(scene,p,rivalLOD=false){
+ const M=m8Materials(scene.environment),root=group(scene),suspended=group(root,0,p.height),body=group(suspended,0,-p.height)
+ const low=rivalLOD||typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches
+ // Instances share immutable geometry. Each car owns its material state and pivots.
+ const cache=buildM8.templates??=[]
+ let parts,wheels
+ if(cache[+low]){
+  const copy=cache[+low].clone(true)
+  copy.traverse(o=>{if(o.isMesh)o.material=M[o.material.name]})
+  parts={};wheels=[]
+  for(const o of copy.children){
+   if(/^(Rear|Front) (right|left)$/.test(o.name)){
+    wheels.push({pivot:o,spin:o.children[0],fixed:o.children[1],rear:o.name.startsWith('Rear'),sign:Math.sign(o.position.x)})
+   }else parts[o.name]=o
+  }
+ }else{
+ const model=sculptM8(M,low)
+ parts=model.parts;wheels=model.wheels
+ const panel=parts.Coachwork.children.find(o=>o.material===M.paint).geometry
+ const xyz=panel.attributes.position,[count,encoded]=m8Baked[+low]
+ if(xyz.count!==count)throw Error('Rebuild the M8 panel bake for this mesh')
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),data=new DataView(bytes.buffer)
+ for(let i=0;i<bytes.length;i+=6)xyz.array[data.getUint32(i,true)]+=data.getInt16(i+4,true)/50000
+ xyz.needsUpdate=true;panel.computeVertexNormals()
+ cache[+low]=model.shell.clone(true)
+ }
+ for(let part of Object.values(parts))body.add(part)
+ for(let w of wheels)root.add(w.pivot)
+ const weave=m8Materials.weave??=texture(64,64,(c,w,h)=>{
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const m=(x+y)%16<8?x:y,t=132+32*Math.cos(m*pi)+43*Math.sin((m%8)/8*pi)
+   c.fillStyle='rgb('+t+','+t+','+t+')';c.fillRect(x,y,1,1)
+  }
+ })
+ weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(58,58)
+ M.carbon.map=weave
+ const badge=(str,w,h,x,y,z,rot=0,color='#adaeb4',font='italic bold 76px Georgia')=>{
+  const tx=texture(456,128,c=>{c.fillStyle=color;c.font=font;c.textBaseline='middle';c.textAlign='center';c.translate(228,64);c.scale(438/c.measureText(str).width,1.41);c.fillText(str,0,0)})
+  label(body,tx,x,y,z,w,h,rot,true)
+ }
+ badge('M Power',.211,.058,.021,.615,2.358,0,'#151723','italic 900 82px Arial')
+ for(let j=0;j<3;j++){
+  for(const [x,y,z,d] of [[-.105,.615,2.358,.013],[.173,.816,2.411,.009]])box(body,[M.blue,M.dark,M.red][j],x+j*d,y,z,d,.026,.003).rotation.z=-.39
+ }
+ badge('M8',.08,.037,.25,.816,2.409,.056,'#16191e','italic 900 88px Arial')
+ badge('competition',.091,.012,.25,.795,2.407,.056,'#23262a','italic bold 58px Arial')
+ badge('M8',.042,.023,-.382,.593,-2.411,pi+.14,'#bfc2c7','italic bold 84px Arial')
+ const beams=[-1,1].map(sign=>{
+  const b=new T.SpotLight(0xeef6ff,0,54,.341,.72,1.42)
+  body.add(b,b.target);b.position.set(sign*.656,.663,-2.37);b.target.position.set(sign*2.33,0,-17)
+  return b
+ })
+ const soft=texture(128,128,c=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'white');g.addColorStop(.42,'#ffffffbb');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,128,128)})
+ function shade(x,z,w,l,alpha){
+  let a=mesh(root,new T.PlaneGeometry(w,l),flat(0x060608,{map:soft,opacity:alpha,transparent:true,depthWrite:false}),x,.009,z)
+  a.rotation.x=-pi/2;a.castShadow=a.receiveShadow=false
+ }
+ shade(0,0,3.82,7.59,.96);shade(0,0,3.32,6.63,.85)
+ for(let w of wheels)shade(w.pivot.position.x,w.pivot.position.z,.68,1.16,.9)
+ const haze=[-1,1].map(sign=>{
+  let cloud=new T.Sprite(new T.SpriteMaterial({map:soft,opacity:0,color:0xc6ced7,depthWrite:false}))
+  body.add(cloud);return cloud
+ })
+ return {root,suspended,wheels,M,setPaint:c=>M.paint.color.set(c),update(s,k,time){
+  const studioView=typeof compare!=='undefined'&&compare
+  M.carbon.envMap=M.paint.envMap=M.glass.envMap=studioView?m8Materials.studio:scene.environment
+  M.carbon.envMapIntensity=studioView?.79:.59;M.carbon.roughness=.242;M.paint.envMapIntensity=studioView?1.42:.54
+  const brightness=M.paint.color.r*.3+M.paint.color.g*.58+M.paint.color.b*.12
+  M.red.emissive.setHex(0x290204);M.paint.emissive.copy(M.paint.color)
+  M.paint.emissiveIntensity=studioView?.134*(1-.5*brightness):.018
+  M.carbon.emissive.setScalar(studioView?.018:.009)
+  M.glass.emissive.setScalar(studioView?.054:.012)
+  M.glass.envMapIntensity=studioView?1:.49
+  root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw;suspended.position.y=p.height+(studioView||selection?0:s.lift);suspended.rotation.set(s.pitch,0,s.roll)
+  for(let w of wheels){w.spin.rotation.x=-s.rotation[+w.rear];w.pivot.rotation.y=w.rear?-s.rearSteer:-s.steer}
+  M.brake.emissiveIntensity=s.brake>.08||s.hold||k.space?4.3:k.lights?1.45:.22
+  M.stop.emissiveIntensity=M.brake.emissiveIntensity>4?4:0
+  M.head.emissiveIntensity=k.lights?6:0;M.reverse.emissiveIntensity=s.gear?0:4
+  for(let i=0;i<2;i++){
+   beams[i].intensity=k.lights?481:0
+   M[i?'right':'left'].emissiveIntensity=(k.signal===2||k.signal===2*i-1)&&time%1<.5?5:0
+   let t=(time*1.83+i*.42)%1,a=haze[i]
+   a.position.set((i?1:-1)*.571,.302+.087*t*t,2.49+.5*t)
+   a.scale.setScalar(.128+.254*t)
+   a.material.opacity=.118*(s.engine?1:0)*clamp(1-Math.abs(s.v)/3)*Math.sin(t*pi)
+  }
+ }}
+}
+
+// F92 S63 cross-plane combustion, four paths into the M Sport rear box.
+// Two 720-degree pulse spectra feed a muted path and a short valve bypass.
+class M8Sound {
+ constructor(){this.enabled=true}
+ begin(){
+  if(!this.enabled)return
+  if(this.ctx){this.ctx.resume();return}
+  const c=this.ctx=new (window.AudioContext||window.webkitAudioContext)()
+  const gain=(out,v=0)=>{let a=c.createGain();a.gain.value=v;a.connect(out);return a}
+  const eq=(out,type,hz,q)=>{let a=c.createBiquadFilter();a.type=type;a.frequency.value=hz;a.Q.value=q;a.connect(out);return a}
+  const tone=(out,hz)=>{let a=c.createOscillator();a.frequency.value=hz;a.connect(out);a.start();return a}
+  const limiter=c.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=5;limiter.connect(c.destination)
+  this.out=gain(limiter,.83)
+  const noise=c.createBufferSource(),b=c.createBuffer(1,3*c.sampleRate,c.sampleRate),samples=b.getChannelData(0),rng=randGen(92020)
+  for(let i=0;i<samples.length;i++)samples[i]=rng()*2-1
+  noise.buffer=b;noise.loop=true;noise.start()
+  this.banks=[0,1].map(i=>{
+   let res=eq(this.out,'peaking',i?121:78,1.17);res.gain.value=6
+   const chamber=eq(res,'lowpass',345,.798),bypass=gain(res),pipe=eq(bypass,'lowpass',1270,.69)
+   const join=gain(chamber,1);join.connect(pipe)
+   const wave=tone(join,6),real=new Float32Array(132),imag=new Float32Array(132)
+   const beats=i?[1,2,4,7]:[0,3,5,6]
+   for(let n=1;n<132;n++)for(let j=0;j<4;j++){
+    const angle=tau*n*(beats[j]/8+[0,.0011,-.0016,.0007][j]+.004*i)
+    const level=[1,.89,1.06,.945][j]*(.63+.37*Math.cos(n*.21))/(1+(n/17)**1.28)
+    real[n]+=level*Math.cos(angle);imag[n]+=level*Math.sin(angle)
+   }
+   wave.setPeriodicWave(c.createPeriodicWave(real,imag))
+   noise.connect(eq(gain(wave.detune,272),'lowpass',35,.76))
+   noise.connect(eq(gain(join,.9),'bandpass',i?220:295,.9))
+   const turbulence=eq(gain(join.gain,1.15),'bandpass',129+i*45,.8)
+   noise.connect(turbulence)
+   return {wave,join,bypass,pipe,chamber}
+  })
+  this.air=[1.8,3,1.38,.8,.56,12,23,2.4].map(q=>{let a=gain(this.out),f=eq(a,'bandpass',450,q);noise.connect(f);return [a.gain,f.frequency]})
+  this.tones=[0,1,2,3].map(()=>{let a=gain(this.out);return [a.gain,tone(a,80).frequency]})
+ }
+ mix(s,quiet){
+  if(!this.ctx)return
+  const time=this.ctx.currentTime,set=(p,v,r=.019)=>p.setTargetAtTime(v,time,r)
+  set(this.out.gain,this.enabled&&!quiet?.83:0)
+  if(!this.enabled||quiet||!s.p.m8)return
+  const cold=Math.exp(-s.age*1.68),rpm=s.rpm+8*Math.sin(12*time),n=rpm/7200,v=Math.abs(s.v)
+  const change=s.shift?Math.sin(pi*s.shift/s.shiftDuration):0
+  const load=clamp(s.load+.68*cold+.7*s.blip+.49*+s.hold)
+  const open=clamp(.41*s.map.volume+.48*load+.49*n+.25*cold-(s.cfg.sound?.19:.8))
+  const fire=(s.cut?.12:1)*(1-change*(s.down?.17:.56))
+  for(const a of this.banks){
+   set(a.wave.frequency,rpm/120,.009);set(a.join.gain,fire*(.154+.138*load+.042*n+.05*cold))
+   set(a.chamber.frequency,222+541*n+75*load);set(a.bypass.gain,open*.672,.06)
+   set(a.pipe.frequency,605+921*n+1047*load)
+  }
+  const noise=(i,hz,vol)=>{set(this.air[i][0],vol);set(this.air[i][1],hz)}
+  const tone=(i,hz,vol)=>{set(this.tones[i][0],vol);set(this.tones[i][1],hz)}
+  const tire=s.burnout?clamp(3*s.burnTime):clamp(.84*s.slip+.12*Math.abs(s.lat))
+  const coast=(1-s.throttle)*clamp((n-.21)*2.8)
+  const ripple=clamp(.3+.62*Math.sin(38*time+2.4*Math.sin(17*time))+.26*Math.cos(69*time))
+  noise(0,311+690*n,.44*load+.149*n)
+  noise(1,2410+2070*s.boost,s.boost*(.28-.212*s.throttle))
+  noise(2,108+55*n,.52*load+.72*change+.27*cold+coast*open*(.3+.78*ripple))
+  noise(3,192+v*3.3,.167*clamp(v/45));noise(4,1180,.159*(v/83)**2)
+  noise(5,1030+74*Math.sin(time*13),tire*.99);noise(6,2280+177*Math.sin(time*23),tire*.39)
+  noise(7,492+385*n,change*(s.down?.08:.32)+.074*coast)
+  tone(0,rpm/30,fire*(.066+.061*load));tone(1,845+2045*s.boost+180*n,.014*s.boost)
+  tone(2,993+92*Math.cos(14*time)+31*Math.sin(33*time),tire*.076)
+  tone(3,rpm/60,fire*(.038+.047*load+.016*open)/(1+.045*s.gear))
+ }
+}
+
 const garage={
  g90:{spec:G90,model:buildM5,audio:MotorAudio,year:2027,code:'G90',paint:'#f6f6f4',key:'sg001.paint',
   hp:717,lbft:738,drive:'M xDrive',engine:'4.4 L twin-turbo V8 hybrid',power:'M Hybrid',brand:'BMW',
@@ -82244,6 +82809,16 @@ const garage={
    return [[.02,.053,.02,.051,.021,.05,.018,.051][i],r,2*Math.atan(Math.max(fit/aspect,2.1)/(2*r))/D,[.731,.681,.735,.715,.70,.681,.728,.774][i],[0,-.047,0,.055,0,-.045,0,.053][i]]
   }
  },
+ m8:{spec:F92,model:buildM8,audio:M8Sound,year:2020,code:'F92 Coupe',paint:'#eeeef1',key:'sg001.paint.m8',
+  hp:617,lbft:553,drive:'M xDrive',engine:'4.4 L twin-turbo V8',power:'S63B44T4',brand:'BMW',
+  refs:{60:3,100:6.3,km100:3.2,km200:10.6,qtr:10.7,trap:129,br60:99,br70:146},bounds:[1.071,1.366,2.46],
+  views:[['3.30.17','Front',180],['3.30.23','Front right',154],['3.30.34','Right',90],['3.30.42','Rear right',59],['3.30.51','Rear',0],['3.30.59','Rear left',-29],['3.31.14','Left',-90],['3.31.22','Front left',-133]],
+  cameras:(u,o)=>[[0,.204,7.35+u*.84,44+u*6,.874],[0,.068,6.16,42+u*4,.781],[-pi/2,.042,8.21,28,.692],[pi,.119,7.45,36,.761],[1.32+1.19*Math.sin(elapsed*.38),.144+.083*Math.sin(elapsed*.6),8.62,27,.748],[o.a,o.h,o.r,28,.689]],
+  alignment(i,aspect){
+   const r=[27,14,43,15,26,15,42,16][i],fit=[2.70,4.02,5.23,5.22,2.52,4.15,5.31,5.05][i]
+   return [[.033,.026,.014,.046,.012,.011,.012,.022][i],r,2*Math.atan(Math.max(fit/aspect,1.59)/(2*r))/D,[.704,.696,.703,.706,.701,.71,.701,.694][i],0]
+  }
+ },
  cs:{spec:F90,model:buildCS,audio:CSSound,year:2021,code:'F90 facelift',paint:'#48494b',key:'sg001.paint.cs',
   hp:627,lbft:553,drive:'M xDrive',engine:'4.4 L twin-turbo V8',power:'S63',brand:'BMW',
   refs:{60:2.9,100:6.2,km100:3,km200:10.4,qtr:10.6,trap:130,br60:101,br70:150},bounds:[1.076,1.498,2.525],
@@ -82294,14 +82869,14 @@ function record(){
 }
 function describe(){
  const a=active,p=a.spec
- $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code+(p.chassis||p.transaxle||p.programs||p.bev?'   /   '+($('paintColor').value===a.paint?(p.cs?'Frozen Brands Hatch Grey':p.chassis?'Yellow · Carbon':p.eawd?'Wind Chill Pearl · Black roof':'Gloss black'):$('paintColor').value):'')
+ $('modelName').textContent=p.name;$('modelCode').textContent=a.year+'   /   '+a.code+(p.chassis||p.transaxle||p.programs||p.bev?'   /   '+($('paintColor').value===a.paint?(p.m8?'Alpine White':p.cs?'Frozen Brands Hatch Grey':p.chassis?'Yellow · Carbon':p.eawd?'Wind Chill Pearl · Black roof':'Gloss black'):$('paintColor').value):'')
  $('summary').innerHTML=a.engine+'<i>/</i>'+a.hp+' hp<i>/</i>'+a.drive
- $('sourceCS').hidden=!p.cs;$('sourceUrus').hidden=!!p.cs||!p.chassis;$('hero').classList.toggle('urus',!!p.chassis);$('sourceCamry').hidden=!p.eawd
+ $('sourceM8').hidden=!p.m8;$('sourceCS').hidden=!p.cs;$('sourceUrus').hidden=!!p.mSetup||!p.chassis;$('hero').classList.toggle('urus',!!p.chassis);$('sourceCamry').hidden=!p.eawd
  $('sourceEQE').hidden=!p.bev
  $('hero').classList.toggle('eqe',!!p.bev||!!p.eawd||!!p.chassis)
  $('sourceCLS').hidden=!p.programs;$('sourceES').hidden=!p.transaxle||!!p.eawd;$('sourceBMW').hidden=!!p.chassis||!!p.bev||!!p.mild||!!p.transaxle||!!p.programs;$('sourceAMG').hidden=!p.mild
  $('whichPics').textContent=views.length+' original '+p.name
- $('stats').innerHTML=[[(p.chassis&&!p.cs)||p.eawd?'Combined':'Power',a.hp+' hp'],[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',(p.curb??Math.round(p.mass/.45359237)).toLocaleString('en-US')+' lb'],[p.chassis&&!p.cs?'0–60 · SG':'0–60 mph',p.chassis&&!p.cs?'3.11 s':a.refs[60]+' s'],[p.chassis&&!p.cs?'¼ mi · SG':p.eawd?'¼ mi · C/D ’25':p.bev?'¼ mile · MT':p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',p.chassis&&!p.cs?'11.22 s':a.refs.qtr+' s'],['Top speed',Math.round(p.limits[+s.extended])+' mph'],...(p.bev?[['Battery',p.pack+' kWh'],['Drive','RWD']]:[p.programs?['4MATIC','7G MCT']:p.eawd?['AWD','eCVT']:p.transaxle?['FWD','eCVT']:p.cs?['M Steptronic','8-speed']:p.chassis?['AWD','8-speed']:['AWD',a.drive]])].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
+ $('stats').innerHTML=[[(p.chassis&&!p.mSetup)||p.eawd?'Combined':'Power',a.hp+' hp'],[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',(p.curb??Math.round(p.mass/.45359237)).toLocaleString('en-US')+' lb'],[p.chassis&&!p.mSetup?'0–60 · SG':'0–60 mph',p.chassis&&!p.mSetup?'3.11 s':a.refs[60]+' s'],[p.chassis&&!p.mSetup?'¼ mi · SG':p.eawd?'¼ mi · C/D ’25':p.bev?'¼ mile · MT':p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',p.chassis&&!p.mSetup?'11.22 s':a.refs.qtr+' s'],['Top speed',Math.round(p.limits[+s.extended])+' mph'],...(p.bev?[['Battery',p.pack+' kWh'],['Drive','RWD']]:[p.programs?['4MATIC','7G MCT']:p.eawd?['AWD','eCVT']:p.transaxle?['FWD','eCVT']:p.mSetup?['M Steptronic','8-speed']:p.chassis?['AWD','8-speed']:['AWD',a.drive]])].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
  for(const b of $('cars').children)b.setAttribute('aria-pressed',b.dataset.id===vehicleId)
 }
 function preview(id){
@@ -82337,7 +82912,7 @@ function finishGarage(commit){
 }
 function initGarage(){
  for(let id of fleet){
-  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='cs'?'M5 CS':id==='urus'?'Urus SE':id==='camry'?'Camry XSE':id==='eqe'?'EQE 350+':id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
+  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='m8'?'M8':id==='cs'?'M5 CS':id==='urus'?'Urus SE':id==='camry'?'Camry XSE':id==='eqe'?'EQE 350+':id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
  }
  $('rival').onkeydown=e=>e.stopPropagation()
  install('vehicles',openGarage);install('choose',()=>finishGarage(true));install('back',()=>finishGarage(false))
@@ -82346,8 +82921,8 @@ function initGarage(){
 }
 
 
-const csNames=['Engine','Suspension','Steering','Drivelogic','Stability','M xDrive','M Mode']
-function csValue(s,k){return csChoices[k][s.cfg[k]]}
+const csNames=['Engine','Suspension','Steering','Drivelogic','Stability','M xDrive','M Mode','Brake response','Exhaust']
+function csValue(s,k){return (s.p.m8?m8Choices:csChoices)[k][s.cfg[k]]}
 function csPower(s){return csValue(s,'axles')+' · '+csValue(s,'stability')+' · '+(s.auto?'D':'S')+(1+s.cfg.logic)}
 function csDash(s,set){
  const f=s.burnout?0:Math.round(100*s.split)
@@ -82356,14 +82931,14 @@ function csDash(s,set){
 }
 function csTrace(s,t){
  const f=s.burnout?0:s.split*100
- return [t,Math.abs(s.v)*mph,s.rpm,s.gear||'R',100*s.throttle,s.boost*s.p.boostPSI,...Object.keys(csChoices).map(k=>csValue(s,k)),f,100-f,s.slip*100,s.burnout?(s.burnTime>.6?'burnout ready':'burnout'):s.burnArmed||s.hold?'ready':s.launch||s.burnLaunch?'go':'off',s.systemKW,s.bias*100,+s.abs,s.temp,s.lock*100,s.auto?'D':'S'].map(n=>typeof n==='number'?+n.toFixed(3):n)
+ return [t,Math.abs(s.v)*mph,s.rpm,s.gear||'R',100*s.throttle,s.boost*s.p.boostPSI,...Object.keys(csChoices).map(k=>csValue(s,k)),...(s.p.m8?[csValue(s,'pedal'),csValue(s,'sound'),s.p.limits[+s.extended]]:[]),f,100-f,s.slip*100,s.burnout?(s.burnTime>.6?'burnout ready':'burnout'):s.p.m8&&s.launch?(launchM8(s)?(s.hold?'ready':'go'):s.hold?'staged':'off'):s.burnArmed||s.hold?'ready':s.launch||s.burnLaunch?'go':'off',s.systemKW,s.bias*100,+s.abs,s.temp,s.lock*100,s.auto?'D':'S'].map(n=>typeof n==='number'?+n.toFixed(3):n)
 }
 function applyCS(changes,auto=s.auto){
- if(!s.p.cs)return
+ if(!s.p.mSetup)return
  if((changes.axles!=null&&changes.axles!==s.cfg.axles||changes.stability!=null&&changes.stability!==s.cfg.stability)&&(Math.abs(s.v)>.1||s.hold||s.burnout)){
   labels();showTip('Stop before switching DSC or M xDrive');return
  }
- setupCS(s,changes);s.auto=auto;labels();if(!paused)showTip(csPower(s))
+ if(s.p.m8)setupM8(s,changes);else setupCS(s,changes);s.auto=auto;labels();if(!paused)showTip(csPower(s))
 }
 function cycleCS(name){
  const key={program:'logic',ev:'axles',dsc:'stability'}[name]
@@ -82374,15 +82949,21 @@ function cycleCS(name){
 function recallCS(n){
  const fallback=n===1?{...csStock,engine:0,logic:0,damper:0,steering:0}:{...csStock,damper:2,steering:2,display:1,stability:1,axles:1}
  let p
- try{p=JSON.parse(readKey('sg001.cs.M'+n))}catch{}
+ try{p=JSON.parse(readKey('sg001.'+(s.p.m8?'m8':'cs')+'.M'+n))}catch{}
+ if(s.p.m8)Object.assign(fallback,{steering:n-1,pedal:n-1,sound:n-1})
  applyCS(p?.cfg||fallback,p?.auto??true)
 }
 function csLabels(s){
- $('csMenu').hidden=!s.p.cs
- for(let i=1;i<=2;i++)$('dash').classList.toggle(i===1?'csSport':'csTrack',!!s.p.cs&&s.cfg.display===i)
- if(!s.p.cs)return
- if(!$('csOptions').children.length){
-  Object.entries(csChoices).forEach(([key,options],i)=>{
+ $('csMenu').hidden=!s.p.mSetup
+ for(let i=1;i<=2;i++)$('dash').classList.toggle(i===1?'csSport':'csTrack',!!s.p.mSetup&&s.cfg.display===i)
+ if(!s.p.mSetup)return
+ const choices=s.p.m8?m8Choices:csChoices
+ $('mSetupTitle').textContent=s.p.m8?'M Setup  /  F92 Competition':'M Setup  /  F90 CS'
+ if(s.p.m8)$('limit').textContent=s.extended?'M Driver’s · 189 mph':'Stock · 155 mph'
+ if($('csOptions').dataset.car!==vehicleId){
+  $('csOptions').dataset.car=vehicleId
+  $('csOptions').replaceChildren()
+  Object.entries(choices).forEach(([key,options],i)=>{
    const label=document.createElement('label'),select=document.createElement('select')
    label.textContent=csNames[i];select.id='cs_'+key
    options.forEach((name,j)=>select.add(new Option(name,j)))
@@ -82391,10 +82972,10 @@ function csLabels(s){
   })
   for(const n of [1,2]){
    $('cs'+n).onclick=()=>recallCS(n)
-   $('save'+n).onclick=()=>{saveKey('sg001.cs.M'+n,JSON.stringify({cfg:s.cfg,auto:s.auto}));showTip('M'+n+' saved')}
+   $('save'+n).onclick=()=>{saveKey('sg001.'+(s.p.m8?'m8':'cs')+'.M'+n,JSON.stringify({cfg:s.cfg,auto:s.auto}));showTip('M'+n+' saved')}
   }
  }
- for(const key in csChoices)$('cs_'+key).value=s.cfg[key]
+ for(const key in choices)$('cs_'+key).value=s.cfg[key]
  $('cs_axles').disabled=s.dsc
  $('urusHelp').hidden=true;$('ev').hidden=false;$('ev').disabled=false
  $('program').textContent='Drivelogic '+csValue(s,'logic')+' · Y'
@@ -82431,7 +83012,7 @@ function restage(){
 // An arcade line-lock: rear wheel animation is independent of the drivetrain.
 function stepPlayer(input,h,green=true){
  // Accommodate the short delay between two physical pedal touches at the line.
- const staged=s.p.cs&&Math.abs(s.z)<.035&&Math.abs(s.v)<.6&&s.meter.dist<.035
+ const staged=s.p.mSetup&&Math.abs(s.z)<.035&&Math.abs(s.v)<.6&&s.meter.dist<.035
  const ready=!s.pad&&!s.impact&&(staged||Math.abs(s.v)<.04)&&!input.space;
  if(ready&&input.w&&input.s){
   if(staged&&!s.burnout){
@@ -82452,7 +83033,7 @@ function stepPlayer(input,h,green=true){
   s.slip=s.throttle*.58;
   if(s.p.eawd){s.engine=true;s.electric=false}
   s.rpm=lerp(s.rpm,Math.min(s.p.redline*.82,s.p.idle+3400)||3600,ease);
-  if(s.p.cs){s.age+=h;s.systemKW=s.torque=0;s.boost=lerp(s.boost,.83,ease);s.split=0}
+  if(s.p.mSetup){s.age+=h;s.systemKW=s.torque=0;s.boost=lerp(s.boost,.83,ease);s.split=0}
   s.burnRate=lerp(s.burnRate,43,ease);
   s.rotation[1]+=s.burnRate*h;
   return;
@@ -82519,7 +83100,7 @@ function sampleDrive(h){
   if(m.ticks++%24===0&&m.trace.length<3000)
    m.trace.push([(m.ticks-1)*h,Math.abs(s.v)*mph,s.rpm,s.throttle*100,s.soc*100,s.assist,s.torque,s.regen,s.draw,s.usedWh,s.recoveredWh,s.slip*100,s.gear?s.p.bev.levels[s.recup]:'R'].map(n=>typeof n==='number'?n.toFixed(3):n))
  }
- if(s.p.cs){
+ if(s.p.mSetup){
   if(!m.trace){m.trace=[];m.ticks=0}
   if(m.ticks++%24===0&&m.trace.length<3000)m.trace.push(csTrace(s,(m.ticks-1)*h))
  }else if(s.p.chassis){
@@ -82564,7 +83145,7 @@ function labels(){
  $('rotate').textContent=spinning?'Pause orbit':'Auto orbit'
  const awd=!!s.p.eawd,adaptive=!!s.p.chassis
  $('urusHelp').hidden=!adaptive
- if(adaptive&&!s.p.cs)$('program').textContent=s.map.name+' · Y'
+ if(adaptive&&!s.p.mSetup)$('program').textContent=s.map.name+' · Y'
  $('ev').hidden=!s.p.evLimit&&!awd
  const bev=!!s.p.bev,cvt=!!s.p.transaxle||bev
  $('regenHelp').hidden=!bev;$('energy').hidden=!bev&&!awd&&!adaptive
@@ -82573,8 +83154,8 @@ function labels(){
  if(bev)$('program').textContent='Regen · '+s.p.bev.levels[s.recup]+' · Y'
  if(rival&&car!==rival.model)rival.model.root.visible=!race&&!s.pad&&!hero&&!compare&&!selection
  $('dash').classList.toggle('hybrid',cvt||!!s.p.programs||adaptive)
- $('eco').textContent=s.p.cs?'Light':'Eco';$('eco').hidden=!cvt&&!adaptive;$('ecoHelp').hidden=!s.p.transaxle||awd
- $('auto').hidden=cvt;$('limit').hidden=cvt||!!s.p.programs||adaptive
+ $('eco').textContent=s.p.mSetup?'Light':'Eco';$('eco').hidden=!cvt&&!adaptive;$('ecoHelp').hidden=!s.p.transaxle||awd
+ $('auto').hidden=cvt;$('limit').hidden=cvt||!!s.p.programs||adaptive&&!s.p.m8
  $('program').hidden=!s.p.programs&&!bev&&!awd&&!adaptive;$('programHelp').hidden=!s.p.programs
  if(s.p.programs)$('program').textContent=s.p.programs[s.program].title+' · Y'
  for(const button of touchDrive.querySelectorAll('[data-action=up],[data-action=down]')){button.hidden=!!s.p.transaxle&&!awd;button.textContent=awd?(button.dataset.action==='up'?'+ Range':'− Range'):bev?(button.dataset.action==='up'?'− Regen':'+ Regen'):(button.dataset.action==='up'?'+ Gear':'− Gear')}
@@ -82646,7 +83227,11 @@ function changeRecovery(level){
  if(!paused)showTip(s.p.bev.levels[level]+' · '+['Coast','Normal recovery','Strong recovery','Automatic recovery'][level])
 }
 function toggle(name){
- if(s.p.cs&&name!=='auto'){cycleCS(name);return}
+ if(s.p.m8&&name==='limit'){
+  if(Math.abs(s.v)>.1||s.hold||s.burnout){showTip('Stop before changing the M Driver’s Package');return}
+  s.extended=!s.extended;labels();describe();return
+ }
+ if(s.p.mSetup&&name!=='auto'){cycleCS(name);return}
  if(s.p.chassis&&['program','ev','limit'].includes(name)){
   if(name==='limit'||s.hold)return
   if(name==='program')anima(s,(s.mode+1)%s.p.modes.length)
@@ -82758,7 +83343,7 @@ window.addEventListener('keydown',e=>{
      motor.begin()
    }
  }
- if(s.p.cs&&['Digit1','Digit2'].includes(code)){recallCS(+code.at(-1));return}
+ if(s.p.mSetup&&['Digit1','Digit2'].includes(code)){recallCS(+code.at(-1));return}
  const actions={KeyY:()=>{if(s.p.chassis||s.p.programs||s.p.bev||s.p.eawd)toggle('program')},KeyM:()=>toggle('auto'),KeyV:()=>toggle('ev'),KeyT:()=>toggle('dsc'),KeyN:audioSwitch,KeyB:()=>modal('report'),
    KeyR:()=>reset(),KeyI:()=>reset(true,true),KeyC:()=>setCam((cam+1)%6),KeyP:()=>$('photo').click(),
    KeyL:()=>{k.lights=!k.lights;showTip('Headlights '+(k.lights?'on':'off'))},
@@ -82857,7 +83442,7 @@ function measurements(){
  return [['0–60 mph',60,'s'],['0–100 mph',100,'s'],['60–130 mph','roll','s'],...(s.p.chassis?[['0–100 km/h','km100','s'],['0–200 km/h','km200','s'],['100–0 km/h','brMetric','m']]:[]),['¼ mile','qtr','s'],['Trap speed','trap','mph'],['½ mile','half','s'],['1 mile','mile','s'],['Maximum speed','peak','mph'],['60–0 mph','br60','ft'],['70–0 mph','br70','ft']].map(([name,key,unit])=>{
   let peak=key==='peak',value=peak?s.p.limits[+s.extended]:active.refs[key]
   if(peak&&s.p.chassis)value=+value.toFixed(1)
-  let ref=value?(s.p.cs?(key==='br60'?'MT':[100,'qtr','trap','br70'].includes(key)?'C/D':'BMW'):s.p.chassis?'Lamborghini':s.p.eawd?(key==='br60'?'MT ’25':'C/D ’25'):key===60||peak?(peak&&s.p.transaxle?'KBB':active.brand):s.p.bev?'MT':s.p.programs?'C/D ’14':s.p.transaxle?'C/D ’19':'C/D')+' · '+value+' '+unit+(!s.p.transaxle&&[100,'qtr'].includes(key)?'*':''):'—'
+  let ref=value?(s.p.mSetup?(key==='br60'?'MT':[100,'qtr','trap','br70'].includes(key)?'C/D':'BMW'):s.p.chassis?'Lamborghini':s.p.eawd?(key==='br60'?'MT ’25':'C/D ’25'):key===60||peak?(peak&&s.p.transaxle?'KBB':active.brand):s.p.bev?'MT':s.p.programs?'C/D ’14':s.p.transaxle?'C/D ’19':'C/D')+' · '+value+' '+unit+(!s.p.transaxle&&[100,'qtr'].includes(key)?'*':''):'—'
   return [name,peak?m.max:g[key],unit,ref,key]
  })
 }
@@ -82868,7 +83453,7 @@ function report(){
  const val=(v,u)=>v==null?'—':v.toFixed(u==='s'?3:1)+' '+u
  $('data').innerHTML=measurements().map(([title,v,unit,ref])=>'<tr><td>'+title+'</td><td>'+val(v,unit)+'</td><td>'+ref+'</td></tr>').join('')
  $('records').innerHTML='<tr><th>Personal bests</th>'+fleet.map(id=>'<th>'+garage[id].spec.name+'</th>').join('')+'</tr>'+measurements().map(([title,v,unit,ref,key])=>'<tr><td>'+title+'</td>'+fleet.map(id=>'<td class="'+(id===vehicleId?'current':'')+'">'+val(records[id][key],unit)+'</td>').join('')+'</tr>').join('')
- if(s.p.cs){
+ if(s.p.mSetup){
   const adjusted=g.foot&&g[60]?' With one foot of rollout, 0–60 took '+(g[60]-g.foot).toFixed(3)+' s'+(g.qtr?' and the quarter took '+(g.qtr-g.foot).toFixed(3)+' s':'')+'.':''
   $('rollout').textContent='SG starts timing at first motion. C/D excludes one foot of rollout.'+adjusted+' Trap speed averages the final 66 ft.'
   return
@@ -82887,10 +83472,10 @@ install('export',()=>{
    const time=rival.state.meter.gates[key]
    if(time)data+='\r\n'+[rival.state.p.name,key,time.toFixed(4),'s','Opponent'].join(',')
  }
- if((s.p.cs||s.p.bev||s.p.eawd)&&s.meter.gates.foot)for(let [key,name] of [[60,'0-60'],['qtr','Quarter mile']]){
-  if(s.meter.gates[key])data+='\r\n'+[s.p.name,name+' (1 ft rollout)',(s.meter.gates[key]-s.meter.gates.foot).toFixed(4),'s',s.p.cs?'C/D '+(key===60?'2.6 s':'10.6 s'):s.p.eawd?'C/D 2025 '+active.refs[key]+' s':key===60?'MotorTrend 5.7 s':'MotorTrend 14.4 s'].join(',')
+ if((s.p.mSetup||s.p.bev||s.p.eawd)&&s.meter.gates.foot)for(let [key,name] of [[60,'0-60'],['qtr','Quarter mile']]){
+  if(s.meter.gates[key])data+='\r\n'+[s.p.name,name+' (1 ft rollout)',(s.meter.gates[key]-s.meter.gates.foot).toFixed(4),'s',s.p.m8?'C/D '+(key===60?'2.5 s':'10.7 s'):s.p.mSetup?'C/D '+(key===60?'2.6 s':'10.6 s'):s.p.eawd?'C/D 2025 '+active.refs[key]+' s':key===60?'MotorTrend 5.7 s':'MotorTrend 14.4 s'].join(',')
  }
- if(s.p.cs)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Est boost psi,Engine,Damper,Steering,Drivelogic,DSC,xDrive,M Mode,Front %,Rear %,Slip %,Launch,Engine kW,Front brake %,ABS,Est brake C,Diff lock %,Shift mode\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
+ if(s.p.mSetup)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Est boost psi,Engine,Damper,Steering,Drivelogic,DSC,xDrive,M Mode,'+(s.p.m8?'Brake response,Exhaust,Limit mph,':'')+'Front %,Rear %,Slip %,Launch,Engine kW,Front brake %,ABS,Est brake C,Diff lock %,Shift mode\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  else if(s.p.chassis)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Est boost psi,ANIMA,Strategy,Front %,Rear %,Slip %,Launch,Charge %,Assist kW,Regen kW,System kW,Ride mm,Rear steer deg,Front brake %,ABS,Est brake C\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  if(s.p.bev)data+='\r\n\r\nSession s,Speed mph,Motor RPM,Throttle %,Battery %,Output kW,Torque Nm,Regen kW,Battery draw kW,Consumed Wh,Recovered Wh,Wheelspin %,Drive\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  if(s.p.programs)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Boost psi,Wheelspin %,Race Start,Program\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
@@ -82906,7 +83491,7 @@ function hud(){
  function scale(id,v){$(id).style.transform='scaleX('+clamp(v)+')'}
  set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?s.p.bev?'D':s.p.transaxle?'D'+(s.range||''):(s.auto?'D':'M')+s.gear:'R')
  set('rpm',Math.round(s.ev||s.p.chassis&&!s.engine?0:s.rpm).toLocaleString('en-US')+' RPM')
- set('power',s.p.cs?csPower(s):s.p.chassis?s.map.name+' · '+s.eps:s.p.eawd?s.p.modes[s.mode]+' · '+(s.engine?'Engine':s.electric?'EV':'Coast')+' · eCVT':s.p.bev?'Electric · '+(s.gear?s.p.bev.levels[s.recup]:'R'):s.p.programs?'M157 · '+s.p.programs[s.program].id:s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
+ set('power',s.p.mSetup?csPower(s):s.p.chassis?s.map.name+' · '+s.eps:s.p.eawd?s.p.modes[s.mode]+' · '+(s.engine?'Engine':s.electric?'EV':'Coast')+' · eCVT':s.p.bev?'Electric · '+(s.gear?s.p.bev.levels[s.recup]:'R'):s.p.programs?'M157 · '+s.p.programs[s.program].id:s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
  set('assist',s.p.programs||s.p.chassis?(s.boost*s.p.boostPSI).toFixed(1)+' PSI':s.regen>.05?s.regen.toFixed(1)+' kW regen':s.charging>.1&&s.assist<.1?s.charging.toFixed(1)+' kW charge':Math.round(s.assist)+' kW electric')
  $('assist').style.color=s.regen>.05?'#65e3b2':''
  $('duel').hidden=!!race||!rival||s.pad
@@ -82919,7 +83504,7 @@ function hud(){
   set('ev',s.evRequest?'EV requested':'EV mode · V')
   set('energy',(s.awd?'AWD':'2WD')+' · F '+s.frontKW.toFixed(1)+' / R '+s.rearKW.toFixed(1)+' kW · '+(s.slip*100).toFixed(1)+'% slip')
  }
- if(s.p.cs)csDash(s,set)
+ if(s.p.mSetup)csDash(s,set)
  else if(s.p.chassis){
   const f=Math.round(100*s.split)
   set('energy','AWD '+f+'/'+(100-f)+' · '+(s.slip*100).toFixed(1)+'% slip'+(s.abs?' · ABS':''))
@@ -82928,9 +83513,9 @@ function hud(){
  if(s.p.bev)set('energy',Math.round(s.torque)+' Nm · '+Math.round(s.usedWh-s.recoveredWh)+' Wh net · '+(s.slip*100).toFixed(1)+'% slip')
  scale('revs',s.p.bev?s.regen>.05?s.regen/s.p.bev.regenLimit:s.assist/s.p.kw:s.ev?s.assist/s.p.motorKW:s.rpm/s.p.redline)
  $('revs').style.background=s.p.bev?s.regen>.05?'#65e3b2':'#60d2ff':s.rpm>s.p.redline-650&&!s.ev&&!s.p.transaxle?'#ff3020':'#ff6429'
- scale('gas',s.throttle);scale('pack',s.p.programs||s.p.cs?s.slip:s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',s.p.bev?(s.soc*100).toFixed(2)+'%':s.p.programs||s.p.cs?'SLIP '+(100*s.slip).toFixed(1)+'%':(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
+ scale('gas',s.throttle);scale('pack',s.p.programs||s.p.mSetup?s.slip:s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',s.p.bev?(s.soc*100).toFixed(2)+'%':s.p.programs||s.p.mSetup?'SLIP '+(100*s.slip).toFixed(1)+'%':(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
  set('time',m.time.toFixed(3)+' s');set('distance',Math.round((s.pad||!m.live?m.odometer:m.dist)*ft).toLocaleString('en-US')+' ft')
- set('status',(s.burnout?(s.p.cs&&s.burnTime>.6?'LAUNCH READY':'BURNOUT'):s.burnArmed?'LAUNCH READY':s.burnLaunch>0?'LAUNCH!':null)||m.end||(s.pad?'Free drive':(s.p.programs||s.p.chassis)&&s.launch?(s.hold?'Race Start · Ready':'Race Start · Go'):s.hold?(s.p.transaxle||s.p.bev?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
+ set('status',(s.burnout?(s.p.mSetup&&s.burnTime>.6?'LAUNCH READY':'BURNOUT'):s.burnArmed?'LAUNCH READY':s.burnLaunch>0?'LAUNCH!':null)||m.end||(s.pad?'Free drive':s.p.m8&&s.launch?(s.hold?(launchM8(s)?'Launch control':'Staged'):launchM8(s)?'Launch!':'Elapsed'):(s.p.programs||s.p.chassis)&&s.launch?(s.hold?'Race Start · Ready':'Race Start · Go'):s.hold?(s.p.transaxle||s.p.bev?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
  let info=g.mile?['1 mi',g.mile,5100]:g.half?['½ mi',g.half,1609.344]:g.qtr?['¼ mi',g.qtr,804.672]:g[100]?['0–100',g[100],402.336]:g[60]?['0–60',g[60],402.336]:['Peak',0,402.336]
  set('gate',info[0]);set('split',info[1]?info[1].toFixed(3)+' s':Math.round(m.max)+' mph')
  scale('progressBar',s.z/(race?.course.meters??info[2]))
@@ -83195,7 +83780,7 @@ function startRace(ids){
   const key=id+':'+lane;
   let model=rivalModels.get(key);
   if(!model){
-   model=carSpec.spec.cs?carSpec.model(scene,state.p,true):carSpec.model(scene,state.p);
+   model=carSpec.spec.mSetup?carSpec.model(scene,state.p,true):carSpec.model(scene,state.p);
    model.setPaint((carSpec.spec.chassis||carSpec.spec.transaxle||carSpec.spec.bev)?carSpec.paint:rivalColors[index]);
    rivalModels.set(key,model);
   }
