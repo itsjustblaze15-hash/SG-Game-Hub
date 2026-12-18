@@ -82075,6 +82075,11 @@ function buildCS(scene,p,rivalLOD=false){
  cache[+low]=model.shell.clone(true)
  }
  for(let part of Object.values(parts))body.add(part)
+ // These close-fitting exterior panels can self-shadow in the runway's
+ // directional shadow map. Keep their cast shadows and contact shading.
+ body.traverse(object=>{
+  if(object.isMesh&&object.material===M.paint)object.receiveShadow=false
+ })
  for(let w of wheels)root.add(w.pivot)
  const weave=csMaterials.weave??=texture(64,64,(c,w,h)=>{
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -82623,6 +82628,11 @@ function buildM8(scene,p,rivalLOD=false){
  cache[+low]=model.shell.clone(true)
  }
  for(let part of Object.values(parts))body.add(part)
+ // These close-fitting exterior panels can self-shadow in the runway's
+ // directional shadow map. Keep their cast shadows and contact shading.
+ body.traverse(object=>{
+  if(object.isMesh&&object.material===M.paint)object.receiveShadow=false
+ })
  for(let w of wheels)root.add(w.pivot)
  const weave=m8Materials.weave??=texture(64,64,(c,w,h)=>{
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
