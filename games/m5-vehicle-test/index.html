@@ -84327,9 +84327,9 @@ function hud(){
  function set(id,v){let a=$(id);if(a.textContent!==String(v))a.textContent=v}
  function scale(id,v){$(id).style.transform='scaleX('+clamp(v)+')'}
  set('speed',Math.round(Math.abs(s.v)*mph));set('gear',s.gear?s.p.bev?'D':s.p.transaxle?'D'+(s.range||''):(s.auto?'D':'M')+s.gear:'R')
- set('rpm',Math.round(s.ev||s.p.chassis&&!s.engine?0:s.rpm).toLocaleString('en-US')+' RPM')
+ set('rpm',Math.round(s.p.tri?s.rpm:s.ev||s.p.chassis&&!s.engine?0:s.rpm).toLocaleString('en-US')+' RPM')
  set('power',s.p.tri?s.map.name+(s.mode===3?s.ready?s.stance>.95?' · Cheetah':' · Ready':s.soc<=.65?' · Recharge':' · Conditioning':''):s.p.rs?s.map.name+' · '+s.aero.status():s.p.mSetup?csPower(s):s.p.chassis?s.map.name+' · '+s.eps:s.p.eawd?s.p.modes[s.mode]+' · '+(s.engine?'Engine':s.electric?'EV':'Coast')+' · eCVT':s.p.bev?'Electric · '+(s.gear?s.p.bev.levels[s.recup]:'R'):s.p.programs?'M157 · '+s.p.programs[s.program].id:s.p.transaxle?(s.electric?'EV · eCVT':'Hybrid · eCVT'):s.ev?'Electric':active.power)
- set('assist',s.p.tri?Math.round(s.regen?-s.regen:s.draw)+' kW · '+Math.round(s.cell)+'°C':s.p.rs?Math.round(s.aero.angle)+'° wing':s.p.programs||s.p.chassis?(s.boost*s.p.boostPSI).toFixed(1)+' PSI':s.regen>.05?s.regen.toFixed(1)+' kW regen':s.charging>.1&&s.assist<.1?s.charging.toFixed(1)+' kW charge':Math.round(s.assist)+' kW electric')
+ set('assist',s.p.tri?Math.round(s.draw-s.regen)+' kW · '+Math.round(s.cell)+'°C':s.p.rs?Math.round(s.aero.angle)+'° wing':s.p.programs||s.p.chassis?(s.boost*s.p.boostPSI).toFixed(1)+' PSI':s.regen>.05?s.regen.toFixed(1)+' kW regen':s.charging>.1&&s.assist<.1?s.charging.toFixed(1)+' kW charge':Math.round(s.assist)+' kW electric')
  $('assist').style.color=s.regen>.05?'#65e3b2':''
  $('duel').hidden=!!race||!rival||s.pad
  if(!race&&rival&&!s.pad){
