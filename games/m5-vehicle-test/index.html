@@ -187,7 +187,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 }
 @media(max-width:630px){#hero:not(.choosing){display:block}#hero .right .buttons{justify-content:flex-start}#hero:not(.choosing) #modelName{font-size:23px}}
 @media(max-height:540px) and (min-width:700px){
- header .brand::after{content:"011";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
+ header .brand::after{content:"012";color:white;font-size:10px;font-weight:700;letter-spacing:1px}
 }
 @media(max-width:735px){#chooser #cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#chooser #cars button{min-width:0;padding:0}}
 @media(min-width:916px) and (max-width:1300px){#chooser #cars button{padding-inline:6px;font-size:11px}}
@@ -251,7 +251,7 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 @media(max-width:490px){#chooser #cars{grid-template-columns:1fr 1.25fr 1fr}#chooser #cars button{font-size:clamp(8px,2.22vw,10px);letter-spacing:-.15px;white-space:normal;line-height:1.08}}
 #rsControls{display:flex;flex-wrap:wrap;gap:6px}#rsControls button{font-size:12px;height:33px}
 @media(max-width:735px){#chooser #cars{grid-template-columns:repeat(5,minmax(0,1fr))}#chooser #cars button{white-space:normal;line-height:1.1}}
-</style></head><body>
+#careerBox{background:#171b22;color:white;border:1px solid #525866;border-radius:18px;padding:22px;max-width:min(540px,92vw);max-height:86dvh;overflow:auto;touch-action:pan-y}#careerBox::backdrop{background:#06090dbb}#careerBox small{color:#ff8752;font-weight:bold}#careerBox p{color:#c2c9d1;line-height:1.4;font-size:14px}#careerBox button{margin:3px;font-size:13px;padding:9px;height:auto}#careerBox button:first-of-type{background:#ff6121;color:#111}#careerBox button:disabled{opacity:.5}@media(max-width:1400px){#chooser #cars button{padding-inline:4px;font-size:10px}}@media(max-width:915px){#chooser #cars{display:grid;grid-template-columns:repeat(7,1fr)}#chooser #cars button{height:24px;padding:1px;font-size:9px}}@media(max-width:540px){#chooser #cars{grid-template-columns:repeat(4,1fr)}#menu{flex-wrap:wrap}} </style></head><body>
 <div id="touchDrive" class="inactive">
 <div class="touchLeft"><button data-hold="a" aria-label="Steer left">◀</button><button data-hold="d" aria-label="Steer right">▶</button></div>
 <div class="touchRight"><button data-hold="s" class="brake">Brake</button><button data-hold="w" class="gas">Gas</button><button data-hold="launch,w" class="gas" aria-label="Hold to launch">Launch</button></div>
@@ -262,9 +262,9 @@ canvas{position:fixed;inset:0;width:100vw!important;height:100dvh!important}
 <img id="reference" hidden alt="Your local vehicle reference">
 <header><div class="brand">
 <svg viewBox="0 0 95 39" fill="white" aria-label="SG"><g transform="skewX(-15) translate(11 1)"><path d="M40 0H9L0 8V19L6 23H28V28H0V37H32L40 30V18L34 14H12V9H40Z"/><path d="M84 0H53L44 8V31L50 37H84V14H64V22H73V28H56V9H84Z"/></g></svg>
-<div class="divider"></div><div><b>Drag Racing &nbsp; 011</b><span id="mode">Exterior inspection</span></div></div>
+<div class="divider"></div><div><b>Drag Racing &nbsp; 012</b><span id="mode">Exterior inspection</span></div></div>
 <div id="chooser" hidden><div id="cars"></div><button id="rotate">Pause orbit</button><button id="back" aria-label="Cancel selection">✕</button></div>
-<div class="buttons" id="menu">
+<div class="buttons" id="menu"><button id="careerBtn">Career</button>
 <button id="vehicles" title="Vehicles (G)">Vehicles</button>
 <label title="Choose any paint color" style="display:flex;align-items:center;gap:8px;font-size:12px;padding:0 10px">Paint <input id="paintColor" type="color" value="#f6f6f4" aria-label="Car paint color" style="width:32px;height:30px;border:0;background:transparent;cursor:pointer"></label>
 <button id="audio"  class="icon" title="Sound (N)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="soundwave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
@@ -77831,6 +77831,7 @@ class Vehicle {
       throttle:0,brake:0,boost:0,soc:this.p.initialCharge??1,electric:!!(this.p.transaxle||this.p.bev),recup:1,torque:0,usedWh:0,recoveredWh:0,draw:0,recoveryForce:0,engine:false,regen:0,charging:0,discharge:0,gear:1,shift:0,rpm:this.ev?0:this.p.idle,tree:0,hold:false,
       slip:0,spin:[0,0],rotation:[0,0],pitch:0,pitchRate:0,roll:0,load:0,assist:0,
       blip:0,down:false,meter:new Meter(),blockRev:false,change:0,pad,impact:false,launch:false,burnout:false,burnArmed:false,burnTime:0,burnRate:0,burnLaunch:0})
+    if(this.p.classic||this.p.civic){this.neutral=false;this.clutch=0;this.extended=false;this.dsc=!!this.p.civic}
     this.p.eawd?.reset(this);this.p.chassis?.init(this)
   }
   setProgram(index){
@@ -77841,6 +77842,8 @@ class Vehicle {
   }
   shiftBy(dir){
     const p=this.p,n=this.gear+dir
+    if(p.civic)return false
+    if(p.classic&&!this.shift&&this.gear===1&&((dir<0&&!this.neutral)||(dir>0&&this.neutral))){this.neutral=dir<0;return true}
     if(p.bev||p.transaxle||this.shift>0||this.gear===0||n<1||n>=p.ratios.length||Math.abs(this.v)*p.ratios[n]*p.final*60/(tau*p.radius)>p.redline)return false
     this.gear=n;this.down=dir<0;this.shiftDuration=this.shift=p.programs?.[this.program].shift??this.tune?.shift??p.tune.shift;this.change++;return true
   }
@@ -77853,7 +77856,8 @@ class Vehicle {
     if(k.s&&!k.w&&!this.blockRev&&u<.02)this.gear=0
     if(k.w&&this.gear===0&&u<.02)this.gear=1
     const reverse=this.gear===0,sign=reverse?-1:1
-    if(k.launch&&k.w&&!k.s&&!k.space&&!this.pad&&!this.meter.live&&u<.03&&!this.ev&&!reverse)this.launch=true
+    if(p.classic&&this.gear===0)this.neutral=false
+    if(!p.classic&&k.launch&&k.w&&!k.s&&!k.space&&!this.pad&&!this.meter.live&&u<.03&&!this.ev&&!reverse)this.launch=true
     if(!k.w||k.s||k.space)this.launch=false
     if(this.launch)this.tree+=h
     else if(this.tree<1.5)this.tree=0
@@ -77904,7 +77908,7 @@ class Vehicle {
     }
     // Only a staged arcade launch gets extra initial torque; all caps stay stock.
     if(this.burnLaunch>0){
-      if(!p.eawd&&!p.chassis)drive*=1+.17*clamp(this.burnLaunch/.55)*clamp(1-u/18)
+      if(!p.classic&&!p.civic&&!p.eawd&&!p.chassis)drive*=1+.17*clamp(this.burnLaunch/.55)*clamp(1-u/18)
       this.burnLaunch=Math.max(0,this.burnLaunch-h)
     }
     const road=Math.abs(this.x)<14||this.z<18&&this.z>-18&&this.x>-35&&this.x<0
@@ -77925,6 +77929,7 @@ class Vehicle {
     else if(split===1){if(this.dsc)f=Math.min(f,availF)}
     else if(split===0){if(this.dsc)r=Math.min(r,availR)}
     else if(this.dsc||this.launch){f=clamp(f,Math.min(availF,Math.max(0,drive-availR)),availF);r=Math.min(drive-f,availR)}
+    if(p.classic)r*=1-(p.lock?.02:.16)*clamp(Math.abs(this.ay)/7)
     let grip=0
     for(let i=0;i<2;i++){
       const demand=i?r:f,avail=i?availR:availF
@@ -77939,8 +77944,8 @@ class Vehicle {
     }
     this.slip=Math.max(...this.spin)/Math.max(6,u)
     const drag=.5*1.225*(this.aero?.area??p.cdA)*v*u
-    const brakeForce=p.chassis?p.chassis.braking(this,h,u,availF,availR,road?t.brakeMu/mu:1):Math.min((availF+availR)*(road&&t.brakeMu?t.brakeMu/mu:1)*this.brake,k.space?availF+availR:weight*1.2)
-    const coast=p.tri?this.coast:p.chassis?(1-this.throttle)*(1-this.brake)*Math.min(u*320,145+(this.ev?180:this.rpm*(.05+.062*this.map.volume))):p.eawd?p.eawd.coast(this,u):p.bev?motorBraking(this,h,u,brakeForce,availF,availR,k.space):(1-this.throttle)*Math.min(u*380,210+this.rpm*(p.programs?.[this.program].coast??t.coast??.085))
+    const brakeForce=p.chassis?p.chassis.braking(this,h,u,availF,availR,road?t.brakeMu/mu:1):p.classic?Math.min(availF,t.brakeMu*weight*.68*this.brake)+Math.min(availR,t.brakeMu*weight*.32*this.brake):Math.min((availF+availR)*(road&&t.brakeMu?t.brakeMu/mu:1)*this.brake,k.space?availF+availR:weight*1.2)
+    const coast=p.classic?this.clutch*(1-this.throttle)*Math.min(u*360,95+this.rpm*.069):p.tri?this.coast:p.chassis?(1-this.throttle)*(1-this.brake)*Math.min(u*320,145+(this.ev?180:this.rpm*(.05+.062*this.map.volume))):p.eawd?p.eawd.coast(this,u):p.bev?motorBraking(this,h,u,brakeForce,availF,availR,k.space):(1-this.throttle)*Math.min(u*380,210+this.rpm*(p.programs?.[this.program].coast??t.coast??.085))
     const resistance=(road?t.rolling:.065)*(weight+(this.aero?.down||0)*9.81)+coast+Math.max(brakeForce,k.space?availR:0)
     const net=sign*grip-drag-fyF*Math.sin(this.steer)
     const raw=v+h*(net/(m*t.inertia)+this.lat*this.yawRate)
@@ -83730,7 +83735,250 @@ function buildPlaid(scene,p,rivalLOD=false){
  }}
 }
 
+const E21={
+ name:'BMW 320i',classic:true,mass:2420*.45359237,base:2.563,front:.52,height:.508,radius:.286,
+ ratios:[-3.71,3.68,2,1.33,1,.81],final:3.91,split:0,idle:875,redline:6800,limits:[105,105],
+ curve:[[0,64],[875,87],[1700,111],[2600,124],[3700,132],[4500,135.58],[5100,132],[5800,124],[6300,110],[6800,91]],
+ cdA:.84,tune:{eff:.9,mu:.807,brakeMu:.75,rolling:.015,inertia:1.046,shift:.32,steer:.55,response:6.2,frontStiff:8.6,rearStiff:8.9,yaw:1.57,pitch:.0065,stiffness:92,damping:12,roll:.009,rollSpeed:5},
+ combustion:classicDrive
+}
+const CivicSport={...E21,classic:false,civic:true,name:'Honda Civic Sport',base:2.736,front:.61,split:1,mass:1318,height:.51,radius:.32,cdA:.643,limits:[125,125],idle:760,redline:6800,tune:{...E21.tune,mu:.94,brakeMu:.93,rolling:.012,eff:.82},
+ combustion(s,h,u,braking,reverse){
+  const ratio=reverse?9:clamp(6400*tau*.32/(60*Math.max(u,1)),2.4,11)
+  s.rpm=lerp(s.rpm,Math.max(760+1400*s.throttle,u*ratio*60/(tau*.32)),1-Math.exp(-10*h))
+  s.torque=table([[0,90],[2200,155],[4200,187],[6400,176]],s.rpm)*s.throttle
+  s.load=s.throttle;s.clutch=1
+  return braking||s.hold?0:s.torque*ratio*.82/.32*clamp(((reverse?25:125)-u*mph)/2)
+ }}
+function classicDrive(s,h,u,braking,reverse){
+ const p=s.p,t=p.tune
+ s.shift=Math.max(0,s.shift-h)
+ const speed=(u+s.spin[1])*60*p.final/(tau*p.radius)
+ if(s.auto&&!reverse&&!s.shift){
+  s.neutral=false
+  if(speed*p.ratios[s.gear]>[0,6530,6400,6220,6100,6800][s.gear])s.shiftBy(1)
+  else if(s.gear>1&&speed*p.ratios[s.gear-1]<(s.throttle>.6?5000:2050))s.shiftBy(-1)
+ }
+ const ratio=Math.abs(p.ratios[s.gear]),shaft=speed*ratio
+ const bite=clamp(1-s.shift/t.shift*2.9)
+ s.clutch=s.neutral?0:bite*clamp(shaft/2000+s.throttle*.88)
+ const target=s.neutral?p.idle+5900*s.throttle:Math.max(shaft,p.idle+2230*s.throttle/Math.max(1,s.gear))
+ s.rpm=lerp(s.rpm,s.shift&&!s.down?Math.max(shaft,s.rpm-h*4700):Math.min(p.redline,target),1-Math.exp(-22*h))
+ s.load=s.throttle*clamp((6800-shaft)/120)*(s.shift?bite:1)
+ s.torque=table(p.curve,s.rpm)*s.load
+ return braking||s.hold?0:s.torque*p.final*ratio*t.eff*s.clutch/p.radius
+}
+class FourSound extends MotorAudio{
+ begin(){
+  if(this.ctx||!this.enabled)return super.begin()
+  const a=this.ctx=new AudioContext(),out=a.createGain()
+  out.gain.value=.37;out.connect(a.destination);this.start=a.currentTime
+  this.layers=['pulse','triangle','intake','gear','road','wind','squeal','starter'].map((name,i)=>{
+   const o=i<2?a.createOscillator():a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain()
+   if(i===0)o.setPeriodicWave(a.createPeriodicWave(new Float32Array(11),Float32Array.from([0,1,.63,.36,.19,.23,.11,.045,.08,.045,.03])))
+   else if(i===1)o.type=name
+   else{const b=a.createBuffer(1,a.sampleRate,a.sampleRate),v=b.getChannelData(0);for(let n=0;n<v.length;n++)v[n]=2*Math.random()-1;o.buffer=b;o.loop=true;f.type='bandpass';f.Q.value=i===6?7:1}
+   g.gain.value=0;o.connect(f);f.connect(g);g.connect(out);o.start();return {o,f,g}
+  })
+ }
+ mix(s,paused){
+  if(!this.ctx)return
+  const a=this.ctx,t=a.currentTime,d=t-this.start,u=Math.abs(s.v),r=s.rpm/30*(1+.012*Math.sin(t*16))*clamp(d*4,.4,1),l=s.load
+  const levels=[.27+.42*l+.13*(1-l)*clamp(u/12),.12+.12*l,.06+.49*l,s.shift?.45:0,.004*u,.00013*u*u,s.burnout?.94:clamp(s.slip),d<.32?.8:0]
+  this.layers.forEach(({o,f,g},i)=>{
+   if(i<2)o.frequency.setTargetAtTime(r*(i?2.02:1),t,.018)
+   f.frequency.setTargetAtTime([230+r*2+540*l,950,380+r*5,370,310,1150,1460+80*Math.sin(t*28),210+d*650][i],t,.03)
+   g.gain.setTargetAtTime(paused||!this.enabled?0:levels[i],t,.025)
+  })
+ }
+}
+
+// Metres, rear along +Z. The two shells use distinct section tables.
+function classicModel(scene,p,low=false){
+ const h=p.civic,root=group(scene),suspended=group(root,0,p.height),b=group(suspended,0,-p.height)
+ const M=rsMaterials(plaidReflections()),{paint,seal,black,chrome,glass,alloy}=M,wheels=[]
+ paint.metalness=.27;paint.clearcoatRoughness=.14;paint.envMapIntensity=.8
+ glass.color.setHex(0x131c23)
+ const metal=mat(0xbec2c6,.56,.29,{envMap:plaidReflections()}),amber=mat(0xf4760c,.15,.24),lens=mat(0xb0b5af,.4,.14,{envMap:plaidReflections()})
+ const F=h?-2.23:-2.094,B=h?2.27:2.108,w=h?.89:.807,R=h?.329:.295,L=p.base/2
+ const stations=h?[[F,.66,.81],[-2,.755,.89],[-1.29,.906,.91],[-.9,.926,.897],[.8,1.018,.9],[1.67,1.032,.913],[B,.962,.86]]:
+ [[F,.746,.762],[-2.02,.781,.8],[-1.75,.827,.816],[-1.29,.86,.821],[-.76,.892,.813],[.3,.906,.811],[1.37,.929,.819],[2.036,.935,.801],[B,.915,.775]]
+ const top=z=>spline(stations,z),width=z=>spline(stations,z,2)
+ function side(z,y,d=0){
+  const a=top(z)-y,dist=Math.hypot(Math.abs(z)-L,Math.max(0,y-R))
+  return [width(z)-.055*clamp((.45-y)/.28)**2-.028*clamp(1-a/.151)**2+.033*clamp(1-Math.abs(dist-R-.036)/.072)+d,y,z]
+ }
+ const hood=(z,t)=>[t*(width(z)-.028),top(z)+.034*(1-t*t)+(!h&&z<-.75?.023*clamp((.27+.072*(z+2.1)-Math.abs(t))/.04):0),z]
+ grid(b,paint,110,88,(u,v)=>hood(lerp(F,B,u),2*v-1))
+ const roof=h?[[-1.12,.94,.735],[-.42,1.344,.653],[.02,1.424,.645],[.68,1.397,.646],[1.77,1.059,.766]]:
+ [[-.776,.918,.743],[-.193,1.333,.622],[-.054,1.372,.618],[.789,1.37,.618],[.923,1.338,.628],[1.536,.95,.737]]
+ const cap=(z,t)=>[t*spline(roof,z,2),spline(roof,z)-.031*t*t,z]
+ for(let i=1;i<roof.length;i++){
+  let z=roof[i-1][0],end=roof[i][0]
+  grid(b,i===1||i===roof.length-1?glass:paint,24,36,(u,v)=>cap(lerp(z,end,u),2*v-1))
+  if(i===1||i===roof.length-1)for(let a of [z,end])line(b,seal,span(32,t=>cap(a,2*t-1)),.009)
+ }
+ const badge=(x,y,z,tilt=0)=>{
+  const g=group(b,x,y,z);g.rotation.x=tilt
+  cyl(g,black,0,0,0,.044,.009,32,'z')
+  for(let i=0;i<4;i++)mesh(g,new T.CircleGeometry(.031,9,i*pi/2,pi/2),i%2?M.blue:M.plate,0,0,.005)
+ }
+ badge(0,h?.56:.846,h?F-.06:F+.064,h?pi: -1.77)
+ badge(0,h?.825:.837,B+.022)
+ const logo=texture(256,64,c=>{c.font='italic bold 56px Arial';c.fillStyle='white';c.fillText(h?'CIVIC':'320i',7,55)})
+ label(b,logo,h?-.53:.589,h?.842:.84,B+.023,.225,.052,0,true)
+ for(let e of [-1,1]){
+  const z=e<0?F:B
+  grid(b,paint,52,28,(u,v)=>{
+   const y=lerp(.17,top(z),v)
+   return [(2*u-1)*side(z,y)[0],y,z]
+  })
+  grid(b,paint,48,4,(u,v)=>{let q=hood(z,2*u-1);q[1]=lerp(top(z),q[1],v);return q})
+  box(b,seal,0,.19,z-e*.18,1.435,.036,.38)
+ }
+ for(let j of [-1,1]){
+  const g=group(b);g.scale.x=j
+  let prev=F
+  const skin=(z1,z2,arch=false)=>grid(g,paint,32,low?26:56,(u,v)=>{
+   let z=lerp(z1,z2,arch?.5-.5*Math.cos(v*pi):v)
+   let base=arch?R+(R+.034)*Math.sin(pi*v):.17
+   return side(z,lerp(base,top(z),u))
+  })
+  for(let z of [-L,L]){
+   let A=R+.034
+   skin(prev,z-A);skin(z-A,z+A,true);prev=z+A
+   grid(g,seal,52,1,(u,v)=>side(z-A*Math.cos(pi*u),R+A*Math.sin(pi*u),-.263*v))
+   grid(g,paint,52,5,(u,v)=>side(z-(A+.047*v)*Math.cos(pi*u),R+(A+.047*v)*Math.sin(pi*u),.004*(1-v)))
+   for(let sign of [-1,1])grid(g,seal,10,1,(u,v)=>side(z+sign*A,lerp(.17,R,u),-.26*v))
+   cyl(g,seal,w-.23,R,z,A,.023,44,'x')
+   line(g,alloy,[[w-.12,R,z],[w-.18,.694,z+.04]],.023)
+   for(let k=0;k<5;k++)line(g,black,span(16,t=>[w-.157+.049*Math.cos(t*tau),.398+.039*(k+t),z+.049*Math.sin(t*tau)]),.007)
+   const pivot=group(root,j*(w-.119),R,z),spin=group(pivot),wheel=group(spin);wheel.scale.x=j
+   wheels.push({pivot,spin,rear:z>0,sign:j})
+   const r=h?.229:.165
+   const ring=(a,d,x,m)=>mesh(wheel,new T.TorusGeometry(a,d,8,low?32:64),m,x,0,0).rotation.y=pi/2
+   const profile=[[-.093,r],[-.095,R-.046],[-.075,R-.008],[-.055,R],[.056,R],[.08,R-.01],[.093,R-.047],[.093,r]]
+   grid(wheel,M.rubber,low?36:72,7,(u,v)=>{const [x,a]=profile[Math.round(7*v)];return [x,a*Math.cos(tau*u),a*Math.sin(tau*u)]})
+   for(let a of [r+.014,R-.058])ring(a,.002,.094,seal)
+   for(let a of [-.04,0,.04])ring(R-.001,.002,a,seal)
+   cyl(wheel,z>0?darkIron():M.rotor,.045,0,0,r*.85,.05,40,'x')
+   function darkIron(){return M.dark}
+   if(z<0)box(pivot,M.dark,j*.067,0,.101,.028,.095,.041)
+   ring(r,.009,.096,h?black:metal)
+   if(!h){cyl(wheel,seal,.08,0,0,r,.016,48,'x');oval(wheel,metal,.094,0,0,.026,.139,.139,40)}
+   for(let n=0;n<(h?10:20);n++){
+    let a=group(wheel);a.rotation.x=tau*n/(h?10:20)
+    box(a,h?black:metal,.1,h?.125:.148,0,.023,h?.21:.035,h?.034:.018)
+   }
+   cyl(wheel,black,.121,0,0,.024,.01,24,'x')
+   if(!h)for(let k=0;k<4;k++)mesh(wheel,new T.CircleGeometry(.016,8,k*pi/2,pi/2),k%2?M.blue:M.plate,.128,0,0).rotation.y=pi/2
+   batch(wheel)
+  }
+  skin(prev,B)
+  const sill=z=>side(z,top(z),-.016)
+  const pillar=(z,u,d=0)=>{let a=sill(z),q=cap(z,1);return [lerp(a[0],q[0],u)+d,lerp(a[1],q[1],u),z]}
+  let start=roof[0][0],end=roof.at(-1)[0]
+  grid(g,paint,10,88,(u,v)=>pillar(lerp(start,end,v),u))
+  const pane=h?[[-1.02,.11,.13],[-.4,.048,.914],[.64,.055,.9],[1.26,.124,.705],[1.36,.375,.398]]:
+   [[-.694,.061,.076],[-.177,.039,.913],[-.032,.036,.933],[.78,.04,.922],[1.039,.067,.825],[1.199,.151,.542],[1.21,.315,.322]]
+  const win=(z,v,d=.006)=>pillar(z,lerp(spline(pane,z),spline(pane,z,2),v),d)
+  grid(g,glass,14,78,(u,v)=>win(lerp(pane[0][0],pane.at(-1)[0],v),u))
+  for(let i of [0,1]){
+   const pts=span(80,t=>win(lerp(pane[0][0],pane.at(-1)[0],t),i,.009))
+   line(g,seal,pts,.014);if(!h)line(g,metal,pts.map(([x,y,z])=>[x+.013,y,z]),.005)
+  }
+  if(!h){
+   line(g,seal,[[.728,.931,B+.003],[.728,.783,B+.003],[.7,.739,B+.003],[.272,.739,B+.004],[0,.739,B+.004]],.003)
+   line(g,black,[[0,.55,B+.004],[.76,.55,B+.004]],.004)
+   line(g,metal,[[0,.743,B+.005],[.733,.743,B+.005]],.004)
+   line(g,seal,span(38,t=>side(lerp(start+.04,.512,t),.234,.002)),.002)
+   line(g,metal,span(50,t=>side(lerp(-.905,.9,t),.204,.002)),.006)
+   for(let i=0;i<5;i++)box(g,M.dark,.144,.213+i*.021,F-.03,.288,.006,.006)
+  }
+  const cut=h?.145:.512
+  grid(g,black,2,12,(u,v)=>win(cut+.052*v+.071*(u-.5),v,.017))
+  for(let z of [start+.04,cut,...(h?[1.035]:[])]){
+   line(g,seal,span(28,t=>side(z,.234+(top(z)-.234)*t,.002)),.002)
+  }
+  for(let z of h?[0,.893]:[.356]){
+   box(g,black,...side(z,top(z)-.114,.008),.024,.037,.163)
+   box(g,metal,...side(z,top(z)-.114,.021),.006,.013,.123)
+  }
+  line(g,black,span(52,t=>side(lerp(-L+R+.05,L-R-.05,t),.452,.006)),h?.005:.013)
+  line(g,metal,span(54,t=>side(lerp(F,B,t),top(lerp(F,B,t))-.156,.003)),h?.001:.005)
+  line(g,black,[[.748,.927,start+.19],[.86,.964,start+.19]],.022)
+  box(g,black,.875,.986,start+.19,.159,.102,.079)
+  box(g,metal,.875,.986,start+.234,.139,.082,.011)
+  line(g,seal,span(26,t=>cap(start+.048,.962*t)),.008)
+  line(g,seal,span(44,t=>hood(lerp(F,start,t),.908)),.002)
+  const turn=M[j===1?'right':'left'];turn.color.setHex(0xdd6204)
+  if(!h){
+   for(let e of [-1,1]){
+    let z=e===1?B:F
+    for(let [y,d,m] of [[.406,.114,metal],[.409,.071,black]]){
+     const path=[[0,0,.135],[.71,.71,.135],[.786,.784,.119],[.841,.825,.064],[.94,.83,-.033],[1.24,.83,-.333]]
+     const point=(u,v,off=0)=>{let q=u*1.24,a=clamp((q-.71)/.19)*pi/2
+      return [spline(path,q)+off*Math.sin(a),y+v*d,z+e*(spline(path,q,2)+off*Math.cos(a))]}
+     const out=m===black?.008:0
+     grid(g,m,80,1,(u,v)=>point(u,v-.5,out))
+     for(let sign of [-1,1])grid(g,m,80,1,(u,v)=>point(u,.5*sign,lerp(out,m===black?-.002:-.064,v)))
+     grid(g,m,1,1,(u,v)=>point(1,u-.5,lerp(out,m===black?-.002:-.064,v)))
+    }
+   }
+   box(g,seal,.42,.625,F-.008,.671,.214,.04)
+   for(let i=0;i<10;i++)box(g,M.dark,.39,.538+.019*i,F-.033,.54,.008,.013)
+   box(g,turn,.726,.62,F-.024,.084,.169,.044)
+   for(let x of [.449,.638]){
+    cyl(g,black,x,.626,F-.05,.097,.046,40,'z')
+    cyl(g,chrome,x,.626,F-.077,.088,.014,40,'z')
+    oval(g,M.head,x,.626,F-.083,.08,.08,.022)
+    if(!low)for(let i=-5;i<=5;i++){
+     let dx=i*.012
+     line(g,lens,span(12,t=>{let dy=(t*2-1)*Math.sqrt(.0062-dx*dx);return [x+dx,.626+dy,F-.084-.022*Math.sqrt(1-(dx*dx+dy*dy)/.0064)]}),.001)
+    }
+   }
+   box(g,black,.094,.614,F-.069,.171,.231,.052)
+   line(g,metal,[[.017,.51],[.025,.501],[.156,.501],[.174,.518],[.174,.71],[.155,.727],[.026,.727],[.017,.713]].map(([x,y])=>[x,y,F-.099]),.009,true,true)
+   for(let i=0;i<7;i++)box(g,M.dark,.034+.02*i,.614,F-.097,.009,.199,.015)
+   box(g,seal,.144,.258,F-.012,.29,.124,.03)
+   box(g,black,.601,.265,F-.02,.192,.097,.034)
+   box(g,M.head,.601,.265,F-.04,.17,.074,.014)
+   box(g,black,.542,.65,B+.004,.454,.166,.04)
+   box(g,turn,.62,.697,B+.024,.277,.058,.017)
+   box(g,M.reverse,.397,.697,B+.024,.148,.058,.017)
+   box(g,M.brake,.542,.616,B+.024,.431,.09,.021)
+   for(let i=0;i<5;i++)box(g,M.red,.542,.582+i*.016,B+.036,.426,.002,.005)
+  }else{
+   box(g,black,.376,.555,F-.022,.75,.146,.053)
+   box(g,M.head,.567,.589,F-.055,.36,.043,.02)
+   box(g,turn,.761,.581,F-.05,.045,.066,.022)
+   box(g,seal,.335,.303,F-.012,.67,.195,.056)
+   box(g,M.brake,.591,.727,B+.021,.46,.089,.034)
+   box(g,M.reverse,.519,.66,B+.023,.22,.032,.03)
+   box(g,turn,.767,.66,B+.023,.119,.032,.03)
+  }
+ }
+ cyl(b,metal,-.526,.158,B-.046,.033,.306,24,'z')
+ cyl(b,seal,-.526,.158,B+.108,.027,.005,24,'z')
+ box(b,seal,0,.172,0,1.24,.053,4.05)
+ batch(b)
+ const tex=texture(64,64,c=>{let a=c.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,'#000');a.addColorStop(.64,'#000d');a.addColorStop(1,'#0000');c.fillStyle=a;c.fillRect(0,0,64,64)})
+ mesh(root,new T.PlaneGeometry(2.92,6.3),flat(0xffffff,{transparent:true,map:tex,depthWrite:false}),0,.009,0).rotation.x=-pi/2
+ const beams=[-1,1].map(j=>{const a=new T.SpotLight(0xffebc9,0,42,.41,.6,1.4);b.add(a,a.target);a.position.set(j*.57,.62,F-.11);a.target.position.set(j*2,0,-14);return a})
+ return {root,suspended,wheels,M,setPaint:c=>paint.color.set(c),update(s,k,time){
+  root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw
+  suspended.rotation.set(s.pitch,0,s.roll)
+  for(let a of wheels){a.spin.rotation.x=-s.rotation[+a.rear];a.pivot.rotation.y=a.rear?0:-s.steer}
+  M.head.emissiveIntensity=k.lights?4:.12;M.brake.emissiveIntensity=s.brake>.05||k.space?3:k.lights?.54:.08
+  M.reverse.emissiveIntensity=s.gear?0:3
+  beams.forEach((a,i)=>{a.intensity=k.lights?325:0;M[i?'right':'left'].emissiveIntensity=(k.signal===2||k.signal===2*i-1)&&time%1<.5?4:0})
+ }}
+}
+
 const garage={
+ e21:{...eqeCamera,spec:E21,model:classicModel,audio:FourSound,year:1980,code:'E21 · Starter',paint:'#98141b',key:'sg001.paint.e21',hp:101,lbft:100,drive:'RWD · 5MT',engine:'M10 1.8 L inline-four',power:'M10',brand:'BMW',refs:{60:9.8,100:33.8,qtr:17.1,trap:79,br70:214},bounds:[.96,1.38,2.26],cameras:(u,o)=>eqeCamera.cameras(u,o).map(([a,h,r,f,y])=>[a,h,r*.895,f,y-.135])},
+ civic:{...eqeCamera,spec:CivicSport,model:classicModel,audio:FourSound,year:2022,code:'Sport',paint:'#657688',key:'sg001.paint.civic',hp:158,lbft:138,drive:'FWD · CVT',engine:'2.0 L inline-four',power:'Sport',brand:'Honda',refs:{60:8.8,qtr:16.9},bounds:[1,1.42,2.35]},
+
  g90:{spec:G90,model:buildM5,audio:MotorAudio,year:2027,code:'G90',paint:'#f6f6f4',key:'sg001.paint',
   hp:717,lbft:738,drive:'M xDrive',engine:'4.4 L twin-turbo V8 hybrid',power:'M Hybrid',brand:'BMW',
   refs:{60:3.4,100:6.7,qtr:10.9,trap:130,br70:157},bounds:[1.07,1.61,2.65],
@@ -83865,9 +84113,10 @@ function describe(){
  $('sourceRS').hidden=!p.rs;$('sourceM8').hidden=!p.m8;$('sourceCS').hidden=!p.cs;$('sourceUrus').hidden=!!p.tri||!!p.rs||!!p.mSetup||!p.chassis;$('hero').classList.toggle('urus',!!p.chassis);$('sourceCamry').hidden=!p.eawd
  $('sourceEQE').hidden=!p.bev||!!p.tri
  $('hero').classList.toggle('eqe',!!p.bev||!!p.eawd||!!p.chassis)
- $('sourceCLS').hidden=!p.programs;$('sourceES').hidden=!p.transaxle||!!p.eawd;$('sourceBMW').hidden=!!p.chassis||!!p.bev||!!p.mild||!!p.transaxle||!!p.programs;$('sourceAMG').hidden=!p.mild
+ $('sourceCLS').hidden=!p.programs;$('sourceES').hidden=!p.transaxle||!!p.eawd;$('sourceBMW').hidden=!!p.classic||!!p.civic||!!p.chassis||!!p.bev||!!p.mild||!!p.transaxle||!!p.programs;$('sourceAMG').hidden=!p.mild
  $('whichPics').textContent=views.length+' original '+p.name
- $('stats').innerHTML=[[(p.chassis&&!p.mSetup&&!p.rs&&!p.tri)||p.eawd?'Combined':'Power',a.hp+' hp'],p.tri?['Motors','1 F + 2 R']:[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',(p.curb??Math.round(p.mass/.45359237)).toLocaleString('en-US')+' lb'],[p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'0–60 · SG':p.tri?'0–60 · rollout':'0–60 mph',p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'3.11 s':a.refs[60]+' s'],[p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'¼ mi · SG':p.eawd?'¼ mi · C/D ’25':p.tri?'¼ mi · C/D':p.bev?'¼ mile · MT':p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'11.22 s':a.refs.qtr+' s'],['Top speed',Math.round(p.limits[+s.extended])+' mph'],...(p.bev?[['Battery',p.pack+' kWh'],['Drive',p.tri?'AWD':'RWD']]:[p.programs?['4MATIC','7G MCT']:p.eawd?['AWD','eCVT']:p.transaxle?['FWD','eCVT']:p.rs?['Active aero','DRS']:p.mSetup?['M Steptronic','8-speed']:p.chassis?['AWD','8-speed']:['AWD',a.drive]])].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
+ $('stats').innerHTML=[[(p.chassis&&!p.mSetup&&!p.rs&&!p.tri)||p.eawd?'Combined':'Power',a.hp+' hp'],p.tri?['Motors','1 F + 2 R']:[p.transaxle?'Engine torque':'Torque',a.lbft+' lb-ft'],['Curb weight',(p.curb??Math.round(p.mass/.45359237)).toLocaleString('en-US')+' lb'],[p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'0–60 · SG':p.tri?'0–60 · rollout':'0–60 mph',p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'3.11 s':a.refs[60]+' s'],[p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'¼ mi · SG':p.eawd?'¼ mi · C/D ’25':p.tri?'¼ mi · C/D':p.bev?'¼ mile · MT':p.programs?'¼ mi · C/D 2014':p.transaxle?'¼ mi · C/D 2019':'¼ mile · C/D',p.chassis&&!p.mSetup&&!p.rs&&!p.tri?'11.22 s':a.refs.qtr+' s'],['Top speed',Math.round(p.limits[+s.extended])+' mph'],...(p.bev?[['Battery',p.pack+' kWh'],['Drive',p.tri?'AWD':'RWD']]:[p.programs?['4MATIC','7G MCT']:p.eawd?['AWD','eCVT']:p.transaxle?['FWD','eCVT']:p.rs?['Active aero','DRS']:p.mSetup?['M Steptronic','8-speed']:p.chassis?['AWD','8-speed']:p.classic?['RWD','5-speed']:p.civic?['FWD','CVT']:['AWD',a.drive]])].map(([key,val])=>'<div><small>'+key+'</small><b>'+val+'</b></div>').join('')
+ if(p.classic)$('modelCode').textContent='1980 / E21 · Free starter · Career level '+career.parts.length
  for(const b of $('cars').children)b.setAttribute('aria-pressed',b.dataset.id===vehicleId)
 }
 function preview(id){
@@ -83903,7 +84152,7 @@ function finishGarage(commit){
 }
 function initGarage(){
  for(let id of fleet){
-  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='plaid'?'Plaid':id==='rs'?'GT3 RS':id==='m8'?'M8':id==='cs'?'M5 CS':id==='urus'?'Urus SE':id==='camry'?'Camry XSE':id==='eqe'?'EQE 350+':id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
+  let b=document.createElement('button');b.dataset.id=id;b.textContent=id==='e21'?'320i':id==='civic'?'Civic':id==='plaid'?'Plaid':id==='rs'?'GT3 RS':id==='m8'?'M8':id==='cs'?'M5 CS':id==='urus'?'Urus SE':id==='camry'?'Camry XSE':id==='eqe'?'EQE 350+':id==='cls'?'CLS 63 AMG S':garage[id].spec.name;b.onclick=()=>{b.blur();preview(id)};$('cars').appendChild(b)
  }
  $('rival').onkeydown=e=>e.stopPropagation()
  install('vehicles',openGarage);install('choose',()=>finishGarage(true));install('back',()=>finishGarage(false))
@@ -84003,13 +84252,14 @@ function restage(){
 // An arcade line-lock: rear wheel animation is independent of the drivetrain.
 function stepPlayer(input,h,green=true){
  // Accommodate the short delay between two physical pedal touches at the line.
- const staged=(s.p.tri||s.p.rs||s.p.mSetup)&&Math.abs(s.z)<.035&&Math.abs(s.v)<.6&&s.meter.dist<.035
+ const staged=(s.p.classic||s.p.tri||s.p.rs||s.p.mSetup)&&Math.abs(s.z)<.035&&Math.abs(s.v)<.6&&s.meter.dist<.035
  const ready=!s.pad&&!s.impact&&(staged||Math.abs(s.v)<.04)&&!input.space;
  if(ready&&input.w&&input.s){
   if(staged&&!s.burnout){
    if(s.meter.live)restage()
    s.z=0;s.meter=new Meter();s.spin.fill(0);s.gear=1
   }
+  if(s.p.classic){s.neutral=false;s.gear=1;s.clutch=1;s.torque=table(s.p.curve,s.rpm)*s.throttle}
   s.burnout=s.burnArmed=true;
   s.burnTime+=h;
   s.gear=Math.max(1,s.gear);
@@ -84088,6 +84338,11 @@ function raceReport(){
 
 function sampleDrive(h){
  const m=s.meter
+ if(s.p.classic){
+  if(!m.trace){m.trace=[];m.ticks=0}
+  if(m.ticks++%24===0)m.trace.push([(m.ticks-1)*h,s.v*mph,s.rpm,s.neutral?'N':s.gear||'R',100*s.throttle,100*s.clutch,s.torque*s.rpm/7121,s.torque,100*s.slip].map(x=>typeof x==='number'?+x.toFixed(3):x))
+  return
+ }
  if(s.p.tri){
   if(!m.trace){m.trace=[];m.ticks=0}
   if(m.ticks++%24===0&&m.trace.length<3000)m.trace.push([(m.ticks-1)*h,Math.abs(s.v)*mph,...s.rotors,s.throttle*100,s.map.name,s.draw,s.assist,s.available/.7457,...s.output,s.split*100,s.soc*100,s.cell,...s.motorTemp,s.usedWh,s.recoveredWh,s.regen,s.slip*100,+s.ready,s.stance,s.volts,s.temp,+s.abs,s.bias*100,s.burnout?'burnout':s.hold?'staging':s.launch?'launch':'drive'].map(n=>typeof n==='number'?+n.toFixed(3):n))
@@ -84124,6 +84379,54 @@ function sampleDrive(h){
    m.trace.push([(m.ticks-1)*h,Math.abs(s.v)*mph,s.rpm,s.throttle*100,s.soc*100,s.assist,s.regen,s.charging,+s.electric].map(n=>n.toFixed(3)))
  }
 }
+
+const careerKey='sg012.career'
+let career={tier:0,cash:0,parts:[]}
+try{Object.assign(career,JSON.parse(readKey(careerKey)))}catch{}
+// Parts
+const parts={'Intake':p=>p.gain+=.008,'Exhaust':p=>p.gain+=.009,'Camshaft':p=>p.cam=true,'Fuel calibration':p=>p.gain+=.008,'Ignition':p=>p.gain+=.008,'Lightening':p=>p.mass-=21,'Sport tires':p=>p.tune.mu+=.045,'Short shift':p=>p.tune.shift=.26,'Limited slip':p=>p.lock=true,'Springs':p=>{p.height-=.023;p.tune.roll*=.76;p.tune.stiffness=135},'Brake linings':p=>p.tune.brakeMu=.82}
+function tuned(list){
+ const p={...E21,tune:{...E21.tune},gain:1}
+ for(const name of list)parts[name](p)
+ p.curve=p.curve.map(([r,v])=>[r,v*p.gain*(p.cam?1+.013*clamp((r-3000)/2200):1)])
+ return p
+}
+// UI
+const ladder=['e21','civic','es','camry'],fees=[0,1200,2000,2800]
+const careerBox=document.createElement('dialog')
+careerBox.id='careerBox'
+document.body.append(careerBox)
+function saveCareer(){saveKey(careerKey,JSON.stringify(career))}
+function awardCareer(r){
+ if(!r.careerRun||!r.entries[0].time)return
+ r.prize=r.winner.player?600:300
+ career.cash+=r.prize;saveCareer()
+}
+function careerMenu(tier=career.tier){
+ clearKeys()
+ const id=ladder[tier],next=ladder[career.tier+1]
+ careerBox.innerHTML='<small>RUSH &nbsp; / &nbsp; CAREER &nbsp; · &nbsp; '+career.cash+' CR</small><h2>'+garage[id].spec.name+'</h2><p>320i &nbsp; → &nbsp; Civic Sport &nbsp; → &nbsp; ES 300h &nbsp; → &nbsp; Camry XSE</p><p>Quarter mile against a stock twin. Earn 600 CR for a win or 300 CR for finishing.</p>'
+ const add=(name,fn,blocked=false)=>{let a=document.createElement('button');a.textContent=name;a.disabled=blocked;a.onclick=fn;careerBox.append(a)}
+ add('Race · ¼ mile',()=>{
+  careerBox.close();openGarage();preview(id);$('rival').value='';finishGarage(true)
+  const prior=courseId;courseId='quarter';startRace([id],true);courseId=prior
+  if(id==='e21')s.p=tuned(career.parts)
+ })
+ add('Close',()=>careerBox.close())
+ if(next)add('Unlock '+garage[next].spec.name+' · '+fees[career.tier+1]+' CR',()=>{
+  career.cash-=fees[++career.tier];saveCareer();careerMenu()
+ },career.cash<fees[career.tier+1])
+ for(let i=0;i<=career.tier;i++)if(i!==tier)add(garage[ladder[i]].spec.name,()=>careerMenu(i))
+ if(!tier){
+  careerBox.insertAdjacentHTML('beforeend','<h3>320i workshop · '+career.parts.length+' / 11</h3><p>Parts apply to career races. Free play uses stock cars.</p>')
+  for(let key of Object.keys(parts)){
+   const owned=career.parts.includes(key)
+   add(key+(owned?' ✓':' · 150 CR'),()=>{career.parts.push(key);career.cash-=150;saveCareer();careerMenu(0)},owned||career.cash<150)
+  }
+ }
+ if(!careerBox.open)careerBox.showModal()
+}
+document.getElementById('careerBtn').onclick=()=>careerMenu()
 
 const $=id=>document.getElementById(id)
 let k={lights:false,signal:0},elapsed=0,cam=5,hero=true,compare=false,index=3,paused=false,tipTimer=0,time0=performance.now(),remainder=0,quiet=false
@@ -84175,7 +84478,7 @@ function labels(){
  $('dsc').textContent=(s.p.programs?'ESP':'DSC')+(s.dsc?' on':' off')
  $('limit').textContent=s.extended?('Performance · '+s.p.limits[1]+' mph'):('Stock · '+s.p.limits[0]+' mph')
  $('ev').textContent=adaptive?s.eps+' · V':awd?(s.evRequest?'EV requested':'EV mode · V'):s.ev?'Electric':'Hybrid'
- csLabels(s);rsLabels(s);triLabels(s)
+ document.querySelector('[data-hold="launch,w"]').hidden=!!s.p.classic;csLabels(s);rsLabels(s);triLabels(s);if(s.p.classic||s.p.civic){$("dsc").hidden=$("limit").hidden=true;$("auto").hidden=!!s.p.civic;$("energy").hidden=false;$("auto").textContent=s.auto?"Shift assist":"Manual · Q / E"}else if(!s.p.chassis)$("dsc").hidden=false
  $('soundwave').setAttribute('d',motor.enabled?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6')
 }
 function setCam(id){
@@ -84191,7 +84494,7 @@ function clearKeys(){
 function reset(pad=false,inspect=false){
  endRace()
  clearBurnSmoke();
- record();clearKeys();clearTimeout(tipTimer);$('toast').hidden=true;s.reset(pad);hero=inspect;restage();cam=inspect?5:0
+ record();clearKeys();clearTimeout(tipTimer);$('toast').hidden=true;s.reset(pad);if(s.p.classic)s.p=E21;hero=inspect;restage();cam=inspect?5:0
  orbit={a:-2.23,h:.135,r:8.05,pan:V()};angle=inspect?orbit.a:0;elev=inspect?orbit.h:.22;dist=inspect?orbit.r*((s.p.chassis||s.p.programs||s.p.bev||s.p.eawd)?Math.max(1,1.53*innerHeight/innerWidth)*(innerHeight<530?1.24:1):1):7.2
  fov=inspect?29:48;aim.set(0,inspect?active.cameras(0,orbit)[5][4]:1,0);labels()
 }
@@ -84227,6 +84530,7 @@ function changeRecovery(level){
  if(!paused)showTip(s.p.bev.levels[level]+' · '+['Coast','Normal recovery','Strong recovery','Automatic recovery'][level])
 }
 function toggle(name){
+ if((s.p.classic||s.p.civic)&&(name!=="auto"||s.p.civic))return
  if(s.p.tri&&['auto','ev','limit'].includes(name))return
  if(s.p.tri&&name==='program'){plaidMode(s,(s.mode+1)%5);labels();return}
  if(s.p.rs&&['program','ev','limit'].includes(name)){
@@ -84285,6 +84589,7 @@ function audioSwitch(){
  labels();showTip(motor.enabled?'Sound on':'Sound off')
 }
 function shiftBy(dir){
+ if(s.p.civic)return
  if(s.p.eawd){
   if(!s.gear||s.v<.8){showTip('Use paddles while driving');return}
   const next=clamp((s.range||6)+dir,1,6)
@@ -84296,7 +84601,7 @@ function shiftBy(dir){
  if(s.auto){if(s.p.programs)s.setProgram(3);else s.auto=false}
  let ok=s.shiftBy(dir);labels()
  if(!ok)showTip('Manual · Gear held',.8)
- else showTip('Manual · M'+s.gear,.7)
+ else showTip(s.neutral?'Neutral':'Manual · M'+s.gear,.7)
 }
 function install(id,fn){$(id).onclick=()=>{document.activeElement.blur();fn()}}
 for(let name of ['auto','dsc','limit','ev','program'])install(name,()=>toggle(name))
@@ -84489,6 +84794,7 @@ install('export',()=>{
  if((s.p.rs||s.p.mSetup||s.p.bev||s.p.eawd)&&s.meter.gates.foot)for(let [key,name] of [[60,'0-60'],['qtr','Quarter mile']]){
   if(s.meter.gates[key])data+='\r\n'+[s.p.name,name+' (1 ft rollout)',(s.meter.gates[key]-s.meter.gates.foot).toFixed(4),'s',s.p.tri?(key===60?'Tesla 1.99 s':'C/D 9.4 s'):s.p.rs?'C/D '+(key===60?'2.7 s':'10.9 s'):s.p.m8?'C/D '+(key===60?'2.5 s':'10.7 s'):s.p.mSetup?'C/D '+(key===60?'2.6 s':'10.6 s'):s.p.eawd?'C/D 2025 '+active.refs[key]+' s':key===60?'MotorTrend 5.7 s':'MotorTrend 14.4 s'].join(',')
  }
+ if(s.p.classic)data+='\r\n\r\nSeconds,mph,RPM,Gear,Throttle %,Clutch %,HP,Nm,Slip %\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  if(s.p.mSetup)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Est boost psi,Engine,Damper,Steering,Drivelogic,DSC,xDrive,M Mode,'+(s.p.m8?'Brake response,Exhaust,Limit mph,':'')+'Front %,Rear %,Slip %,Launch,Engine kW,Front brake %,ABS,Est brake C,Diff lock %,Shift mode\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  else if(s.p.rs)data+='\r\n\r\nSession s,Speed mph,Engine RPM,Gear,Throttle %,Mode,DRS available,DRS active,Wing deg,Downforce kgf,Drag N,Rear slip %,Launch,Airbrake,ABS,Brake C,Rear steer deg,Lock %,Power kW\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
  else if(s.p.tri)data+='\r\n\r\nSession s,Speed mph,F RPM,RL RPM,RR RPM,Throttle %,Mode,DC kW,Shaft kW,Available hp,F kW,RL kW,RR kW,Front %,Battery %,Pack C,F C,RL C,RR C,Consumed Wh,Recovered Wh,Regen kW,Slip %,Ready,Stance,Volts,Brake C,ABS,Brake F %,Launch\r\n'+(s.meter.trace||[]).map(row=>row.join(',')).join('\r\n')
@@ -84532,13 +84838,20 @@ function hud(){
  scale('revs',s.p.bev?s.regen>.05?s.regen/s.p.bev.regenLimit:s.assist/s.p.kw:s.ev?s.assist/s.p.motorKW:s.rpm/s.p.redline)
  $('revs').style.background=s.p.bev?s.regen>.05?'#65e3b2':'#60d2ff':s.rpm>s.p.redline-650&&!s.ev&&!s.p.transaxle?'#ff3020':'#ff6429'
  scale('gas',s.throttle);scale('pack',s.p.programs||s.p.mSetup||s.p.rs?s.slip:s.soc);set('throttle','THR '+Math.round(s.throttle*100)+'%');set('battery',s.p.bev?(s.soc*100).toFixed(2)+'%':s.p.programs||s.p.mSetup||s.p.rs?'SLIP '+(100*s.slip).toFixed(1)+'%':(s.p.mild?'48V ':'HV ')+(s.soc*100).toFixed(1)+'%')
+ if(s.p.classic||s.p.civic){
+  set('gear',s.neutral?'N':s.gear?(s.p.civic?'D':String(s.gear)):'R')
+  set('power',s.p.civic?'CVT':s.auto?'5MT · Assist':'5MT · Manual')
+  set('spin',s.burnout?'Burnout':s.shift?'Shifting':'');set('battery','SLIP '+(100*s.slip).toFixed(1)+'%');scale('pack',s.slip)
+  set('assist',Math.round(s.torque*s.rpm/7121)+' hp · '+Math.round(s.torque)+' Nm')
+  set('energy',Math.round(s.throttle*100)+'% gas'+(s.p.classic?' · '+Math.round(s.clutch*100)+'% clutch':''))
+ }
  set('time',m.time.toFixed(3)+' s');set('distance',Math.round((s.pad||!m.live?m.odometer:m.dist)*ft).toLocaleString('en-US')+' ft')
  set('status',(s.burnout?((s.p.rs||s.p.mSetup)&&s.burnTime>.6?'LAUNCH READY':'BURNOUT'):s.burnArmed?'LAUNCH READY':s.burnLaunch>0?'LAUNCH!':null)||m.end||(s.pad?'Free drive':s.p.rs&&s.launch&&s.v>=20?'Elapsed':s.p.rs&&(s.raceLC||s.launch&&s.v<20)?(s.hold?'Launch ready':'Launch!'):s.p.m8&&s.launch?(s.hold?(launchM8(s)?'Launch control':'Staged'):launchM8(s)?'Launch!':'Elapsed'):(s.p.programs||s.p.chassis)&&s.launch?(s.hold?'Race Start · Ready':'Race Start · Go'):s.hold?(s.p.transaxle||s.p.bev?'Staged':'Launch control'):!m.live?'Staged':'Elapsed time'))
  let info=g.five?['5 mi',g.five,runwayEnd]:g.fourHalf?['4½ mi',g.fourHalf,runwayEnd]:g.four?['4 mi',g.four,runwayEnd]:g.threeHalf?['3½ mi',g.threeHalf,runwayEnd]:g.three?['3 mi',g.three,runwayEnd]:g.mile?['1 mi',g.mile,runwayEnd]:g.half?['½ mi',g.half,1609.344]:g.qtr?['¼ mi',g.qtr,804.672]:g[100]?['0–100',g[100],402.336]:g[60]?['0–60',g[60],402.336]:['Peak',0,402.336]
  set('gate',info[0]);set('split',info[1]?info[1].toFixed(3)+' s':Math.round(m.max)+' mph')
  scale('progressBar',s.z/(race?.course.meters??info[2]))
  const msg=s.burnout?(matchMedia('(pointer:coarse)').matches?'Release Brake to launch':'Release S to launch'):s.burnArmed?'Hold W for green':s.pad?'R to stage':s.impact?'Track limit  ·  R to reset':s.z>liftAt&&s.v>1?'BRAKE   /   HOLD S':!m.live&&!s.ev?(s.p.transaxle||s.p.bev?'Shift + W to stage   ·   J for light throttle':'Hold Shift + W to launch'):'B  Results   ·   R  Reset'
- set('launchHint',msg)
+ set('launchHint',s.p.classic&&!m.live?'W · Drive   Q / E · Shift   Q in first · Neutral':msg)
  $('count').hidden=!s.tree||s.tree>2.35
  if(!$('count').hidden)$('count').innerHTML=s.hold?[0,.5,1].map(n=>'<i class="'+(s.tree>=n?'lit':'')+'"></i>').join(''):'GO'
  if(info[1]&&lastMilestone!==info[1])showTip(info[0]+'   ·   '+info[1].toFixed(3)+' s'+(info[1]===g.qtr?'   /   '+g.trap.toFixed(1)+' mph':''))
@@ -84801,7 +85114,7 @@ $('raceSetupForm').addEventListener('submit',event=>{
  }
  startRace(ids);
 });
-function startRace(ids){
+function startRace(ids,careerRun=false){
  if(selection||compare||paused)return;
  reset();
  if(rival)rival.model.root.visible=false;
@@ -84823,7 +85136,7 @@ function startRace(ids){
  });
  const course=raceCourses[courseId];
  finish.position.z=-course.meters;
- race={course,rivals,entries:[{state:s,model:car,lane:3,player:true},...rivals],count:720,time:0,done:false};
+ race={careerRun,course,rivals,entries:[{state:s,model:car,lane:3,player:true},...rivals],count:720,time:0,done:false};
  trackSize.hidden=true;
  finish.visible=true;
  raceButton.hidden=true;
@@ -84856,7 +85169,7 @@ function stepRace(dt){
     if(t.ready&&t.grid)t.stage=t.stance
   }
   if(k.w&&!k.s&&!k.space)s.throttle=1;
-  for(const rival of r.rivals)rival.state.throttle=1;
+  if(!r.careerRun)for(const rival of r.rivals)rival.state.throttle=1;
  }
  for(const entry of r.entries){
   const state=entry.state;
@@ -84864,9 +85177,9 @@ function stepRace(dt){
   const previousSpeed=state.v;
   // Everyone keeps rolling after crossing, then brakes in the runoff.
   const input=entry.time===undefined
-   ?(entry.player?{...k,a:false,d:false,launch:false}:rivalInput)
+   ?(entry.player?{...k,a:false,d:false,launch:false}:r.careerRun&&r.time<.18?{}:rivalInput)
    :{s:state.v>2&&r.time-entry.time>1.25};
-  if(entry.player)stepPlayer(input,dt);else state.step(input,dt);
+  if(entry.player){stepPlayer(input,dt)}else state.step(input,dt);
   if(entry.time!==undefined)continue;
   if(before<raceDistance&&state.z>=raceDistance){
    const fraction=(raceDistance-before)/(state.z-before);
@@ -84880,8 +85193,8 @@ function stepRace(dt){
   r.winner=finishers[0];
   raceText.textContent=entryName(r.winner)+' takes first';
  }
- if(r.winner&&r.time-r.winner.time>=2.5&&(finishers.length===r.entries.length||r.time-r.winner.time>=Math.max(12,raceDistance/55))){
-  r.done=true;
+ if(!r.entries.some(e=>e.state.p.classic&&!e.time&&r.time<raceDistance/32+24)&&r.winner&&r.time-r.winner.time>=2.5&&(finishers.length===r.entries.length||r.time-r.winner.time>=Math.max(12,raceDistance/55))){
+  r.done=true;awardCareer(r);
  }
 }
 function entryName(entry){
@@ -84909,7 +85222,7 @@ function showStandings(r){
   }
  });
  r.returnAt=performance.now()+12000;
- standings.hidden=false;
+ if(r.prize)standings.querySelector("h2").textContent+=" · +"+r.prize+" CR";standings.hidden=false;
 }
 
 function raceTick(h){
