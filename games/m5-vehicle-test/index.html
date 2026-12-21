@@ -84848,7 +84848,7 @@ function buildG80(scene,p,low=false){
    const zc0=zc(.5)
    grid(shell,recess,N,3,(u,v)=>{let q=s(zc(u),sill(u));q[0]-=j*.323*v;return q})
    for(let u of [0,1])grid(shell,recess,3,5,(v,w)=>{let q=s(zc(u),lerp(.14,.34,w));q[0]-=j*v*.33;return q})
-   cyl(shell,recess,j*.654,.336,zc0,.37,.144,44,'x')
+   cyl(shell,recess,j*.654,.358,zc0,.348,.144,44,'x')
   }
   grid(shell,paint,N*2,12,(u,v)=>{const z=lerp(-.91,2.045,u);return b(z,lerp(H(z),roofH(z),v))})
   grid(shell,paint,N,low?8:24,(u,v)=>a(lerp(-.91,2.045,u),v))
@@ -84976,14 +84976,14 @@ function buildG80(scene,p,low=false){
    pivot.name=(rear?'Rear':'Front')+(j<0?' L':' R');spin.name=pivot.name+' rotation'
    wheels.push({pivot,spin,rear})
    const ring=(m,rad,t,x)=>{mesh(spin,new T.TorusGeometry(rad,t,low?4:7,N),m,j*x,0,0).rotation.y=pi/2}
-   const profile=[[-1,r],[-1.02,R-.043],[-.97,R-.017],[-.8,R-.002],[0,R],[.8,R-.002],[.97,R-.017],[1.02,R-.044],[1,r]]
+   const profile=[[-1,r],[-1,R-.043],[-.97,R-.017],[-.8,R-.002],[0,R],[.8,R-.002],[.97,R-.017],[1,R-.044],[1,r]]
    grid(spin,rubber,N,low?8:24,(u,v)=>{
     let h=8*v,i=Math.min(7,Math.floor(h)),c=n=>lerp(profile[i][n],profile[i+1][n],h-i)
     return [j*w*c(0),c(1)*Math.sin(tau*u),c(1)*Math.cos(tau*u)]
    })
-   if(!low)for(let q of [-.54,-.18,.18,.54])ring(recess,R-.001,.003,w*q)
+   if(!low)for(let q of [-.54,-.18,.18,.54])ring(recess,R-.003,.003,w*q)
    if(!low){
-    ring(seam,R-.039,.0018,w*1.02);ring(seam,r+.023,.0018,w*1.017)
+    ring(seam,R-.039,.0018,w*.99);ring(seam,r+.023,.0018,w*.99)
     for(let i=0;i<58;i++){
      let a=tau*i/58
      line(spin,seam,[[j*w*.58,R*Math.cos(a),R*Math.sin(a)],[j*w*.94,(R-.012)*Math.cos(a+.043),(R-.012)*Math.sin(a+.043)]],.0016,false,false,4)
@@ -85030,6 +85030,26 @@ function buildG80(scene,p,low=false){
  hood.rotation.order='YXZ';hood.rotation.x=-1.082
  label(shell,roundel,0,.947,B+.009,.083,.083)
  batch(shell)
+ // Fit the assembled outer skin to the published envelope, including the
+ // grille lips and tailpipes. Do not move the hubs or stretch wheel openings.
+ const nose=-2.33916,tail=2.61465,archEnd=L+.386
+ const along=z=>z+(F-nose)*clamp((-z-archEnd)/(-nose-archEnd))+(B-tail)*clamp((z-archEnd)/(tail-archEnd))
+ shell.traverse(o=>{
+  if(!o.isMesh)return
+  o.updateMatrix()
+  const g=o.geometry.applyMatrix4(o.matrix)
+  o.position.set(0,0,0);o.scale.set(1,1,1);o.quaternion.identity()
+  const pos=g.attributes.position
+  for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
+   const trim=Math.max(0,Math.abs(x)-.82)*(.9627-p.width/2)/(.9627-.82)
+   const flank=Math.min(p.width/2,Math.abs(x)-trim)
+   pos.setXYZ(i,Math.sign(x)*lerp(flank,Math.abs(x),clamp((y-.93)/.067)),
+    y-Math.max(0,y-1)*(1.457-p.roof)/.457,along(z))
+  }
+  pos.needsUpdate=true
+  g.computeBoundingSphere()
+ })
  // Brief cool-start condensation at the four tips, only when the engine starts.
  const mist=low?[]:[-.433,-.304,.304,.433].map(x=>{
   const fog=new T.Sprite(new T.SpriteMaterial({map:mistMap(),color:0xe6edf2,transparent:true,depthWrite:false}))
@@ -85049,7 +85069,7 @@ function buildG80(scene,p,low=false){
    mist.forEach((fog,i)=>{
     const u=(time*2.1+i*.39)%1
     fog.visible=time-start<7&&Math.abs(s.v)<1.6&&!s.burnout
-    fog.position.set(fog.position.x,.218-p.height+.095*u*u,B+.064+.46*u)
+    fog.position.set(fog.position.x,.218-p.height+.095*u*u,B-.011+.46*u)
     fog.scale.setScalar(.12+.28*u);fog.material.opacity=.106*Math.sin(pi*u)*clamp(1-(time-start)/7)
    })
   }else for(const fog of mist)fog.visible=false
