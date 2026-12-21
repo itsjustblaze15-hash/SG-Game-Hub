@@ -83331,102 +83331,308 @@ function triLabels(s){
  el.append(help)
 }
 
+// Model S, refresh. Metres, +Z toward the tail. Shared across both equipment sets.
+// A local high-range reflection map keeps long highlights continuous across panels.
+function plaidReflections(){
+ if(plaidReflections.map)return plaidReflections.map
+ const w=768,h=384,pixels=new Uint16Array(w*h*4)
+ const bands=[[0,.055],[.19,.088],[.34,.061],[.438,.15],[.462,.28],[.481,.12],[.496,.05],[.502,.065],[.512,1.25],[.539,1.78],[.57,1.2],[.66,.63],[.81,.33],[1,.25]]
+ for(let j=0;j<h;j++){
+  const y=j/h,sky=spline(bands,y)
+  for(let i=0;i<w;i++){
+   const a=i*tau/w,r=(j*w+i)*4
+   let v=sky
+   const strip=(pos,thick)=>Math.max(0,1-Math.abs(y-pos)/thick)
+   v+=strip(.568+.031*Math.sin(a*3),.008)*(2+2*Math.cos(a*5))
+   v+=strip(.726+.095*Math.sin(a*2+.34),.012)*Math.max(0,4*Math.sin(4*a-.3))
+   v+=strip(.859+.026*Math.cos(a*3),.02)*Math.max(0,2.8*Math.cos(3*a))
+   v+=strip(.472,.004)*.83
+   if(y>.48&&y<.521+.02*Math.cos(a*13)&&Math.sin(7*a)>.4)v=.035+.072*(i%47<33)
+   const blue=clamp((y-.535)*6)
+   for(let k=0;k<4;k++)pixels[r+k]=T.DataUtils.toHalfFloat(k===3?1:v*(1+(k-1)*blue*.23))
+  }
+ }
+ const map=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.HalfFloatType)
+ map.mapping=T.EquirectangularReflectionMapping;map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true
+ return plaidReflections.map=map
+}
 function buildPlaid(scene,p,rivalLOD=false){
- const M=rsMaterials(scene.environment),root=group(scene),suspended=group(root,0,p.height),body=group(suspended,0,-p.height)
+ const env=plaidReflections(),M=rsMaterials(env)
+ const root=group(scene),suspended=group(root,0,p.height),body=group(suspended,0,-p.height)
  const low=rivalLOD||matchMedia('(pointer:coarse)').matches
- root.name="Model S Plaid";body.name="Liftback";suspended.name="Suspension"
+ root.name='Model S Plaid';body.name='Liftback';suspended.name='Air suspension'
  const {paint,glass,black,seal,dark,alloy,chrome,optic,carbon}=M
- M.caliper.color.setHex(0x303036);alloy.color.setHex(0x33343a);const handles=[]
- const weave=texture(256,256,c=>{
-  c.fillStyle='#aaaab0';c.fillRect(0,0,256,256)
-  for(let i=0;i<64;i++)for(let j=0;j<64;j++){
-   c.fillStyle=(i+j)%4<2?'#eeeeef':'#88888f';c.fillRect(i*4,j*4,3,4)
+ const shadow=mat(0x050507,.02,.85),seam=mat(0x24181c,.18,.44),edge=mat(0x55545a,.73,.23)
+ const gun=mat(0x28292f,.56,.31),smoke=mat(0x200c11,.42,.18),ruby=mat(0x890914,.37,.19)
+ const handles=[],wheels=[],axles=[-1.59,1.37],radii=[.35945,.3552]
+ Object.assign(paint,{metalness:.39,roughness:.29,clearcoat:.69,clearcoatRoughness:.117})
+ glass.color.setHex(0x111721);glass.metalness=.34;glass.roughness=.115
+ M.head.color.setHex(0x959dab);M.drl.color.setHex(0xf0f3ff)
+ for(let m of [optic,glass,black,alloy,chrome,edge,gun,smoke,M.rotor,M.head,carbon]){
+  m.envMap=env;m.envMapIntensity=.94
+ }
+ const weave=texture(64,64,c=>{
+  for(let i=0;i<16;i++)for(let j=0;j<16;j++){
+   c.fillStyle=(i+j)%4<2?'#eeeeef':'#88888f';c.fillRect(i*4,j*4,4,4)
   }
  })
- weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(5,4);weave.anisotropy=4;carbon.map=weave
- const stations=[
-
- [-2.5,.668,.79,.91],[-2.39,.721,.788,.945],[-2.16,.796,.85,.962],[-1.65,.883,.911,.982],[-1.2,.935,.945,.96],
- [-.99,.952,.968,.94,.966,.77,.845],[-.74,.955,.975,.934,1.094,.715,.84],[-.39,.964,.987,.925,1.292,.666,.834],[-.084,.971,1,.928,1.4,.638,.827],[.33,.98,1.015,.936,1.445,.641,.812],[.67,.994,1.036,.941,1.427,.63,.799],[1.08,1.008,1.055,.97,1.364,.61,.776],[1.48,1.027,1.078,.987,1.25,.601,.741],[1.92,1.043,1.082,.972,1.099,.612,.7],[2.085,1.044,1.079,.961,1.052,.62,.692],[2.34,1.064,1.053,.944],[2.52,.989,.996,.885]]
- for(let a of stations)if(a.length===4)a.push(a[1],.6,.765)
- const axles=[-1.59,1.37],radii=[.35945,.3552],min=-2.5,max=2.52
- const w=z=>spline(stations,z,3),bend=(z,t)=>z+.223*Math.pow(t,3)*clamp((-z-1.95)/.55)-.171*Math.pow(t,4)*clamp((z-1.95)/.57)
- const sill=z=>spline(stations,z,2)-.062
- function top(z,x,h=0){
-  const t=Math.abs(x)/w(z),a=spline(stations,z),b=spline(stations,z,2)
-  const q=clamp((t-.78)/.22)
-  return [x,lerp(a,b,t>.79?1:Math.exp(-((t-.79)**2)/.067))-.062*q*q+h,bend(z,t)]
+ weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(100,4);carbon.map=weave
+ const smooth=t=>{t=clamp(t);return t*t*(3-2*t)}
+ const ramp=(a,b,t)=>smooth((t-a)/(b-a))
+ const bell=(v,c,w)=>Math.exp(-(((v-c)/w)**2))
+ const blend=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t))
+ const curve=(pts,n,fn)=>{let c=new T.CatmullRomCurve3(pts.map(a=>V(...a)),false,'catmullrom',.41)
+  return span(n,u=>{const q=c.getPoint(u);return fn(q.x,q.y)})}
+ // Sections give centre height, fender height, outside half-width and shoulder drop.
+ const sections=[
+  [-2.51,.586,.67,.93,.043],[-2.463,.631,.702,.935,.062],[-2.36,.686,.75,.95,.067],
+  [-2.225,.732,.807,.963,.066],[-2.02,.796,.855,.972,.044],[-1.77,.846,.892,.977,.046],
+  [-1.56,.881,.916,.979,.046],[-1.29,.915,.941,.966,.049],[-1.05,.944,.962,.944,.051],
+  [-.74,.956,.977,.935,.052],[-.18,.975,.995,.929,.053],[.26,.997,1.014,.932,.054],
+  [.68,1.022,1.042,.947,.057],[1.04,1.042,1.079,.968,.063],[1.37,1.055,1.111,.983,.071],
+  [1.66,1.071,1.107,.98,.074],[1.95,1.078,1.091,.962,.071],[2.16,1.059,1.041,.948,.079],
+  [2.34,1.051,1.002,.927,.095],[2.407,1.033,.972,.921,.097],[2.468,.956,.932,.918,.092],[2.55,.92,.91,.91,.06]]
+ const width=z=>spline(sections,z,3),shoulder=z=>spline(sections,z,2)-spline(sections,z,4)
+ function deck(z,t,h=0){
+  const a=spline(sections,z),b=spline(sections,z,2),w=width(z),drop=spline(sections,z,4)
+  const hood=ramp(-.92,-1.29,z)*ramp(-2.51,-2.29,z)
+  const ridge=.495+.112*(z+2.45)
+  const sculpture=hood*(.011*bell(t,ridge,.046)-.011*bell(t,ridge+.078,.066))
+  const crown=lerp(a,b,ramp(.045,.864,t))+.006*Math.sin(pi*t)
+  const q=clamp((t-.794)/.206)
+  return [w*t,crown-drop*(.54*q*q+.46*q**4)+sculpture+h,z]
  }
- const lip=z=>Math.max(.145+.048*clamp((z-1.6)/.58),...axles.map((a,i)=>{
-  const d=Math.abs(z-a),r=radii[i]+.031
-  return d<r?radii[i]+Math.sqrt(r*r-d*d):.145
- }))
- function side(z,y,h=0){
-  const t=clamp((sill(z)-y)/.67)
-  return [w(z)+.016*Math.sin(t*5)-.029*t*t-.018*Math.exp(-((y-.337)**2)/.005)*clamp(1-Math.abs(z)),y,bend(z,1)].map((v,i)=>i?v:v+h)
+ // The door skins taper inward below the belt and turn out at the rocker.
+ function flank(z,y,h=0){
+  const belt=shoulder(z),d=belt-y,door=ramp(-1.34,-.83,z)*ramp(1.23,.73,z)
+  const lower=.31+.047*z
+  const contour=.012*Math.sin(clamp(d/.33)*pi)-.033*ramp(.18,.623,d)
+   -.007*door*bell(d,.115,.073)+.003*door*bell(d,.04,.027)+.006*door*bell(d,.181,.058)
+   -.021*door*bell(y,lower,.078)+.01*bell(y,lower-.072,.028)
+   -.013*ramp(.225,.15,y)
+  const flare=Math.max(...axles.map(c=>bell(Math.hypot(z-c,Math.max(0,y-.354)),.4,.052)))
+  return [width(z)+contour+.007*flare*ramp(0,.11,d)+h,y,z]
  }
- const topGrid=(parent,m,z0,z1,x0,x1,h=0,n=20,l=24)=>grid(parent,m,n,l,(u,v)=>{
-  let z=lerp(z0,z1,v),x=lerp(x0(z),x1(z),u);return top(z,x,h)
- })
- topGrid(body,paint,min,max,z=>-w(z),w,0,low?44:80,low?88:164)
- const wheels=[],flaps=[]
- function cab(z,t,j,h=0){
-  const a=spline(stations,z,4),b=spline(stations,z,2),x=spline(stations,z,5),e=spline(stations,z,6)
-  return [j*(lerp(x,e,t)+.012*Math.sin(pi*t)+h),lerp(a-.044,b-.012,t)+.008*Math.sin(pi*t),z]
+ // Perimeter distance, normalized transverse position and longitudinal station.
+ // Lamps and duct lips are evaluated on exactly the same surface as the body.
+ const nose=[[0,0,-2.478],[.25,.267,-2.472],[.45,.473,-2.455],[.65,.663,-2.412],
+  [.79,.791,-2.362],[.91,.892,-2.297],[1.01,.959,-2.211],[1.1,.99,-2.124],[1.174,.9998,-2.05],[1.2,1,-2.024]]
+ const tail=[[0,0,2.465],[.29,.316,2.458],[.52,.553,2.443],[.71,.755,2.407],
+  [.88,.888,2.339],[1,.956,2.222],[1.12,.991,2.08],[1.222,.9997,1.978],[1.25,1,1.95]]
+ const rim=(tab,s)=>deck(spline(tab,s,2),spline(tab,s))
+ const frontProfile=[[.105,.011],[.161,-.006],[.196,-.018],[.312,-.009],[.347,.003],[.372,.018],[.421,.023],[.462,.008],[.51,.003],[.578,.002],[.627,-.012],[.8,-.05]]
+ const rearProfile=[[.132,-.043],[.215,-.023],[.344,.017],[.406,.032],[.468,.038],[.514,.03],[.553,.002],[.67,-.019],[.757,-.014],[.84,-.007],[.904,.002],[.956,.012],[1,.002]]
+ function panel(tab,s,y,h=0){
+  const rear=tab===tail,sign=rear?1:-1,top=rim(tab,s),z=top[2],d=top[1]-y
+  const corner=ramp(.68,1.19,s),end=ramp(.76,tab.at(-1)[0],s)
+  const theta=pi/2*corner
+  let offset=spline(rear?rearProfile:frontProfile,y)
+  if(rear){
+   offset-=.061*ramp(.506,.389,s+.52*(.69-y))*ramp(.511,.59,y)*ramp(.796,.741,y)
+   offset-=.004*ramp(.63,.947,s)*bell(y,.559,.053)
+   offset+=.006*bell(y,.389,.016)*ramp(.99,.66,s)
+  }else{
+   offset-=.04*ramp(.56,.68,s+.75*(.31-y))*ramp(1.045,.95,s)*ramp(.423,.336,y)
+   offset-=.036*ramp(.62,.479,s+.91*(y-.255))*ramp(.365,.299,y)
+   offset+=.009*bell(y,.356+.055*ramp(.56,.9,s),.023)
+  }
+  offset*=ramp(0,.094,d)
+  const lip=.019*(1-Math.exp(-Math.max(0,d)*43))*ramp(.98,.5,s)
+  const round=ramp(.6,.97,s)*(1-end)
+  offset-=round*(rear?.068*ramp(.43,.194,y)+.022*ramp(.732,.941,y)*ramp(0,.082,d):.03*ramp(.411,.169,y))
+  offset=lerp(offset+lip,flank(z,y)[0]-width(z),end)+h
+  const raise=rear?.039*ramp(.495,.71,y)*ramp(0,.081,d)*(1-end):0
+  return [top[0]+Math.sin(theta)*offset,y+raise,z+sign*Math.cos(theta)*offset]
  }
- const end=(rear,x,y,h=0)=>[x,y,bend(rear?max:min,Math.abs(x)/(rear?.885:.91))+(rear?1:-1)*(h-.039*((y-(rear?.59:.392))/.29)**2)]
- for(let rear of [false,true]){
-  let z=rear?max:min
-  grid(body,paint,56,14,(u,v)=>{
-   let x=(2*u-1)*w(z),a=top(z,x),y=lerp(lip(z),a[1],v)
-   const edge=side(z,y),v5=v**5
-   return [(u*2-1)*edge[0],y,lerp(end(rear,x,y)[2],a[2],v5)]
+ function bottom(tab,s){
+  return tab===nose?.145+.016*ramp(.59,.39,s):.19+.028*bell(s,.81,.21)
+ }
+ for(const tab of [nose,tail]){
+  const last=tab.at(-1)[0],rear=tab===tail
+  grid(body,paint,low?44:76,low?110:194,(u,v)=>{
+   const signed=(v*2-1)*last*(rear?-1:1),s=Math.abs(signed)
+   const q=panel(tab,s,lerp(bottom(tab,s),rim(tab,s)[1],u))
+   q[0]*=Math.sign(signed);return q
   })
  }
- function patch(parent,m,bounds,fn,n=14,l=12){
-  return grid(parent,m,n,l,(u,v)=>{let z=lerp(bounds[0][0],bounds.at(-1)[0],v);return fn(z,lerp(spline(bounds,z),spline(bounds,z,2),u))})
+ // Bonnet and trunk loft from the end curves to full-width transverse sections.
+ const topCount=low?54:100
+ for(const tab of [nose,tail]){
+  const rear=tab===tail
+  grid(body,paint,low?42:88,topCount*2,(u,v)=>{
+   const s=Math.abs(v*2-1)*tab.at(-1)[0]
+   const z=lerp(spline(tab,s,2),rear?1.82:-1.68,rear?1-u:u)
+   const q=deck(z,spline(tab,s));q[0]*=Math.sign(v-.5)
+   return q
+  })
  }
-
- const windows=[[-.873,.94,.951],[-.65,.46,.952],[-.36,.237,.956],[-.03,.129,.955],[.33,.1,.941],[.72,.119,.921],[1.16,.188,.869],[1.48,.296,.797],[1.702,.502,.534]]
- const roof=(z,t,h=0)=>[t*spline(stations,z,5),spline(stations,z,4)-.044*t**4+h,z]
- for(let [start,stop,m] of [[-.99,-.084,glass],[-.084,1.08,glass],[1.08,2.085,glass]]){
-  grid(body,m,32,28,(u,v)=>roof(lerp(start,stop,v),2*u-1))
-  for(let z of [start,stop])line(body,black,span(24,t=>roof(z,2*t-1,.002)),.007)
+ grid(body,paint,low?84:164,topCount*2,(u,v)=>{
+  const z=lerp(-1.68,1.82,u),q=deck(z,Math.abs(2*v-1));q[0]*=Math.sign(v-.5);return q
+ })
+ const belt=[[-1.18,.93,.769],[-.928,.951,.849],[-.71,.965,.86],[-.15,.98,.864],[.42,1.016,.86],[.84,1.05,.854],[1.26,1.106,.84],[1.57,1.163,.792],[1.78,1.144,.753],[2.05,1.069,.692]]
+ const dome=[[-1.18,.936,.724],[-1.07,.96,.733],[-.89,1.041,.729],[-.604,1.202,.694],[-.309,1.344,.65],[-.083,1.411,.626],[.2,1.44,.622],[.447,1.445,.622],[.718,1.43,.62],[1.052,1.39,.617],[1.375,1.316,.619],[1.73,1.194,.634],[2.05,1.076,.654]]
+ // Meet the bonnet and hatch along curved, watertight glass sills.
+ function canopy(z,t,h=0){
+  const x=t*spline(dome,z,2)
+  const station=z+.211*t*t*ramp(.04,-1.18,z)-.136*t*t*ramp(1,2.05,z)
+  const base=deck(station,Math.abs(x)/width(station))[1]+.002
+  const y=spline(dome,z)-.053*t*t-.013*t**6
+  const f=clamp((z+1.18)/.65),b=clamp((2.05-z)/.63)
+  const slope=base+Math.min(.23*(z+1.18),.29*(2.05-z))
+  return [x,lerp(slope,y,smooth(f*b))+h,station]
  }
- for(let j of [-1,1]){
+ function pillar(z,t,h=0){
+  let q=blend(canopy(z,1),[spline(belt,z,2),spline(belt,z),z],t)
+  q[0]+=.019*Math.sin(pi*t)+h
+  return q
+ }
+ const roofMat=mat(0x10151b,.49,.125,{envMap:env,envMapIntensity:1.09})
+ for(let [a,b,m] of [[-1.18,-.188,glass],[-.188,1.228,roofMat],[1.228,2.05,glass]]){
+  grid(body,m,36,52,(u,v)=>canopy(lerp(a,b,u),v*2-1))
+  for(let z of [a,b])line(body,black,span(44,t=>canopy(z,t*2-1,.001)),.006)
+ }
+ const sideWindows=[[-.942,.968,.976],[-.819,.649,.967],[-.606,.384,.963],[-.426,.227,.957],[-.232,.141,.952],[.066,.112,.947],[.409,.108,.936],[.775,.117,.913],[1.079,.159,.877],[1.25,.232,.845],[1.421,.382,.79],[1.512,.499,.696],[1.536,.584,.604]]
+ for(const j of [-1,1]){
   const half=group(body);half.scale.x=j
-  grid(half,paint,low?220:440,18,(u,v)=>{
-   let z=lerp(min,max,u),y=lerp(lip(z),sill(z),v)
-   let a=side(z,y);a[2]=lerp(a[2],end(z>0,w(z),y)[2],clamp((Math.abs(z)-2.08)/((z>0?max:-min)-2.08))*(1-v**5));return a
-  })
-  grid(half,paint,96,14,(u,v)=>cab(lerp(-.99,2.085,u),v,1))
-  patch(half,glass,windows,(z,t)=>cab(z,t,1,.005),12,60)
-  for(let k of [1,2])line(half,black,span(54,t=>{let z=lerp(-.873,1.702,t);return cab(z,spline(windows,z,k),1,.007)}),.009)
-
-  for(let z of [.21,1.13])grid(half,black,4,16,(u,v)=>cab(z+.085*(1-v)+(.21===z?.108:.042)*(u-.5),lerp(spline(windows,z),spline(windows,z,2),v),1,.012))
-  for(let z of [-.91,.235,1.39]){
-   line(half,dark,span(42,t=>side(z-(z>1?.515*t:.025*Math.sin(t*pi)),lerp(sill(z),.239,t),.002)),.0019)
-  }
-  for(let z of [0,1.087]){
-   let [x,y]=side(z,z?.934:.881,.004)
-   const h=box(suspended,black,x*j,y-p.height,z,.017,.032,.216)
-   handles.push([h,x,j])
-  }
-  line(half,paint,span(30,t=>side(lerp(-1.18,.963,t),.19,.001)),.03)
-  line(half,black,[[.806,.944,-.745],[.945,1,-.713]],.033)
-  oval(half,black,.969,1.019,-.719,.115,.064,.093)
-  oval(half,paint,.969,1.044,-.726,.115,.057,.092)
-  oval(half,alloy,.969,1.025,-.642,.092,.042,.012)
-  poly(half,optic,[[-1.29,.793],[-1.073,.769],[-1.146,.714]],(z,y)=>side(z,y,.009))
-  line(half,dark,span(32,t=>top(-2.41+t*1.39,.47+t*.31,.004)),.0018)
+  // Vertical edges of each cutout and a semicircle share the exact arch vertices.
+  const spans=[]
+  let prev=-2.024
   for(let i=0;i<2;i++){
-   let z=axles[i],r=radii[i],R=r+.031
-   const arch=t=>[z+R*Math.cos(t*pi),r+R*Math.sin(t*pi)]
-   grid(half,seal,56,1,(u,v)=>side(...arch(u),-.22*v))
-   grid(half,paint,64,3,(u,v)=>{let [a,b]=arch(u);return side(a,b+v*.027,.008*(1-v))})
+   const z=axles[i],r=radii[i],R=r+.032
+   spans.push([prev,z-R], [z-R,z+R,i]);prev=z+R
+   const arch=t=>[z-R*Math.cos(pi*t),r+R*Math.sin(pi*t)]
+   grid(half,seal,low?48:84,1,(u,v)=>flank(...arch(u),-.313*v-.002))
+   grid(half,paint,4,low?48:84,(u,v)=>{
+    const a=v*pi
+    return flank(z-(R+.023*u)*Math.cos(a),r+(R+.023*u)*Math.sin(a),.001+.007*(1-u)**2)
+   })
    for(let sign of [-1,1]){
-    grid(half,seal,10,1,(u,v)=>side(z+sign*R,lerp(.145,r,u),-.22*v))
+    grid(half,seal,10,1,(u,v)=>flank(z+sign*R,lerp(.15,r,u),-.31*v))
    }
+   cyl(half,shadow,.641,r,z,R,.024,48,'x')
+  }
+  spans.push([prev,1.95])
+  for(let [a,b,i] of spans){
+   const round=i!==undefined
+   grid(half,paint,low?26:48,round?(low?48:84):Math.ceil((b-a)*(low?34:63)),(u,v)=>{
+    const z=lerp(a,b,round?.5-.5*Math.cos(pi*v):v)
+    const base=round?radii[i]+(radii[i]+.032)*Math.sin(v*pi):.145+.045*ramp(1.77,1.95,z)
+    return flank(z,lerp(base,shoulder(z),u))
+   })
+  }
+  grid(half,paint,16,108,(u,v)=>pillar(lerp(-1.18,2.05,v),1-u))
+  grid(half,paint,10,108,(u,v)=>{
+   const z=lerp(-1.18,2.05,v),q=pillar(z,1),x=q[0]+.047
+   return blend(q,deck(z,x/width(z),-.011),u)
+  })
+  const win=(z,u,h=.006)=>pillar(z,lerp(spline(sideWindows,z),spline(sideWindows,z,2),u),h)
+  grid(half,glass,19,92,(u,v)=>win(lerp(-.942,1.536,v),u))
+  for(let i of [0,1])line(half,black,span(84,t=>win(lerp(-.942,1.536,t),i,.009)),.011)
+  line(half,black,span(84,t=>canopy(lerp(-1.13,2,t),1,.003)),.008)
+  for(let [z,b,d] of [[.232,.115,.108],[1.111,.044,.081]]){
+   grid(half,black,6,16,(u,v)=>win(z+d*(1-v)+b*(u-.5),v,.011))
+   line(half,gun,span(14,t=>win(z+d*(1-t)-b*.47,t,.014)),.002)
+  }
+  // Mirrors, camera repeaters and tapered flush door pulls.
+  line(half,black,[[.813,.955,-.799],[.888,.97,-.773],[.964,1.004,-.766]],.032,false,true)
+  const pod=(u,v,h=0)=>{
+   const soft=x=>Math.sign(x)*Math.abs(x)**.62
+   const r=soft(Math.cos((v-.5)*pi)),x=r*soft(Math.sin(tau*u))
+   return [.977+.114*x,1.028+(.067+h)*soft(Math.sin((v-.5)*pi))+.008*x,-.761+.081*r*soft(Math.cos(tau*u))+.023*x]
+  }
+  for(let [a,b,m] of [[0,.427,black],[.427,1,paint]])grid(half,m,32,10,(u,v)=>pod(u,lerp(a,b,v)))
+  line(half,seal,span(36,u=>pod(u,.427)),.0035)
+  for(let [m,r] of [[black,1],[chrome,.884]])grid(half,m,28,5,(u,v)=>{
+   const x=Math.sin(tau*u)*v*r,y=Math.cos(tau*u)*v*r
+   return [.978+.105*x,1.025+.056*y+.008*x,-.679+.024*x+(m===chrome?.003:0)-.009*v*v]
+  })
+  poly(half,black,[[-1.292,.814],[-1.084,.789],[-1.118,.734],[-1.161,.731]],(z,y)=>flank(z,y,.007))
+  oval(half,gun,...flank(-1.151,.772,.01),.017,.027,.048)
+  for(let [z,y] of [[.035,.89],[1.083,.962]]){
+   const pull=group(suspended);handles.push([pull,0,j])
+   const a=group(pull,0,-p.height);a.scale.x=j
+   const shape=[[-.119,.012],[-.103,-.014],[.078,-.015],[.114,.008],[.11,.016],[-.081,.017]]
+   poly(a,gun,shape,(dz,dy)=>flank(z+dz,y+dy+.067*dz,.006))
+   line(a,black,shape.map(([dz,dy])=>flank(z+dz,y+dy+.067*dz,.006)),.003,true)
+  }
+  for(const seamPath of [
+   [[-.932,shoulder(-.932)],[-.954,.818],[-.938,.562],[-.934,.272],[-.91,.231],[-.84,.229],[.18,.228],[.684,.229],[.765,.241],[.799,.27],[.944,.467],[1.126,.734],[1.307,.991],[1.295,shoulder(1.295)]],
+   [[.229,shoulder(.229)],[.227,.833],[.216,.65],[.222,.36],[.224,.229]]
+  ])line(half,seam,curve(seamPath,76,(z,y)=>flank(z,y,.002)),.0018)
+  for(const z of [-.932,.229,1.295]){
+   line(half,seam,span(24,t=>deck(z,lerp(1,spline(belt,z,2)/width(z),t),.001)),.0018)
+  }
+  grid(half,paint,10,38,(u,v)=>flank(lerp(-1.19,.976,v),.146+.075*u,.001+.013*Math.sin(u*pi)))
+  line(half,black,span(36,t=>flank(lerp(-1.19,.976,t),.146,.004)),.009)
+  line(half,seam,span(64,t=>deck(lerp(-2.433,-.98,t),.581+.165*t,.0015)),.0019)
+
+
+  const sheet=(tab,m,rows,h=.005,n=42)=>{
+   grid(half,m,n,low?6:12,(u,v)=>{
+    const s=lerp(rows[0][0],rows.at(-1)[0],u)
+    return panel(tab,s,lerp(spline(rows,s),spline(rows,s,2),v),h)
+   })
+  }
+  const bead=(tab,m,pts,r=.005,h=.01,n=42)=>line(half,m,curve(pts,n,(s,y)=>panel(tab,s,y,h)),r)
+  const signal=M[j<0?'left':'right']
+  // Smoked housings, concave reflector cups and a single continuous running light.
+  sheet(nose,optic,[[.457,.589,.592],[.513,.58,.632],[.645,.572,.691],[.794,.588,.731],[.896,.616,.739],[.982,.64,.738],[1.089,.685,.733],[1.178,.731,.732]],.005,54)
+  bead(nose,seal,[[.46,.59],[.63,.573],[.801,.59],[.978,.64],[1.089,.685],[1.17,.729]],.004)
+  bead(nose,chrome,[[.482,.594],[.62,.587],[.795,.603],[.858,.631]],.003)
+  bead(nose,M.drl,[[.497,.603],[.564,.64],[.681,.688],[.79,.714],[.866,.722],[.888,.711],[.883,.65],[.852,.624],[.802,.613]],.009,.013,66)
+  bead(nose,signal,[[.807,.603],[.897,.631],[.964,.725]],.007,.013)
+  bead(nose,gun,[[.957,.711],[1.046,.722],[1.136,.727]],.004,.011)
+  for(let k=0;k<4;k++){
+   const s=.575+k*.07,y=.614+.021*(k/3)**2
+   sheet(nose,gun,[[s-.033,y-.017,y+.014],[s,y-.022,y+.024],[s+.033,y-.013,y+.02]],.011,8)
+   sheet(nose,M.head,[[s-.024,y-.013,y+.013],[s,y-.014,y+.016],[s+.022,y-.012,y+.014]],.015,6)
+   bead(nose,chrome,[[s-.022,y-.012],[s+.02,y-.012]],.002,.018,4)
+  }
+  sheet(nose,black,[[0,.54,.602],[.043,.563,.602],[.124,.565,.601],[.289,.568,.598],[.397,.57,.59],[.452,.581,.582]],.006)
+  sheet(nose,gun,[[0,.501,.595],[.017,.52,.594],[.048,.553,.594],[.092,.567,.588],[.104,.58,.584]],.009)
+  bead(nose,edge,[[0,.599],[.131,.598],[.291,.595],[.431,.584]],.002)
+  sheet(nose,seal,[[0,.16,.333],[.42,.161,.332],[.516,.16,.324],[.555,.161,.288],[.641,.164,.187],[.658,.164,.165]],.005,56)
+  for(let i=0;i<5;i++){
+   const y=.186+.028*i
+   bead(nose,black,[[0,y],[.31,y],[.609-i*.026,y+.002]],.007,.012,26)
+  }
+  bead(nose,black,[[.501,.326],[.534,.301],[.613,.192],[.647,.17]],.01,.012)
+  sheet(nose,black,[[.575,.346,.347],[.688,.328,.363],[.827,.212,.404],[.944,.207,.431],[1.014,.213,.427],[1.052,.241,.25]],.006)
+  sheet(nose,shadow,[[.672,.322,.323],[.822,.22,.348],[.942,.218,.35],[1.009,.228,.356],[1.021,.232,.234]],.011)
+  bead(nose,edge,[[.682,.343],[.866,.375],[1.008,.382]],.004,.014)
+  bead(nose,M.head,[[.923,.397],[.956,.4],[.987,.399]],.01,.016,12)
+  grid(half,carbon,64,5,(u,v)=>{
+   const s=u*1.2
+   return panel(nose,s,bottom(nose,s)-.017+.021*v,.004+.014*Math.sin(v*pi))
+  })
+  // Rear light bar, red wraparound guides, turn and reverse lamps.
+  sheet(tail,black,[[0,.739,.783],[.355,.738,.78],[.585,.742,.773]])
+  sheet(tail,smoke,[[.445,.699,.701],[.487,.696,.793],[.535,.695,.82],[.812,.698,.852],[.907,.704,.853],[1.044,.71,.838],[1.135,.719,.804],[1.19,.739,.766],[1.197,.748,.749]],.006,64)
+  sheet(tail,optic,[[.483,.723,.724],[.52,.72,.78],[.793,.723,.819],[.918,.726,.81],[1.041,.725,.811],[1.154,.738,.775],[1.186,.748,.749]],.009)
+  const guide=[[.504,.794],[.623,.814],[.817,.836],[.887,.817],[.91,.759],[.894,.724],[.753,.715],[.474,.713]]
+  bead(tail,ruby,guide,.016,.012,66)
+  bead(tail,M.brake,guide,.008,.022,66)
+  bead(tail,gun,[[.936,.734],[1.051,.743],[1.16,.751]],.004,.013)
+  bead(tail,signal,[[.935,.797],[1.035,.786],[1.111,.759]],.009,.014)
+  bead(tail,M.reverse,[[.506,.749],[.596,.751],[.638,.76]],.009,.014)
+  bead(tail,seam,[[0,.519],[.376,.519],[.598,.527],[.676,.551],[.713,.717],[.724,.844],[.749,.946]],.0019,.004,86)
+  box(half,gun,.085,.665,2.415,.17,.192,.026)
+  box(half,black,.083,.665,2.429,.166,.185,.004)
+  sheet(tail,black,[[0,.826,.895],[.01,.847,.893],[.025,.877,.887],[.043,.873,.886],[.051,.887,.89]],.007,20)
+  bead(tail,gun,[[0,.9],[.026,.897],[.05,.893]],.004)
+  grid(half,carbon,44,6,(u,v)=>deck(2.316+.08*v-.054*u*u,.693*u,.003+(.008+.011*v)*ramp(1,.825,u)))
+  line(half,black,span(36,t=>deck(2.396-.054*t*t,.693*t,.005+.014*ramp(1,.825,t))),.009)
+  sheet(tail,black,[[0,.166,.36],[.553,.169,.358],[.716,.173,.339],[.81,.202,.277],[.858,.219,.22]],.006,60)
+  sheet(tail,seal,[[0,.175,.32],[.388,.179,.311],[.464,.174,.298],[.534,.182,.183]],.013)
+  bead(tail,gun,[[0,.328],[.37,.323],[.468,.309],[.536,.18]],.008,.019)
+  bead(tail,M.reflector,[[.59,.329],[.72,.317],[.763,.286]],.006,.014)
+  grid(half,black,40,6,(u,v)=>{
+   const s=u*.84,q=panel(tail,s,.175+.035*ramp(.72,.84,s))
+   return [q[0],q[1]-.025*Math.sin(pi*v),q[2]-.32*v]
+  })
+  for(let s of [.36,.514])box(half,black,s,.168,2.28,.018,.045,.223)
+  for(let i=0;i<2;i++){
+   let z=axles[i],r=radii[i]
    let pivot=group(root,j*p.track[i]/2,r,z),spin=group(pivot),fixed=group(pivot)
    pivot.name=(i?"Rear":"Front")+(j>0?" right":" left");spin.name="Arachnid";fixed.name="Caliper"
    wheels.push({pivot,spin,fixed,rear:!!i,sign:j})
@@ -83446,71 +83652,44 @@ function buildPlaid(scene,p,rivalLOD=false){
    if(!kit)box(fixed,M.caliper,j*(face-.038),0,.169,.061,.215,.068)
    if(!kit)oval(fixed,M.caliper,j*(face-.034),0,.172,.034,.131,.039)
 
-   for(let n=0;n<10;n++){
-    const a=tau*n/10
-    grid(spokes,alloy,5,12,(u,v)=>{
-     let r=.042+v*(rim-.042),b=a+(kit?.042:.24)*v*v+(u-.5)*(kit?.31-.22*v:.5-.35*v)
-     return [face-.021+.024*v+.006*Math.sin(pi*u),r*Math.cos(b),r*Math.sin(b)]
-    })
-    if(n%2===0)cyl(spokes,seal,face+.008,.046*Math.cos(a),.046*Math.sin(a),.009,.013,8,'x')
+
+   ring(face-.001,r-.034,.0018,seal)
+   ring(face+.002,rim-.017,.003,gun)
+   for(let n=0;n<5;n++){
+    const a=tau*n/5+.28
+    for(let dir of [-1,1]){
+     // Forged spokes with a raised shoulder and bevelled return.
+     const path=kit?[[0,.12,.014,-.006],[.25,.207,.012,.006],[1,.252,.012,.005]]:
+      [[0,.16,.019,-.005],[.17,.23,.023,.008],[.45,.337,.022,.011],[.88,.406,.021,.004],[1,.426,.026,.003]]
+     grid(spokes,alloy,6,low?6:12,(u,v)=>{
+      const b=a+dir*spline(path,v),r=.052+v*(rim-.053)
+      const side=2*u-1,w=side*spline(path,v,2)
+      const x=face+spline(path,v,3)-.003*side*dir-.004*side**2-.017*side**10
+      return [x,r*Math.cos(b)-w*Math.sin(b),r*Math.sin(b)+w*Math.cos(b)]
+     })
+    }
+    cyl(spokes,gun,face+.006,.045*Math.cos(a),.045*Math.sin(a),.01,.014,8,'x')
+    cyl(spokes,seal,face+.014,.045*Math.cos(a),.045*Math.sin(a),.006,.002,6,'x')
    }
-   cyl(spokes,dark,face-.024,0,0,.063,.058,32,'x');cyl(spokes,alloy,face+.007,0,0,.041,.012,12,'x');cyl(spokes,black,face+.015,0,0,.031,.009,32,'x')
+   cyl(spokes,alloy,face-.024,0,0,.066,.058,32,'x')
+   cyl(spokes,gun,face+.007,0,0,.035,.012,24,'x')
+   cyl(spokes,black,face+.015,0,0,.031,.009,32,'x')
+   poly(spokes,edge,[[-.019,.012],[0,.015],[.019,.012],[.016,.006],[.006,.007],[0,-.017],[-.006,.007],[-.016,.006]],(z,y)=>[face+.021,y,z])
    batch(spokes)
    }
    batch(fixed)
   }
-
-  // Wrap the outer lamp lenses onto the quarter panels.
-  patch(half,optic,[[-2.49,.626,.711],[-2.38,.648,.746],[-2.19,.717,.758],[-2.126,.753,.754]],(z,y)=>side(z,y,.009))
-  line(half,M.drl,span(16,t=>side(-2.49+.31*t,.7+.051*t,.017)),.006)
-  line(half,M[j<0?'left':'right'],[side(-2.38,.661,.014),side(-2.22,.713,.014)],.005)
-  patch(half,optic,[[2.12,.811,.812],[2.28,.748,.864],[2.44,.728,.842],[2.52,.738,.807]],(z,y)=>side(z,y,.008))
-  line(half,M.brake,span(22,t=>side(2.2+.303*t,.834-.024*t,.014)),.009)
-  grid(half,optic,8,10,(u,v)=>{
-   const a=end(false,.803+.034*v,.626+.093*v,.02),b=side(-2.47,.634+.079*v,.007)
-   return a.map((q,i)=>lerp(q,b[i],u))
-  })
-  grid(half,optic,8,10,(u,v)=>{
-   const a=end(true,.821,.743+.064*v,.02),b=side(2.49,.74+.074*v,.008)
-   return a.map((q,i)=>lerp(q,b[i],u))
-  })
-  const signal=M[j<0?'left':'right']
-  for(let rear of [false,true]){
-   const face=(x,y,h=.012)=>end(rear,x,y,h+(rear?0:.033*clamp((y-.59)/.17)))
-   function sheet(m,rows,h=.012){
-    patch(half,m,rows,(x,y)=>face(x,y,h),6,40)
-   }
-   const strip=(m,points,r)=>line(half,m,points.map(([x,y])=>face(x,y,.029)),r,false,true)
-   if(!rear){
-    sheet(optic,[[.455,.606,.611],[.55,.58,.675],[.74,.591,.734],[.831,.62,.749],[.859,.72,.724]])
-    strip(M.drl,[[.475,.607],[.575,.669],[.738,.719],[.815,.73],[.799,.632],[.724,.61]],.009)
-    strip(signal,[[.823,.728],[.804,.625],[.737,.603]],.006)
-    for(let n=0;n<4;n++)oval(half,M.head,...face(.558+n*.058,.616+n*.008,.024),.024,.014,.01)
-    sheet(black,[[0,.573,.613],[.29,.578,.612],[.446,.588,.591]])
-    sheet(seal,[[0,.164,.341],[.46,.164,.343],[.603,.166,.169]])
-    for(let n=0;n<5;n++)strip(black,[[0,.192+n*.029],[.35,.192+n*.029],[.54-n*.019,.192+n*.029]],.006)
-    sheet(black,[[.563,.355,.36],[.756,.242,.422],[.862,.24,.438],[.885,.25,.399]])
-    strip(M.head,[[.796,.409],[.837,.417]],.01)
-    strip(carbon,[[0,.153],[.52,.154],[.68,.136],[.874,.16]],.016)
-   }else{
-    sheet(optic,[[.437,.712,.718],[.499,.71,.833],[.721,.721,.857],[.836,.728,.814],[.872,.756,.762]])
-    strip(M.brake,[[.474,.726],[.783,.74],[.757,.813],[.651,.831],[.507,.814]],.012)
-    strip(signal,[[.578,.778],[.729,.788]],.008)
-    strip(M.reverse,[[.5,.766],[.555,.771]],.009)
-    strip(black,[[0,.776],[.282,.78],[.491,.772]],.021)
-    sheet(seal,[[0,.194,.382],[.655,.194,.376],[.82,.195,.202]])
-    strip(carbon,[[0,.365],[.662,.36],[.801,.218]],.014)
-    line(half,carbon,span(36,t=>top(2.371,.763*t,.011)),.017)
-    for(let x of [.421,.681])box(half,black,x,.241,2.391,.02,.101,.157)
-   }
-   const z=rear?2.52:-2.5,y=rear?.902:.604
-   poly(half,black,[[0,y-.07],[.014,y-.015],[.055,y],[0,y+.004]],(x,y)=>face(x,y,.025))
-   strip(black,[[0,y+.012],[.056,y+.006]],.005)
-  }
  }
- box(body,black,0,.663,2.523,.333,.17,.012)
- box(body,M.stop,0,1.073,1.991,.394,.013,.032)
- for(let i=0;i<9;i++)box(body,i%2?chrome:dark,.45+.014*i,.601,2.52-.003*i,.012,.047,.007).rotation.z=(4-i)*.17
+ line(body,M.stop,span(36,t=>canopy(1.266,t-.5,.002)),.005)
+ const badge=texture(256,96,(c,w,h)=>{
+  c.fillStyle='#101114';c.fillRect(0,0,w,h)
+  for(let i=-6;i<=6;i++){
+   c.strokeStyle=i===0?'#ae1c2a':'#c7c8cb';c.lineWidth=4
+   c.beginPath();c.moveTo(w*.5+13*i,0);c.lineTo(w*.5+8*i,h*.5);c.lineTo(w*.5+13*i,h);c.stroke()
+   c.beginPath();c.moveTo(0,h*.5+i*13);c.lineTo(w*.5,h*.5+i*4);c.lineTo(w,h*.5+i*13);c.stroke()
+  }
+ })
+ label(body,badge,...panel(tail,.55,.602,.009),.139,.051,.1,true)
  box(body,seal,0,.173,0,1.43,.057,3.98)
  batch(body);body.traverse(a=>a.receiveShadow=false)
  const beams=[-1,1].map(sign=>{
@@ -83527,19 +83706,19 @@ function buildPlaid(scene,p,rivalLOD=false){
  for(let w of wheels)shade(w.pivot.position.x,w.pivot.position.z,.68,1.16,.9)
  return {root,suspended,wheels,M,setPaint:c=>M.paint.color.set(c),update(s,k,time){
   const studioView=typeof compare!=='undefined'&&compare
-  M.carbon.envMap=M.paint.envMap=M.glass.envMap=studioView?rsMaterials.studio:scene.environment
-  M.carbon.envMapIntensity=studioView?.79:.59;M.carbon.roughness=.242;M.paint.envMapIntensity=studioView?1.42:.54
+  M.carbon.envMap=M.paint.envMap=M.glass.envMap=env
+  M.carbon.envMapIntensity=studioView?.79:.59;M.carbon.roughness=.242;M.paint.envMapIntensity=studioView?1.06:.69
   const brightness=M.paint.color.r*.3+M.paint.color.g*.58+M.paint.color.b*.12
   M.red.emissive.setHex(0x290204);M.paint.emissive.copy(M.paint.color)
   M.paint.emissiveIntensity=studioView?.134*(1-.5*brightness):.018
   M.carbon.emissive.setScalar(studioView?.018:.009)
   M.glass.emissive.setScalar(studioView?.054:.012)
-  M.glass.envMapIntensity=studioView?1:.49
+  M.glass.envMapIntensity=studioView?1:.85
   root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw;suspended.position.y=p.height+(studioView||selection?0:s.lift);suspended.rotation.set(s.pitch-.015*s.stance,0,s.roll)
   for(let [h,x,j] of handles)h.position.x=j*(x+(!s.v&&selection?.029:0))
   M.caliper.color.setHex(s.extended?0xb5121b:0x303036)
-  M.rotor.color.setHex(s.extended?0x868689:0x444446)
-  alloy.color.setHex(s.extended?0x7b7979:0x343437)
+  M.rotor.color.setHex(s.extended?0x868689:0x39393b)
+  alloy.color.setHex(s.extended?0x7b7979:0x38393f)
   for(let w of wheels){w.kits[0].visible=!s.extended;w.kits[1].visible=s.extended;w.pivot.position.y=s.extended?(w.rear?.3455:.35375):radii[+w.rear];w.spin.rotation.x=-s.rotation[+w.rear];w.pivot.rotation.y=w.rear?0:-s.steer}
   M.brake.emissiveIntensity=s.regen>34||s.brake>.08||s.hold||k.space?4.3:k.lights?1.45:.22
   M.stop.emissiveIntensity=M.brake.emissiveIntensity>4?4:0
