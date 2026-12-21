@@ -84762,14 +84762,15 @@ function buildG80(scene,p,low=false){
  root.name='G80 Competition xDrive';suspended.name='Sprung body';shell.name='Exterior'
  const envMap=plaidReflections()
  const finish=(name,c,m=.25,r=.29,extra={})=>mat(c,m,r,{name,envMap,envMapIntensity:1,...extra})
- const paint=new T.MeshPhysicalMaterial({name:'Isle of Man Green',color:0x07664d,roughness:.235,metalness:.49,clearcoat:1,clearcoatRoughness:.13,envMap,envMapIntensity:1.05,side:T.DoubleSide})
+ const paint=new T.MeshPhysicalMaterial({name:'Isle of Man Green',color:0x07664d,roughness:.246,metalness:.545,clearcoat:1,clearcoatRoughness:.13,envMap,envMapIntensity:1.05,side:T.DoubleSide})
  const twill=texture(64,64,c=>{for(let x=0;x<16;x++)for(let y=0;y<16;y++){
   c.fillStyle=['#222328','#28292e','#121318','#18191d'][(x+y)%4];c.fillRect(x*4,y*4,4,4)
  }})
  twill.wrapS=twill.wrapT=T.RepeatWrapping;twill.repeat.set(12,12)
- const carbon=finish('2x2 weave',0xdddddd,.36,.31,{map:twill}),glass=finish('Smoked glass',0x1f2b30,.39,.135),jet=finish('Shadowline',0x0d0d10,.42,.19),recess=mat(0x070709,0,.85,{name:'Duct'}),trim=finish('Graphite',0x25262b,.48,.29),seam=mat(0x111315,.1,.54,{name:'Seal'}),silver=finish('Machined metal',0xadafb4,.77,.21),steel=finish('Drilled compound disc',0x949397,.53,.48),blue=finish('M blue',0x0452a4,.36,.23),rubber=mat(0x151517,0,.84,{name:'Sidewall'}),alloy=finish('Forged spoke',0x393a40,.69,.24),cut=finish('Polished bevel',0x85868c,.71,.24)
+ const carbon=finish('2x2 weave',0xdddddd,.36,.31,{map:twill}),glass=finish('Smoked glass',0x1f2b30,.39,.135),jet=finish('Shadowline',0x0d0d10,.42,.19),recess=mat(0x070709,0,.85,{name:'Duct'}),trim=finish('Graphite',0x25262b,.48,.29),seam=mat(0x111315,.1,.54,{name:'Seal'}),silver=finish('Machined metal',0xadafb4,.77,.21),steel=finish('Drilled compound disc',0x515256,.57,.47),blue=finish('M blue',0x003978,.36,.23),rubber=mat(0x151517,0,.84,{name:'Sidewall'}),alloy=finish('Forged spoke',0x393a40,.69,.24),cut=finish('Polished bevel',0xb3b3b9,.68,.27)
+ const sideGlass=finish('Solar side glass',0x657274,.125,.175,{transparent:true,opacity:.41,depthWrite:false,envMapIntensity:.67})
  const led=(name,c,e,n=0)=>finish(name,c,.2,.19,{emissive:e,emissiveIntensity:n})
- const M={paint,head:led('Projector',0x989eab,0xe8f4ff),day:led('DRL',0xb7c8dd,0xe1edff,.79),brake:led('Stop',0xad0212,0xff0014,.21),reverse:led('Reverse',0x737478,0xffffff),left:led('Left signal',0x79350b,0xff7503),right:led('Right signal',0x79350b,0xff7503)}
+ const M={paint,head:led('Projector',0x989eab,0xe8f4ff),day:led('DRL',0xb7c8dd,0xe1edff,.79),brake:led('Stop',0x760d1c,0xff0014,.09),reverse:led('Reverse',0x737478,0xffffff),left:led('Left signal',0x79350b,0xff7503),right:led('Right signal',0x79350b,0xff7503)}
  const reflector=finish("Rear reflector",0x9b0510,.13,.23)
  const roundel=texture(256,256,c=>{
   c.translate(128,128)
@@ -84788,7 +84789,7 @@ function buildG80(scene,p,low=false){
  const F=-2.263,B=F+p.length,L=p.base/2,N=low?32:64
  const gauss=(v,w)=>Math.exp(-((v/w)**2))
  // z, maximum half breadth, ridge height, belt height, centre of hood / deck
- const data=[[F,.844,.771,.581,.713],[-2.17,.892,.826,.638,.769],[-2,.923,.875,.699,.821],[-1.76,.938,.918,.735,.873],[-L,.943,.944,.759,.914],[-1.13,.923,.956,.761,.944],[-.88,.89,.966,.767,.965],[-.51,.881,.977,.769,.96],[0,.877,.997,.767,.96],[.64,.89,1.015,.767,1],[1.05,.926,1.028,.771,1.02],[L,.9436,1.036,.789,1.032],[1.86,.935,1.055,.832,1.07],[2.2,.914,1.065,.847,1.047],[2.435,.89,1.073,.822,1.055],[B,.834,.992,.766,1.02]]
+ const data=[[F,.844,.771,.581,.713],[-2.17,.892,.802,.638,.759],[-2,.923,.856,.699,.821],[-1.76,.938,.918,.735,.873],[-L,.943,.944,.759,.914],[-1.13,.923,.956,.761,.944],[-.88,.89,.966,.767,.965],[-.51,.881,.977,.769,.96],[0,.877,.997,.767,.96],[.64,.89,1.015,.767,1],[1.05,.926,1.028,.771,1.02],[L,.9436,1.036,.789,1.032],[1.86,.935,1.055,.832,1.07],[2.2,.914,1.065,.847,1.047],[2.435,.89,1.073,.822,1.055],[B,.834,.992,.766,1.02]]
  const W=z=>spline(data,z),H=z=>spline(data,z,2),belt=z=>spline(data,z,3),C=z=>spline(data,z,4)
  const shoulder=z=>Math.min(.804,W(z)-.071)
  const depth=(z,x)=>z+.255*Math.abs(x)**4*clamp((-z-1.69)/.573)**2-.32*Math.abs(x)**5*clamp((z-1.96)/.58)**2
@@ -84796,9 +84797,9 @@ function buildG80(scene,p,low=false){
   const k=belt(z),u=clamp((y-.16)/(k-.16)),v=clamp((y-k)/(H(z)-k))
   const arch=Math.hypot(Math.abs(z)-L,Math.max(0,y-.339))
   const mid=gauss(z,.873)
-  const door=.051*mid*gauss(u-.275,.28)+.031*gauss(z+.39,.637)*gauss(u-.179-.097*z,.074)
-  const flare=.019*gauss(arch-.391,.047)*(1-v)
-  return W(z)-.048*(1-u)**2-door+flare-(W(z)-shoulder(z))*(.42*v+.58*(1-Math.sqrt(Math.max(0,1-v*v))))+.01*gauss(v-.59,.13)*v*(1-v)
+  const door=mid*(.041*gauss(y-.405,.202)+.014*gauss(y-.365-.044*z,.067))+.014*gauss(z,.946)*gauss(y-.905-.041*z,.042)
+  const flare=.017*gauss(arch-.39,.06)*(1-v)+.014*gauss(arch-.455,.133)*(1-v)
+  return W(z)+.013*gauss(y-.789-.021*z,.086)*gauss(z,1.37)-.048*(1-u)**2-door+flare-(W(z)-shoulder(z))*(.42*v+.58*(1-Math.sqrt(Math.max(0,1-v*v))))+.01*gauss(v-.59,.13)*v*(1-v)
  }
  const side=(j,z,y,d=0)=>[j*(breadth(z,y)+d),y,depth(z,breadth(z,y))]
  function deck(j,z,x,d=0){
@@ -84825,7 +84826,7 @@ function buildG80(scene,p,low=false){
   })
  }
  // Greenhouse. Roof rail and glass follow the same transverse sections.
- const roof=[[-.91,.957,.752],[-.712,1.075,.707],[-.385,1.284,.654],[-.17,1.367,.625],[.046,1.394,.613],[.44,1.406,.607],[.896,1.396,.612],[1.21,1.362,.62],[1.423,1.31,.637],[1.73,1.182,.682],[2.045,1.055,.746]]
+ const roof=[[-.91,.957,.752],[-.712,1.077,.707],[-.385,1.277,.654],[-.17,1.37,.625],[.046,1.407,.613],[.44,1.423,.607],[.82,1.414,.612],[1.117,1.382,.62],[1.38,1.307,.637],[1.73,1.155,.682],[1.93,1.07,.73],[2.045,1.055,.746]]
  const roofH=z=>spline(roof,z),rail=z=>spline(roof,z,2)
  const canopy=(j,z,v,d=0)=>[j*v*rail(z),roofH(z)+.031*(1-v*v)+d,z+.093*(1-v*v)*Math.tanh((z-.55)*1.9)]
  const pillars=(j,z,y,d=0)=>{
@@ -84850,42 +84851,65 @@ function buildG80(scene,p,low=false){
    for(let u of [0,1])grid(shell,recess,3,5,(v,w)=>{let q=s(zc(u),lerp(.14,.34,w));q[0]-=j*v*.33;return q})
    cyl(shell,recess,j*.654,.358,zc0,.348,.144,44,'x')
   }
-  grid(shell,paint,N*2,12,(u,v)=>{const z=lerp(-.91,2.045,u);return b(z,lerp(H(z),roofH(z),v))})
+  
   grid(shell,paint,N,low?8:24,(u,v)=>a(lerp(-.91,2.045,u),v))
-  for(let [start,end,material,frac] of [[-.905,-.144,glass,.959],[-.145,1.287,carbon,.911],[1.284,2.028,glass,.899]]){
+  for(let [start,end,material,frac] of [[-.905,-.144,glass,.912],[-.145,1.287,carbon,.879],[1.284,2.028,glass,.899]]){
    grid(shell,material,N/2,21,(u,v)=>a(lerp(start,end,u),v*frac,.006))
    line(shell,jet,lineAt(z=>a(z,frac,.007),start,end),.006)
   }
   for(let z of [-.899,-.146,1.284,2.023])line(shell,jet,lineAt(v=>a(z,v,.009),0,z<0?.953:.901),.006)
-  const win=[[-.807,.982,.986],[-.574,.993,1.142],[-.317,1.004,1.292],[-.159,1.011,1.34],[.045,1.017,1.359],[.39,1.031,1.369],[.868,1.042,1.356],[1.145,1.046,1.32],[1.307,1.048,1.261],[1.448,1.052,1.18],[1.493,1.084,1.134],[1.5,1.11,1.111]]
+  // Separate painted frames and actual openings through both sides.
+  const win=[[-.807,.982,.986],[-.574,.994,1.152],[-.317,1.005,1.3],[-.159,1.011,1.35],[.045,1.017,1.378],[.39,1.027,1.39],[.868,1.039,1.377],[1.112,1.045,1.341],[1.303,1.048,1.278],[1.43,1.051,1.213],[1.494,1.097,1.158],[1.504,1.126,1.13]]
+  for(const [lo,hi] of [[-.91,-.807],[1.504,2.045]])grid(shell,paint,36,14,(u,v)=>{
+   const z=lerp(lo,hi,u);return b(z,lerp(H(z),roofH(z),v))
+  })
+  for(let upper of [false,true])grid(shell,paint,2*N,6,(u,v)=>{
+   const z=lerp(-.807,1.504,u)
+   return b(z,lerp(upper?roofH(z):H(z),spline(win,z,upper?2:1),v))
+  })
   const pane=(z,v,d=.009)=>b(z,lerp(spline(win,z,1),spline(win,z,2),v),d)
-  grid(shell,glass,N*2,12,(u,v)=>pane(lerp(-.807,1.5,u),v))
-  for(let v of [0,1])line(shell,jet,lineAt(z=>pane(z,v,.013),-.807,1.5,72),.01)
-  for(let [z,w,tilt] of [[.297,.113,.068],[.991,.032,.02],[-.791,.127,.015]])grid(shell,jet,7,14,(u,v)=>pane(z+w*u+tilt*v,v,.014))
-  arc(seam,b,[[.355,1.028],[.421,1.369]],.003,.018)
+  grid(shell,sideGlass,N*2,12,(u,v)=>pane(lerp(-.807,1.5,u),v))
+  for(let v of [0,1])line(shell,jet,lineAt(z=>pane(z,v,.013),-.807,1.504,72),.014)
+  for(let [z,w,tilt] of [[.253,.183,.12],[1.043,.038,.015],[-.791,.127,.015]])grid(shell,jet,7,14,(u,v)=>pane(z+w*u+tilt*v,v,.014))
+  arc(seam,b,[[.355,1.028],[.463,1.383]],.003,.018)
   arc(jet,b,[[1.398,1.055],[1.478,1.129],[1.391,1.218]],.013,.015)
   for(let pts of [[[-.867,.966],[-.916,.83],[-.922,.604],[-.9,.31],[-.87,.259]],[[.355,1],[.306,.787],[.297,.571],[.298,.261]],[[1.387,1.036],[1.254,.858],[1.09,.616],[.958,.404],[.865,.292],[.702,.267],[-.48,.259],[-.867,.259]]]){
    const path=[]
-   for(let i=1;i<pts.length;i++)path.push(...lineAt(u=>s(lerp(pts[i-1][0],pts[i][0],u),lerp(pts[i-1][1],pts[i][1],u),.003),0,.93,9))
+   for(let i=1;i<pts.length;i++)path.push(...lineAt(u=>s(lerp(pts[i-1][0],pts[i][0],u),lerp(pts[i-1][1],pts[i][1],u),.003),0,1,12))
    line(shell,seam,path,.0021)
   }
-  for(let [z,y] of [[.139,.875],[1.093,.923]]){
+  for(let [z,y] of [[.139,.841],[1.093,.893]]){
    const [x]=s(z,y)
-   oval(shell,trim,x,y,z,.009,.043,.109);oval(shell,paint,x+j*.009,y+.001,z,.019,.017,.105)
+   oval(shell,trim,x,y,z,.014,.05,.115);oval(shell,paint,x+j*.009,y+.001,z,.024,.018,.111)
   }
   if(j>0)arc(seam,s,[[1.568,.903],[1.584,.965],[1.79,.965],[1.804,.942],[1.794,.84],[1.584,.84]],.002,.004,true)
   // Mirror stems and air bridge
   line(shell,jet,[[j*.793,.995,-.685],[j*.893,1.001,-.66],[j*.969,1.042,-.631]],.022)
-  oval(shell,jet,j*.959,1.068,-.654,.117,.062,.083)
-  oval(shell,silver,j*.968,1.067,-.596,.092,.046,.031)
-  line(shell,jet,[[j*1.028,1.107,-.666],[j*.963,1.124,-.665],[j*.837,1.113,-.693]],.012,false,true)
-  line(shell,signal,[[j*1.073,1.066,-.668],[j*1.039,1.068,-.718],[j*.911,1.071,-.727]],.0035,false,true)
-  patch(jet,s,[[-1.179,.672,.68],[-1.136,.602,.767],[-1.06,.709,.837],[-.945,.84,.847]],.01)
-  arc(trim,s,[[-1.176,.685],[-1.105,.698],[-1.049,.716]],.01,.019)
-  label(shell,badge,...s(-1.089,.73,.025),.078,.024,j*pi/2)
+  // Black, clipped M cap with a separate inset rear-facing mirror.
+  grid(shell,jet,36,15,(u,v)=>{
+   const pow=x=>Math.sign(x)*Math.abs(x)**.6
+   const a=tau*u,h=pi*(v-.5),r=pow(Math.cos(h))
+   return [j*(.959+.117*pow(Math.cos(a))*r),1.059+.064*pow(Math.sin(h))+.009*Math.cos(a)*r,-.62+.091*pow(Math.sin(a))*r]
+  })
+  oval(shell,silver,j*.964,1.059,-.542,.078,.039,.008)
+  line(shell,jet,[[j*1.04,1.108,-.598],[j*.963,1.126,-.635],[j*.84,1.116,-.711]],.012,false,true)
+  line(shell,signal,[[j*1.078,1.057,-.566],[j*1.08,1.057,-.64],[j*1.05,1.058,-.706],[j*.911,1.071,-.712]],.004,false,true)
+  patch(jet,s,[[-1.024,.637,.685],[-.993,.567,.716],[-.919,.664,.778],[-.865,.744,.801],[-.795,.799,.802]],.012)
+  arc(trim,s,[[-1.011,.661],[-.971,.69],[-.878,.694]],.009,.021)
+  label(shell,badge,...s(-.945,.686,.03),.078,.024,j*pi/2)
+  arc(paint,s,[[-.992,.564],[-.921,.432],[-.833,.286]],.009,.007)
   arc(led('Amber marker',0xcc5711,0xf1790a,.16),s,[[-1.862,.315],[-1.853,.416],[-1.823,.511]],.007,.009)
-  grid(shell,jet,N,10,(u,v)=>{const z=lerp(-1.059,1.059,u);return [j*(.776+.137*Math.sin(pi*v*.58)+.015*Math.cos(tau*u)),.124+.088*v,z]})
-  arc(trim,s,[[-1.043,.173],[-.827,.197],[.55,.201],[1.038,.165]],.009,.078)
+  // Rocker blade with an upturned return at each arch.
+  grid(shell,jet,N,12,(u,v)=>{
+   const z=lerp(-1.059,1.059,u)
+   return [j*(.855+.075*Math.sin(pi*v*.83)+.014*Math.cos(tau*u)),.128+.13*v,z]
+  })
+  patch(trim,(z,y,d)=>[j*(.935+.009*Math.cos(pi*z)),y,z],[[-1.035,.159,.16],[-.913,.156,.213],[-.741,.155,.217],[.758,.155,.21],[.944,.161,.18],[1,.162,.163]])
+  arc(trim,s,[[-1.042,.163],[-.826,.173],[.55,.173],[1.038,.165]],.006,.091)
+  // Return the black splitters around the lower bumper corners.
+  patch(jet,s,[[F,.145,.192],[-2.114,.148,.218],[-1.984,.143,.216],[-1.798,.138,.187]],.015)
+  patch(jet,s,[[1.801,.148,.243],[2.12,.158,.284],[2.391,.185,.342],[B,.18,.353]],.015)
+  arc(trim,s,[[1.84,.208],[2.1,.241],[2.39,.283],[B,.315]],.009,.025)
   // Pressed hood channels
   arc(seam,t,[[-2.194,.251],[-2.151,.428],[-2.019,.542],[-1.507,.644],[-1.038,.724],[-.879,.737]],.0025,.004)
   arc(paint,t,[[-1.018,.111],[-1.742,.108],[-2.029,.144],[-2.049,.286],[-1.881,.345],[-1.373,.381]],.003,.002)
@@ -84920,7 +84944,14 @@ function buildG80(scene,p,low=false){
   oval(shell,trim,...f(.704,.683,.021),.041,.035,.024)
   oval(shell,M.head,...f(.704,.683,.043),.022,.019,.012)
   arc(signal,f,[[.816,.701],[.826,.746]],.005,.022)
-  patch(jet,s,[[-2.263,.65,.753],[-2.197,.653,.776],[-2.104,.687,.791],[-1.972,.759,.771]],.006)
+  const lens=[[F,.613,.723],[-2.153,.605,.744],[-2.038,.62,.756],[-1.934,.662,.758],[-1.815,.711,.749],[-1.735,.728,.731]]
+  patch(jet,s,lens,.012)
+  patch(trim,s,[[F,.661,.707],[-2.121,.668,.725],[-1.991,.715,.744],[-1.831,.732,.742]],.018)
+  for(let [z,y] of [[-2.139,.618],[-2.012,.652]]){
+   patch(silver,s,[[z-.024,y,y+.009],[z+.006,y+.008,y+.076],[z+.028,y+.061,y+.087],[z+.081,y+.078,y+.082]],.024)
+   arc(M.day,s,[[z-.011,y+.006],[z+.023,y+.078],[z+.069,y+.081]],.005,.029)
+  }
+  arc(trim,s,[[-1.782,.732],[-1.736,.701],[-1.689,.665]],.002,.006)
   // Sweep each lens through the corner, keeping the gasket on the paint.
   function wrap(m,face,x,y0,y1,z,y2,y3,d){
    grid(shell,m,8,7,(u,v)=>{
@@ -84928,8 +84959,8 @@ function buildG80(scene,p,low=false){
     return [lerp(m[0],n[0],u)+j*.012*Math.sin(pi*u),lerp(m[1],n[1],u),lerp(m[2],n[2],u)+(z<0?-.02:.02)*Math.sin(pi*u)]
    })
   }
-  wrap(jet,f,.8,.642,.761,-2.187,.651,.775,.012)
-  arc(signal,s,[[-2.164,.74],[-2.068,.772]],.004,.014)
+  wrap(jet,f,.8,.642,.761,-2.187,.613,.738,.012)
+  arc(signal,s,[[-1.887,.716],[-1.836,.728]],.004,.014)
   const duct=[[.269,.179,.188],[.351,.174,.341],[.391,.17,.369],[.628,.174,.388],[.699,.198,.283],[.718,.232,.237]]
   patch(recess,f,duct,.017)
   if(!low)for(let row=0;row<5;row++)for(let i=0;i<8;i++){
@@ -84951,15 +84982,21 @@ function buildG80(scene,p,low=false){
   arc(M.brake,r,[[.362,.794],[.728,.798],[.782,.825],[.805,.913]],.008,.031)
   arc(M.reverse,r,[[.431,.85],[.586,.855]],.006,.02)
   arc(signal,r,[[.602,.854],[.729,.864]],.005,.02)
-  patch(jet,s,[[2.147,.874,.887],[2.213,.823,.93],[2.378,.758,.93],[B,.763,.923]],.009)
-  patch(M.brake,s,[[2.159,.878,.891],[2.236,.813,.918],[2.358,.766,.919],[2.435,.775,.87],[B,.791,.919]],.016)
-  wrap(jet,r,.792,.762,.922,2.476,.76,.923,.011)
-  wrap(M.brake,r,.79,.786,.924,2.477,.779,.912,.022)
+  patch(jet,s,[[2.038,.905,.912],[2.076,.867,.929],[2.21,.787,.923],[2.279,.769,.918],[B,.776,.912]],.014)
+  patch(M.brake,s,[[2.048,.906,.914],[2.117,.841,.926],[2.173,.806,.921],[2.224,.782,.907],[2.275,.775,.857],[2.325,.776,.818],[B,.785,.817]],.025)
+  arc(M.brake,s,[[2.073,.904],[2.151,.886],[2.262,.805],[2.321,.797],[B,.799]],.009,.031)
+  wrap(jet,r,.8,.778,.918,2.466,.774,.913,.016)
+  wrap(M.brake,r,.795,.784,.825,2.457,.78,.819,.029)
   arc(seam,r,[[.636,.987],[.628,.916],[.604,.762],[.545,.636],[.396,.619],[0,.616]],.002,.005)
-  arc(seam,s,[[2.189,.838],[2.138,.738],[1.977,.699]],.002,.004)
+  arc(seam,s,[[2.156,.816],[2.093,.724],[1.875,.667],[1.725,.647]],.002,.004)
   arc(jet,r,[[.819,.289],[.824,.421],[.83,.619]],.014,.017)
   arc(reflector,r,[[.819,.315],[.824,.428],[.832,.594]],.009,.026)
-  grid(shell,jet,32,7,(u,v)=>{let x=.696*u,z=B-.134+.094*v;return [j*x,deck(j,z,x)[1]+.007+v*(.025+.012*gauss(u-.63,.29)),depth(z,x)]})
+  // A closed, tapered trunk lip follows the painted deck all the way to its ends.
+  const lip=[[.168,-.004],[.156,.012],[.08,.033],[.028,.066],[.017,.058],[.035,-.004],[.168,-.004]]
+  grid(shell,jet,48,lip.length-1,(u,v)=>{
+   const [inset,h]=lip[Math.round(v*(lip.length-1))],x=.695*u,z=B-inset-.014*u
+   return [j*x,deck(j,z,x)[1]+h*(1-u**14),depth(z,x)]
+  })
   if(j>0)label(shell,badge,...r(.421,.931,.012),.129,.039)
   grid(shell,jet,28,6,(u,v)=>[j*(.558+.316*u),.207+.074*v,depth(B,.874*u)-.62+.57*v])
   grid(shell,jet,30,7,(u,v)=>[j*(.52+.366*u),.206+.047*v+.025*u,depth(B,.52+.366*u)-.088-.36*v])
@@ -85013,6 +85050,11 @@ function buildG80(scene,p,low=false){
      if(!low)line(branch,cut,spline3.map(([x,y,z])=>[x+j*.008,y,z]),.0025,false,false,5)
     }
     line(branch,alloy,[[j*(w-.018),.13,-.019],[j*(w-.018),.13,.019]],.006)
+    if(!low)for(let k of [-1,1]){
+     const edge=[[j*(w-.035),.042,0],[j*(w-.027),.078,k*.026],[j*(w-.01),.131,k*.018],[j*w,r*.945,k*.066]]
+     line(branch,cut,edge,.0031,false,false,5)
+     line(branch,alloy,[[j*(w-.03),.073,k*.024],[j*(w-.022),.099,k*.033],[j*(w-.019),.13,k*.019]],.005)
+    }
     if(i%2)cyl(branch,trim,j*(w-.024),.055,0,.012,.023,6,'x')
    }
    cyl(spin,alloy,j*(w-.038),0,0,.061,.041,32,'x')
@@ -85044,8 +85086,13 @@ function buildG80(scene,p,low=false){
    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
    const trim=Math.max(0,Math.abs(x)-.82)*(.9627-p.width/2)/(.9627-.82)
    const flank=Math.min(p.width/2,Math.abs(x)-trim)
+   // Tuck the trunk and tail lamps above the projecting crash beam.
+   const rearward=clamp((z-1.87)/.61)
+   const recess=rearward*(.091*clamp((y-.54)/.2)+.075*clamp((.39-y)/.17))
+   const rise=clamp((z-1.89)/.47)*.035*clamp((.55-y)/.25)*clamp((Math.abs(x)-.56)/.22)
+   const taper=clamp((-z-1.83)/.41)*(.065*clamp((.51-y)/.24)-.048*clamp((y-.522)/.16)*clamp((Math.abs(x)-.51)/.29))
    pos.setXYZ(i,Math.sign(x)*lerp(flank,Math.abs(x),clamp((y-.93)/.067)),
-    y-Math.max(0,y-1)*(1.457-p.roof)/.457,along(z))
+    y+rise-Math.max(0,y-1)*(1.457-p.roof)/.457,along(z)-recess+taper+.0296*rearward)
   }
   pos.needsUpdate=true
   g.computeBoundingSphere()
@@ -85069,13 +85116,13 @@ function buildG80(scene,p,low=false){
    mist.forEach((fog,i)=>{
     const u=(time*2.1+i*.39)%1
     fog.visible=time-start<7&&Math.abs(s.v)<1.6&&!s.burnout
-    fog.position.set(fog.position.x,.218-p.height+.095*u*u,B-.011+.46*u)
+    fog.position.set(fog.position.x,.218-p.height+.095*u*u,B-.035+.46*u)
     fog.scale.setScalar(.12+.28*u);fog.material.opacity=.106*Math.sin(pi*u)*clamp(1-(time-start)/7)
    })
   }else for(const fog of mist)fog.visible=false
   root.position.set(s.x,0,-s.z);root.rotation.y=-s.yaw;suspended.rotation.set(s.pitch,0,s.roll)
   for(let w of wheels){w.spin.rotation.x=-s.rotation[+w.rear];w.pivot.rotation.y=w.rear?0:-s.steer}
-  M.head.emissiveIntensity=k.lights?4:.08;M.brake.emissiveIntensity=s.brake>.06||k.space?3:k.lights?.77:.21;M.reverse.emissiveIntensity=s.gear?0:3
+  M.head.emissiveIntensity=k.lights?4:.08;M.brake.emissiveIntensity=s.brake>.06||k.space?3:k.lights?.65:.082;M.reverse.emissiveIntensity=s.gear?0:3
   beams.forEach((l,i)=>{l.intensity=k.lights?350:0;M[i?'right':'left'].emissiveIntensity=(k.signal===2||k.signal===2*i-1)&&time%1<.5?4:0})
  }}
 }
@@ -85204,7 +85251,7 @@ const garage={
  m3:{spec:G80,model:buildG80,audio:S58Audio,brand:'BMW',year:2025,code:'G80 LCI',key:'sg001.paint.m3',hp:523,lbft:479,paint:'#07664d',engine:'S58 3.0 L twin-turbo I6',drive:'M xDrive · 8AT',power:'S58',refs:{60:3.4,qtr:11.1,trap:124,br60:108},bounds:[1.11,1.47,2.63],
  views:[['12.20.50','Front',180],['12.20.57','Front right',139],['12.21.04','Right',90],['12.21.12','Rear right',53],['12.21.16','Rear',0],['12.21.22','Rear left',-36],['12.21.31','Left',-90],['12.21.37','Front left',-124]],
  alignment(i,aspect){const r=17;return [.06,r,2*Math.atan(Math.max(([0,4].includes(i)?2.74:5.45)/aspect,2.18)/(2*r))/D,.724,0]},
- cameras:(u,o)=>[[0,.217,8.37+.52*u,45+5*u,.985],[0,.056,6.98,43+4*u,.77],[-pi/2,.065,8.45,27,.774],[pi,.11,7.51,36,.774],[1.34+1.19*Math.sin(.35*elapsed),.176+.106*Math.sin(.51*elapsed),8.89,28,.724],[o.a,o.h,o.r,29,.733]]},
+ cameras:(u,o)=>[[0,.217,8.37+.52*u,45+5*u,.985],[0,.056,6.98,43+4*u,.77],[-pi/2,.025,15.6,14.1,.737],[pi,.11,7.51,36,.774],[1.34+1.19*Math.sin(.35*elapsed),.176+.106*Math.sin(.51*elapsed),8.89,28,.724],[o.a,o.h,o.r,29,.733]]},
  e21:{...eqeCamera,spec:E21,model:classicModel,audio:FourSound,year:1980,code:'E21 · Starter',paint:'#98141b',key:'sg001.paint.e21',hp:101,lbft:100,drive:'RWD · 5MT',engine:'M10 1.8 L inline-four',power:'M10',brand:'BMW',refs:{60:9.8,100:33.8,qtr:17.1,trap:79,br70:214},bounds:[.96,1.38,2.26],cameras:(u,o)=>eqeCamera.cameras(u,o).map(([a,h,r,f,y])=>[a,h,r*.895,f,y-.135])},
  zr:{views:[['12.06.46','Front left',-142],['12.06.51','Side',-116],['12.06.57','Rear left',-38],['12.07.02','Rear right',64],['12.07.06','Top',0],['12.07.19','High',-117]],
  alignment(i,aspect){const r=13;return [[.087,.062,.06,.079,1.559,.79][i],r,2*Math.atan(Math.max((i===4?3.2:5.42)/aspect,i===4?5.8:i===5?3.55:2.55)/(2*r))/D,.644,0]},
