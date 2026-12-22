@@ -38,7 +38,7 @@ function applyIPhoneTouch(doc) {
 }
 
 function gameDisplayName(game) {
-  return isIPhone && game.id === 'm5-vehicle-test' ? 'Drag' : game.name;
+  return game.name;
 }
 
 function applyGameTouch(frame, game) {
@@ -211,7 +211,7 @@ function syncPlayerOrientation() {
   frame.title = gameDisplayName(playingGame);
   const game = playingGame;
   const source = new URL(desktopBuild || game.play, location.href);
-  if (game.arcade || game.id === 'm5-vehicle-test' || game.id === 'tiny-hide-and-seek') source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
+  if (source.origin === location.origin) source.searchParams.set('v', document.querySelector('meta[name="sg-build"]').content);
   if (repairedGames.has(game.id)) source.searchParams.set('sg-version', phoneBuild);
   if (game.id === 'little-garden' || game.id === 'stowaway') source.searchParams.set('sg-version', document.querySelector('meta[name="sg-build"]').content);
   const refreshed = new URL(location.href).searchParams.get('sg-refresh');
@@ -351,7 +351,7 @@ function devices(game) {
   const group = document.createElement('span');
   group.className = 'devices';
   group.append(icon('mac', game.macSupported), icon('iphone', !!game.play));
-  const credits = {"clash":["claude"],"echo":["claude"],"the-collector":["chatgpt"],"fus-xi":["chatgpt","claude"],"ko":["claude"],"afterburn-league":["claude"],"stowaway":["claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
+  const credits = {"m5-vehicle-test":["chatgpt"],"tumble-rush":["chatgpt","claude"],"clash":["claude"],"overdrive-v":["chatgpt"],"echo":["claude"],"the-collector":["chatgpt"],"fus-xi":["chatgpt","claude"],"ko":["claude"],"afterburn-league":["claude"],"stowaway":["chatgpt","claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
   for (const ai of credits) {
     const badge = document.createElement('span');
     badge.className = 'ai-credit ai-credit-' + ai;
@@ -373,6 +373,7 @@ function devices(game) {
 
 function openGame(game) {
   selectedGame = game;
+  dialog.dataset.game = game.id;
   launcher = document.activeElement;
   document.querySelector('#game-cover').src = game.cover;
   dialog.classList.toggle('arcade-details', !!game.arcade);

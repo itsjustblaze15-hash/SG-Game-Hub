@@ -272,3 +272,9 @@ body.playing { overflow: hidden; }
 .game-tile[data-game="clash"] .game-card > img, #game-cover[src="assets/clash.png"] { object-fit:cover; object-position:center; aspect-ratio:8/3; background:#101722; }
 
 .game-tile[data-game="tumble-rush"] .game-card > img, #game-cover[src="assets/tumble-rush.png"] { object-fit:contain; object-position:center; background:#198cdd; }
+
+/* Preserve the complete current Mac artwork on the phone library and details. */
+.game-card > img[src$="-current.webp"], #game-cover[src$="-current.webp"] { object-fit:contain; object-position:center; }
+#details[data-game="little-garden"] #game-cover, #details[data-game="clash"] #game-cover { aspect-ratio:8/3; }
+#details[data-game="ko"] #game-cover { background:#180403; }
+#details[data-game="m5-vehicle-test"] #game-cover, .game-tile[data-game="m5-vehicle-test"] .game-card > img { background:#090909; }
