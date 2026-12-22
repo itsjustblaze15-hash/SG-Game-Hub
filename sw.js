@@ -1,7 +1,7 @@
 'use strict';
 
 // Install the hub, current artwork and bundled arcade editions as one release.
-const BUILD = '2026122203';
+const BUILD = '2026122204';
 const CACHE = 'sg-mobile-arcade-' + BUILD;
 const scope = self.registration.scope;
 const paths = [

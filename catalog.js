@@ -14,7 +14,7 @@ const games = [
     "id": "m5-vehicle-test",
     "name": "Rush",
     "subtitle": "DRAG RACING",
-    "description": "Hit the strip, nail your shifts, and race for the win.",
+    "description": "Rush 016 adds the Tesla Roadster with Performance and experimental Thrust packages, drive modes, fan suction and career upgrades. Customize your cars, race up to four opponents and compare personal bests. Keyboard controls on Mac; touch controls on iPhone and iPad.",
     "cover": "assets/m5-vehicle-test-current.webp",
     "macSupported": true,
     "iPhoneSupported": true,
