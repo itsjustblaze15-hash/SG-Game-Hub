@@ -1,7 +1,10 @@
-/* Applied only to the iPhone hub and its same-origin game documents. */
-/* Keep ordinary scrolling and intentional pinch-to-zoom; skip double-tap zoom. */
+/* Applied to the Apple mobile hub and its game documents. */
+/* Allow ordinary scrolling without browser pinch or double-tap zoom. */
 :where(html.sg-iphone-touch, html.sg-iphone-touch body *) {
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
+}
+html.sg-iphone-touch {
+  touch-action: pan-x pan-y;
 }
 html.sg-iphone-touch,
 html.sg-iphone-touch body * {

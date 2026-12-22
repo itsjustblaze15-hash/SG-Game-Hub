@@ -24,7 +24,7 @@ const isIPhone = isAppleMobile && /\biPhone\b/.test(navigator.userAgent);
 const touchEditSelector = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
 function applyIPhoneTouch(doc) {
-  if (!isIPhone || !doc?.head || doc.documentElement.classList.contains('sg-iphone-touch')) return;
+  if (!isAppleMobile || !doc?.head || doc.documentElement.classList.contains('sg-iphone-touch')) return;
   if (doc !== document) {
     const style = doc.createElement('link');
     style.rel = 'stylesheet';
@@ -32,6 +32,22 @@ function applyIPhoneTouch(doc) {
     doc.head.prepend(style);
   }
   doc.documentElement.classList.add('sg-iphone-touch');
+  let viewport = doc.querySelector('meta[name="viewport"]');
+  if (!viewport) {
+    viewport = doc.createElement('meta');
+    viewport.name = 'viewport';
+    doc.head.append(viewport);
+  }
+  viewport.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  // iOS can ignore viewport zoom limits. Cancel browser gestures without stopping
+  // the pointer/touch events used by game controls, including simultaneous thumbs.
+  const preventZoom = event => event.preventDefault();
+  for (const type of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) {
+    doc.addEventListener(type, preventZoom, { passive: false, capture: true });
+  }
+  doc.addEventListener('touchmove', event => {
+    if (event.touches.length > 1 || (event.scale != null && event.scale !== 1)) event.preventDefault();
+  }, { passive: false, capture: true });
   doc.addEventListener('contextmenu', event => {
     if (!event.target?.closest?.(touchEditSelector)) event.preventDefault();
   }, true);
@@ -42,7 +58,7 @@ function gameDisplayName(game) {
 }
 
 function applyGameTouch(frame, game) {
-  if (!isIPhone) return;
+  if (!isAppleMobile) return;
   const doc = frame.contentDocument;
   if (!doc?.head) return; // External frames are isolated from the hub.
   applyIPhoneTouch(doc);
