@@ -1,10 +1,16 @@
 'use strict';
 
 // Install the hub, current artwork and bundled arcade editions as one release.
-const BUILD = '2026122205';
+const BUILD = '2026122206';
 const CACHE = 'sg-mobile-arcade-' + BUILD;
 const scope = self.registration.scope;
 const paths = [
+  "games/m5-vehicle-test/rush-019-0.part",
+  "games/m5-vehicle-test/rush-019-1.part",
+  "games/m5-vehicle-test/rush-019-2.part",
+  "games/m5-vehicle-test/rush-019-3.part",
+  "games/m5-vehicle-test/rush-019-4.part",
+
   "games/tumble-rush/index.html",
   "games/m5-vehicle-test/index.html",
   "games/m5-vehicle-test/esBody-003-2.js",
