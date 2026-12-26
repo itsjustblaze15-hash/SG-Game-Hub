@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>SG · Game Hub</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080f1f;
+  --panel: #0e192d;
+  --line: #263653;
+  --text: #f3f6fd;
+  --muted: #9aabc6;
+  --blue: #83baff;
+  --sidebar-width: 208px;
+  --gutter: clamp(22px, 2.65vw, 43px);
+  --card-gap: 17px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-height: 100%; background: var(--bg); scrollbar-color: #344966 transparent; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse 72% 550px at 77% -5%, #152745 0%, transparent 75%), var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { border: 0; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid #b0d4ff; outline-offset: 3px; }
+.icon-ssmu { width:20px; height:20px; flex:none; background:currentColor; -webkit-mask:url("./ssmu-icon.png") center/contain no-repeat; mask:url("./ssmu-icon.png") center/contain no-repeat; }
+svg.icon { width: 20px; height: 20px; flex: none; }
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: 29px 15px 20px;
+  border-right: 1px solid #24324d;
+  background: linear-gradient(160deg, #101c32, #0a1427 41%, #0b1427);
+}
+.logo { display: flex; align-items: center; gap: 11px; padding: 0 9px; }
+.logo-mark { width: 39px; height: 39px; object-fit: contain; border-radius: 9px; flex: none; }
+.logo-type { display: grid; gap: 2px; }
+.logo-name { font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: -.65px; }
+.logo-type small, .nav-label { color: #a4b5d1; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.nav { display: grid; gap: 4px; margin-top: 40px; }
+.nav-label { padding: 0 12px 9px; color: #899fbe; }
+.nav button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  min-height: 43px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #aabbd5;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.nav button:hover { background: #ffffff0a; color: var(--text); }
+.nav button.active { background: #1a3156; border-color: #294574; color: #f2f7ff; }
+.nav button.active .icon { color: #95c8ff; }
+.nav button.active::before { position: absolute; content: ""; width: 3px; height: 17px; top: 12px; left: -1px; background: #7fb9ff; border-radius: 0 3px 3px 0; }
+.sidebar-foot { margin-top: auto; padding: 16px 10px 2px; border-top: 1px solid #26344f; display: flex; align-items: center; gap: 10px; }
+.sidebar-foot .icon { color: #9fbbe0; }
+.sidebar-foot span { font-size: 12px; color: #aebed6; font-weight: 650; }
+.workspace { margin-left: var(--sidebar-width); min-width: 0; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 75px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid #263653b0;
+  background: #0a1324e8;
+  backdrop-filter: blur(22px);
+}
+.location { display: flex; align-items: center; min-width: 0; gap: 9px; font-size: 14px; font-weight: 700; }
+.location .icon { width: 17px; height: 17px; color: #83baff; }
+#page-location { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-spacer { flex: 1; }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: min(287px, 42vw);
+  height: 37px;
+  padding: 0 9px 0 11px;
+  border: 1px solid #314462;
+  border-radius: 8px;
+  background: #101c30;
+  color: #9bb2d2;
+}
+.search:focus-within { border-color: #85b7ee; }
+.search .icon { width: 16px; height: 16px; }
+.search input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: white; font-size: 12px; }
+.search input::placeholder { color: #a0b1ca; }
+.search kbd { flex: none; background: #1b2b44; border-radius: 4px; color: #bfd0e8; padding: 2px 5px; font: 10px ui-monospace, monospace; }
+.refresh-hub, .rail-arrow, .hero-arrow, .hero-favorite, .secondary, .detail-nav button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #14233b; border: 1px solid #354a6c; border-radius: 8px;
+  color: #d9e8fb; transition: background .18s, border-color .18s, color .18s;
+}
+.refresh-hub:hover, .rail-arrow:hover:not(:disabled), .hero-arrow:hover, .hero-favorite:hover, .secondary:hover, .detail-nav button:hover { background: #233d63; border-color: #6084b7; color: white; }
+.refresh-hub { height: 37px; width: 39px; flex: none; }
+.refresh-hub[aria-busy] .icon { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+main { container: library / inline-size; max-width: 1680px; margin-inline: auto; padding: 25px var(--gutter) 52px; }
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(350px, 33vw, 448px);
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px clamp(24px, 3.65vw, 58px) 57px;
+  border-radius: 17px;
+  border: 1px solid #3a5278;
+  background: #111f38;
+  box-shadow: 0 18px 46px #0005;
+}
+.hero.home-hero { margin-bottom: 37px; }
+.hero-light, .hero-media, .hero-shade { position: absolute; inset: 0; pointer-events: none; }
+.hero-light img { width: 100%; height: 100%; object-fit: cover; filter: blur(37px) saturate(1.16); opacity: .56; transform: scale(1.14); }
+.hero-media { inset: 0 0 0 13%; }
+.hero-media img, .hero-media svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, center); }
+.hero-shade {
+  background:
+    linear-gradient(90deg, #071226 1%, #08152bee 21%, #0915299c 43%, #0a152938 64%, transparent 84%),
+    linear-gradient(0deg, #071225f2 0%, #07122529 29%, transparent 77%);
+}
+.hero-content { position: relative; z-index: 2; width: min(430px, 66%); }
+.hero-content h1 {
+  max-width: 12ch;
+  margin: 15px 0 11px;
+  font-size: clamp(36px, 4.35vw, 65px);
+  font-weight: 800;
+  line-height: 1.01;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.hero-content p { color: #c1cfe3; line-height: 1.5; font-size: 14px; max-width: 348px; margin: 0 0 23px; text-shadow: 0 1px 4px #030813; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; color: #cce5ff; font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.kicker .icon { width: 15px; height: 15px; color: #98c9ff; }
+.hero-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.primary, .secondary { min-height: 42px; padding: 0 14px; font-size: 13px; font-weight: 740; }
+.primary {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  background: #d7e9ff; color: #101e36; border-radius: 8px; border: 1px solid #e4f0ff;
+  box-shadow: 0 7px 26px #62b4ff28; transition: background .18s, box-shadow .18s;
+}
+.primary:hover:not(:disabled) { background: #fff; box-shadow: 0 7px 26px #62b4ff55; }
+.primary:disabled { background: #243652; color: #c4d1ea; border-color: #415475; box-shadow: none; }
+.primary .icon, .secondary .icon { width: 16px; height: 16px; }
+.hero-favorite { width: 42px; height: 42px; }
+.hero-favorite[aria-pressed="true"], .favorite-game[aria-pressed="true"] { color: #a4caff; }
+[aria-pressed="true"] .icon.icon-heart { fill: currentColor; }
+.hero-footer {
+  position: absolute; z-index: 3; right: clamp(15px, 2vw, 28px); bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-arrow, .rail-arrow { width: 30px; height: 29px; padding: 0; }
+.hero-arrow { background: #0b182cce; }
+.hero-arrow .icon, .rail-arrow .icon { width: 17px; height: 17px; }
+.hero-indicators { display: flex; align-items: center; gap: 2px; }
+.hero-indicators button { display: grid; place-items: center; width: 18px; height: 25px; padding: 0; background: transparent; }
+.hero-indicators button::after { content: ""; width: 6px; height: 6px; border-radius: 8px; background: #93a9c7; transition: width .22s, background .22s; }
+.hero-indicators button[aria-current="true"]::after { width: 14px; background: #ddebff; }
+.hero[data-animate] .hero-media, .hero[data-animate] .hero-light { animation: hero-in .36s ease both; }
+.hero[data-animate] .hero-content { animation: content-in .29s ease both; }
+@keyframes hero-in { from { opacity: .25; } to { opacity: 1; } }
+@keyframes content-in { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.section { margin-top: 31px; min-width: 0; }
+.section:first-child { margin-top: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.section-title, .view-title { margin: 0; font-weight: 750; letter-spacing: -.035em; }
+.section-title { font-size: 23px; }
+.view-title { font-size: 35px; }
+.view-heading { margin: 7px 0 20px; }
+.view-heading .order-hint { margin: 9px 0 0; }
+.section-actions { display: flex; align-items: center; gap: 7px; }
+.view-all { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; background: transparent; color: #a8caff; font-size: 12px; font-weight: 650; padding: 7px 9px; }
+.view-all:hover { color: white; background: #1b304f; }
+.view-all .icon { width: 14px; height: 14px; }
+.rail-arrow:disabled { opacity: .38; }
+.rail {
+  display: grid;
+  grid-auto-columns: calc((100% - (var(--game-columns) - 1) * var(--card-gap)) / var(--game-columns));
+  grid-auto-flow: column;
+  grid-auto-rows: 1fr;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+  margin: -5px -4px -8px;
+  padding: 5px 4px 8px;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail, .all-grid, .collection-grid { --game-columns: 1; }
+.all-grid, .collection-grid { display: grid; grid-template-columns: repeat(var(--game-columns), minmax(0, 1fr)); gap: var(--card-gap); }
+@container library (min-width: 460px) {
+  .rail, .all-grid, .collection-grid { --game-columns: 2; }
+}
+@container library (min-width: 700px) {
+  .rail, .all-grid, .collection-grid { --game-columns: 3; }
+}
+@container library (min-width: 960px) {
+  .rail, .all-grid, .collection-grid { --game-columns: 4; }
+}
+.rail > * { scroll-snap-align: start; }
+.game-card {
+  position: relative;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(170deg, #172742, #111d31 80%);
+  border: 1px solid #304361;
+  transition: transform .19s, border-color .19s, box-shadow .19s;
+}
+.game-card:hover, .game-card:focus-within { transform: translateY(-3px); border-color: #6e98c9; box-shadow: 0 11px 25px #0006; }
+.cover { width: 100%; aspect-ratio: 16/7; padding: 0; display: block; position: relative; overflow: hidden; background: #0a1c35; }
+.cover img, .cover svg { width: 100%; height: 100%; object-fit: cover; }
+.cover:focus-visible { outline-offset: -3px; }
+.cover:after { content: ""; position: absolute; inset: 0; background: #03091349; opacity: 0; transition: opacity .18s; }
+.game-card:hover .cover:after, .cover:focus-visible:after { opacity: 1; }
+.card-copy { padding: 17px 17px 16px; }
+.card-copy h3 { font-size: 16px; margin: 0 0 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.genre { margin: 0; color: #a5b6d1; font-size: 9px; font-weight: 650; letter-spacing: 1.25px; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; }
+.play-small { background: #21395c; color: #e4f0ff; border: 1px solid #39608d; border-radius: 6px; padding: 7px 13px; font-size: 10px; font-weight: 700; }
+.play-small:hover { background: #335780; }
+.all-grid .game-card.compact .cover { aspect-ratio: 16/6.8; }
+.card-tools { position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; gap: 5px; }
+.card-tools button { display: grid; width: 29px; height: 29px; place-items: center; padding: 0; background: #081326eb; border: 1px solid #ffffff47; border-radius: 7px; color: #edf5ff; transition: opacity .18s, background .18s; }
+.card-tools .icon { width: 15px; height: 15px; }
+.card-tools .remove-game { opacity: 0; }
+.game-card:hover .remove-game, .game-card:focus-within .remove-game { opacity: 1; }
+.card-tools .remove-game:hover { background: #872e3b; border-color: #fa96a1; }
+.card-tools .favorite-game:hover { background: #2a4870; }
+.empty { grid-column: 1 / -1; padding: 29px 22px; border: 1px dashed #354c70; border-radius: 11px; color: #b0c1dc; line-height: 1.5; font-size: 13px; }
+.rail > .empty { width: min(calc(100vw - var(--sidebar-width) - 2 * var(--gutter)), 540px); }
+.activity-list { display: grid; gap: 7px; max-width: 1060px; }
+.activity-entry {
+  display: flex; align-items: center; text-align: left; gap: 13px; min-width: 0;
+  padding: 8px 13px 8px 8px; border: 1px solid #2a3c59; border-radius: 9px; background: #121f35; color: #e9f0fc;
+  transition: background .18s, border-color .18s;
+}
+.activity-entry:hover { border-color: #6084b7; background: #1b3151; }
+.activity-art { width: 78px; height: 37px; flex: none; border-radius: 5px; overflow: hidden; background: #0c1730; }
+.activity-art img, .activity-art svg { width: 100%; height: 100%; object-fit: cover; }
+.activity-entry strong { flex: 1; min-width: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-size: 13px; }
+.activity-entry time { color: #aebfdb; font-size: 12px; }
+.activity-entry .icon { width: 15px; height: 15px; color: #9cc2ee; }
+.detail-nav { margin-bottom: 14px; }
+.detail-nav button { padding: 8px 10px; font-size: 12px; }
+.detail-nav .icon { width: 15px; height: 15px; }
+.game-detail { margin-bottom: 16px; }
+.game-detail .hero-actions .device-support { margin-right: 3px; }
+.game-about { margin: 0 0 32px; padding: 22px 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.game-about h2 { font-size: 21px; margin: 0 0 10px; }
+.game-about p { max-width: 68ch; margin: 0; color: #b8c8df; line-height: 1.6; }
+.toast { position: fixed; left: 50%; bottom: 25px; transform: translateX(-50%); z-index: 30; padding: 13px 20px; max-width: calc(100vw - 30px); border-radius: 9px; border: 1px solid #557dab; background: #183355; box-shadow: 0 12px 40px #0009; font-size: 13px; }
+@media (max-width: 1050px) {
+  :root { --sidebar-width: 172px; }
+  .sidebar { padding-inline: 10px; }
+}
+@media (max-width: 820px) {
+  :root { --sidebar-width: 67px; }
+  .sidebar { padding-inline: 10px; }
+  .logo { justify-content: center; padding: 0; }
+  .logo-type, .nav-label, .nav button span, .sidebar-foot span { display: none; }
+  .nav button, .sidebar-foot { justify-content: center; padding-inline: 0; }
+}
+@media (max-width: 540px) {
+  :root { --gutter: 14px; }
+  .topbar { min-height: 65px; gap: 7px; }
+  .location .icon, .search kbd { display: none; }
+  .hero { min-height: 320px; padding: 27px 18px 56px; }
+  .hero-content { width: 95%; }
+  .hero-media { inset-inline-start: 0; }
+  .hero-shade { background: linear-gradient(90deg, #071226eb, #08152b70), linear-gradient(0deg, #071225, transparent 65%); }
+  .section-title { font-size: 20px; }
+  .section-actions { gap: 4px; }
+  .section-actions .view-all { padding-inline: 5px; }
+  .activity-entry { gap: 8px; padding-right: 8px; }
+  .activity-art { width: 49px; height: 31px; }
+  .activity-entry time { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.build-entry { min-width: 0; }
+.build-date { display: block; padding: 8px 2px 0; color: #a9bcda; font-size: 11px; }
+.game-detail .hero-media { inset-inline-start: 0; }
+.arcade-hero.game-detail { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 0; }
+.arcade-hero.game-detail .hero-light, .arcade-hero.game-detail .hero-shade { display: none; }
+.arcade-hero.game-detail .hero-media { position: relative; aspect-ratio: 8/3; background: #0b1424; }
+.arcade-hero.game-detail .hero-content { width: 100%; padding: 22px 26px; }
+.arcade-hero.game-detail .hero-content h1 { max-width: none; margin-top: 8px; font-size: clamp(35px, 4vw, 53px); }
+@media (max-width: 460px) {
+  .card-copy { padding: 10px; }
+  .card-foot { flex-wrap: wrap; }
+}
+.cover img.foamfall-cover,.hero-media img.foamfall-cover{display:block;object-fit:cover}
+.cover img.foamfall-cover{object-position:left center}
+.cover img.motor-dynasty-cover,.hero-media img.motor-dynasty-cover{object-fit:contain;background:#070b10}
+.order-hint{color:#8094b5;font-size:12px}.move-tools{display:flex;gap:5px;margin-bottom:12px;align-items:center;color:#8094b5;font-size:11px}.move-tools button{background:#19304f;border-radius:6px;padding:5px 10px}.drag-handle{cursor:grab;flex:1;user-select:none;touch-action:none}.all-grid .game-card{user-select:none}.game-card.dragging{opacity:.35}.game-card.drop-target{border-color:#86d5ff;box-shadow:0 0 0 2px #4da3ff}.all-grid .game-card{cursor:grab}.cover img{pointer-events:none}
+.cover img.traffic-jam-cover{object-fit:contain;background:#061426}.hero-media img.traffic-jam-cover{object-position:left center}
+.cover img.world-conquest-cover,.hero-media img.world-conquest-cover,.game-detail .hero-media img.world-conquest-cover{object-fit:contain;background:#07141d}
+.cover img.eight-ball-cover,.hero-media img.eight-ball-cover,.game-detail .hero-media img.eight-ball-cover{object-fit:contain;background:#123428}
+.cover:has(img.little-garden-cover) { background: #b1c66c url('./art/little-garden') center/cover; }
+.cover img.little-garden-cover { display: block; object-fit: contain; backdrop-filter: blur(14px); }
+.hero-media img.little-garden-cover,.game-detail .hero-media img.little-garden-cover { object-position: center; }
+.phone-availability { color: #b7cae4; font-size: 13px; }
+.arcade-card .cover,.all-grid .arcade-card.compact .cover{aspect-ratio:8/3}
+.arcade-card .cover img,.arcade-hero.game-detail .hero-media img{object-fit:contain;object-position:center}
+.cover img.fus-xi-cover,.game-detail .hero-media img.fus-xi-cover{object-fit:contain;background:#032635}
+.cover img.clash-cover,.hero-media img.clash-cover,.game-detail .hero-media img.clash-cover{object-fit:cover;object-position:center;background:#101722}
+.game-card:has(.clash-cover) .cover{aspect-ratio:8/3}
+.cover img.ko-cover,.game-detail .hero-media img.ko-cover{object-fit:contain;background:#180403}
+.cover img.afterburn-league-cover,.game-detail .hero-media img.afterburn-league-cover{object-fit:contain;background:#031023}
+.card-foot { gap: 8px; }
+.device-support { display: inline-flex; align-items: center; gap: 8px; }
+.device-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 24px;
+  color: #8794a8;
+  border-radius: 5px;
+  background: #071324;
+}
+.device-status.is-supported { color: #72e6a1; }
+.device-icon { display: block; box-sizing: border-box; position: relative; }
+.device-icon-cloud { width: 16px; height: 9px; border: 1.5px solid currentColor; border-radius: 8px; border-top: 0; }
+.device-icon-cloud::before { content: ""; position: absolute; width: 8px; height: 8px; left: 2px; top: -5px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 50% 50% 0 0; }
+.device-icon-cloud::after { content: ""; position: absolute; width: 7px; height: 7px; right: 1px; top: -4px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 50% 50% 0 0; }
+.device-icon-mac {
+  width: 14px;
+  height: 10px;
+  margin-bottom: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px 2px 0 0;
+}
+.device-icon-mac::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.device-icon-iphone {
+  width: 9px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 2.5px;
+}
+.device-icon-iphone::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 1px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.ai-credit{display:inline-flex;align-items:center;justify-content:center;width:25px;height:26px;flex:none}
+.ai-credit-mark{display:block;width:22px;height:22px;overflow:hidden}
+.ai-credit img{display:block;width:29px;height:29px;max-width:none;object-fit:contain;transform:translate(-3.5px,-3.5px)}
+.ai-credit-chatgpt{filter:drop-shadow(0 0 3px #00b58a88)}
+.ai-credit-claude{filter:drop-shadow(0 0 3px #db805d88)}
+
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo" aria-label="SG Game Hub">
+    <img class="logo-mark" src="./sg-logo.png" alt="">
+    <div class="logo-type"><span class="logo-name">SG</span><small>Game Hub</small></div>
+  </div>
+  <nav class="nav" id="navigation" aria-label="Library navigation"></nav>
+  <div class="sidebar-foot" id="platform"></div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <div class="location"><span id="page-location">Home</span></div>
+    <div class="top-spacer"></div>
+    <label class="search"><input id="search" type="search" placeholder="Search your games" aria-label="Search your games"><kbd aria-hidden="true">⌘ K</kbd></label>
+    <button type="button" id="refresh-hub" class="refresh-hub" title="Refresh Game Hub (⌘R)" aria-label="Refresh Game Hub"></button>
+  </header>
+  <main id="main">
+    <div class="detail-nav" id="detail-nav" hidden><button type="button" data-back>Back to library</button></div>
+    <section class="hero" id="hero" hidden></section>
+    <section class="game-about" id="game-about" aria-labelledby="about-title" hidden>
+      <h2 id="about-title"></h2>
+      <p id="about-description"></p>
+    </section>
+    <div id="home-shelves" hidden></div>
+    <section id="all-section" aria-labelledby="all-title" hidden>
+      <div class="view-heading">
+        <h1 class="view-title" id="all-title" tabindex="-1">All Games</h1>
+        <p class="order-hint" id="order-hint">Drag games to arrange your library, or use the arrows.</p>
+      </div>
+      <div class="all-grid" id="all-grid"></div>
+    </section>
+    <section id="collection" aria-labelledby="collection-title" hidden>
+      <div class="view-heading"><h1 class="view-title" id="collection-title" tabindex="-1"></h1></div>
+      <div class="collection-grid" id="collection-grid"></div>
+    </section>
+    <section id="activity" aria-labelledby="activity-title" hidden>
+      <div class="view-heading"><h1 class="view-title" id="activity-title" tabindex="-1">Activity</h1></div>
+      <div class="activity-list" id="activity-list"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+let games=[],view='home',query='',selectedId=null,ignoreCardClick=false;
+const buildUpdates = {
+  "overdrive-v": 1797185113,
+  "echo": 1796972621,
+  "alive": 1789624943,
+  "world-forge": 1790978996,
+  "estuary": 1789789208,
+  "minecraft-kingdoms": 1791518136,
+  "traffic-jam-simulator": 1794797122,
+  "overdrive-iv": 1796104460,
+  "highway-rush": 1795653479,
+  "motor-dynasty": 1793328362,
+  "world-conquest": 1794881256,
+  "hole-city": 1795729307,
+  "president-simulator": 1794797127,
+  "kitchen-riot": 1796183067,
+  "slice-master": 1795653479,
+  "burger-rush": 1795653479,
+  "tiny-hide-and-seek": 1795804639,
+  "redwood": 1791405111,
+  "police-patrol-simulator": 1793133987,
+  "overdrive": 1795835728,
+  "overdrive-ii": 1795981170,
+  "eight-ball": 1794904828,
+  "blacktide": 1792621894,
+  "pitchside": 1795296422,
+  "fus-xi": 1796715591,
+  "second-chance": 1791585396,
+  "apex-circuit": 1791516570,
+  "gp": 1793233790,
+  "armor-dynasty": 1793300541,
+  "overdrive-iii": 1796025812,
+  "afterburn-league": 1796360510,
+  "ko": 1796599593,
+  "stowaway": 1797210746,
+  "fus": 1796350925,
+  "foamfall": 1795645998,
+  "ben10-open-world": 1792190225
+};
+const posters={'colossus':'poster-colossus.png','outbreak':'poster-outbreak.png','multiverse-destruction-simulator':'poster-multiverse-destruction-simulator.png','tumble-rush':'poster-tumble-rush.png','m5-vehicle-test':'poster-m5-vehicle-test.png','clash':'poster-clash.png','overdrive-v':'poster-overdrive-v.png','the-collector':'poster-the-collector.png','echo':'poster-echo.png','fus-xi':'poster-fus-xi.png','ko':'poster-ko.png','afterburn-league':'poster-afterburn-league.png','stowaway':'poster-stowaway.png','kitchen-riot':'poster-kitchen-riot.png','overdrive-iv':'poster-overdrive-iv.png','overdrive-iii':'poster-overdrive-iii.png','overdrive-ii':'poster-overdrive-ii.png','overdrive':'poster-overdrive.png','tiny-hide-and-seek':'poster-tiny-hide-and-seek.png','slice-master':'poster-slice-master.png','highway-rush':'poster-highway-rush.png','color-switch':'poster-color-switch.png','hole-city':'poster-hole-city.png','burger-rush':'poster-burger-rush.png','little-garden':'poster-little-garden.jpg','pitchside':'poster-pitchside.png','eight-ball':'poster-eight-ball.png','world-conquest':'poster-world-conquest.png','traffic-jam-simulator':'poster-traffic-jam-simulator.png','president-simulator':'poster-president-simulator.png',foamfall:'poster-foamfall-v2.png','armor-dynasty':'poster-armor-dynasty.png',gp:'poster-gp.png','police-patrol':'poster-police-patrol.png','motor-dynasty':'poster-motor-dynasty.png',garage:'poster-second-chance.png',orchard:'poster-redwood.png',globe:'poster-world-forge.png',city:'poster-estuary.png',island:'poster-alive.png',fus:'poster-fus.png',apex:'poster-apex.png',minecraft:'poster-minecraft.png',blacktide:'poster-blacktide.png',ben10:'poster-ben10.png'};
+const desktopOrderKey = 'sg-mac-library-order-v1';
+posters.ufc='poster-ufc.png';
+posters['m5-vehicle-test']='poster-rush.png';
+let savedDisplayOrder = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(desktopOrderKey));
+  if (Array.isArray(stored)) savedDisplayOrder = stored;
+} catch {}
+
+function applyDisplayOrder(nativeGames) {
+  const byId = new Map([...nativeGames]
+    .reverse().map(game => [game.id, game]));
+  const placed = [];
+  for (const id of savedDisplayOrder) {
+    if (!byId.has(id)) continue;
+    placed.push(byId.get(id));
+    byId.delete(id);
+  }
+  return [...byId.values(), ...placed].reverse();
+}
+
+const panoramicCovers = new Set(["colossus","outbreak","multiverse-destruction-simulator","echo", "kitchen-riot","slice-master", "highway-rush", "color-switch", "hole-city", "burger-rush"]);
+const iphoneGames = new Set(['colossus','tumble-rush','m5-vehicle-test','clash','ko','afterburn-league','stowaway','kitchen-riot','tiny-hide-and-seek','slice-master','highway-rush','color-switch','hole-city','burger-rush','little-garden', 'pitchside', 'fus', 'gp', 'eight-ball', 'apex-circuit', 'second-chance', 'blacktide', 'redwood', 'president-simulator', 'motor-dynasty']);
+
+function deviceSupport(game) {
+ if (game.id === 'ufc') iphoneGames.add('ufc');
+ const devices = [
+  {name: 'Mac', icon: 'mac', supported: (game.id!=='color-switch'||game.updatedGame)&&game.available},
+  {name: 'iPhone', icon: 'iphone', supported: game.iPhoneSupported ?? iphoneGames.has(game.id)}
+ ];
+ const status = devices.map(({name, icon, supported}) => {
+  const label = name + (supported ? ': playable' : ': unavailable');
+  const stateClass = supported ? ' is-supported' : '';
+  return '<span class="device-status' + stateClass + '" role="img" aria-label="' + label +
+   '" title="' + label + '"><span class="device-icon device-icon-' + icon +
+   '" aria-hidden="true"></span></span>';
+ }).join('');
+ const credits = {"colossus":["claude"],"outbreak":["claude"],"multiverse-destruction-simulator":["claude"],"m5-vehicle-test":["chatgpt","claude"],"tumble-rush":["chatgpt","claude"],"clash":["claude"],"overdrive-v":["chatgpt"],"echo":["claude"],"the-collector":["chatgpt"],"fus-xi":["chatgpt","claude"],"ko":["claude"],"afterburn-league":["claude"],"stowaway":["chatgpt","claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
+ if (game.id === 'ufc') credits.push('claude');
+ const badges = credits.map(ai => {
+  const name = ai === 'chatgpt' ? 'ChatGPT' : 'Claude';
+  return '<span class="ai-credit ai-credit-' + ai + '" title="Made with ' + name + '" role="img" aria-label="Made with ' + name + '"><span class="ai-credit-mark"><img src="ai-' + ai + '.png" alt="" aria-hidden="true"></span></span>';
+ }).join('');
+ return '<span class="device-support">' + status + badges + '</span>';
+}
+
+const descriptions = {"colossus":"Choose a superpowered fighter and battle in 3D arenas. Play with mouse and keyboard on Mac or touch controls on iPhone.",
+  "outbreak": "Explore a 3D zombie outbreak and fight to survive. Available on Mac only.",
+  "multiverse-destruction-simulator": "Fly a warship between 120 parallel Earths and unleash 20 weapons, from missiles to black holes. Explore a 3D space destruction sandbox with shields, hyperspace jumps and colliding worlds. Available on Mac only.",
+  "m5-vehicle-test": "Hit the strip, nail your shifts, and race for the win.",
+"tumble-rush":"Race through colorful obstacle courses in a 3D party royale. 40 contestants, five rounds, one crown. Keyboard controls on Mac; touch controls on iPhone.",
+  "clash": "Build armies from across the ages, command knights, tanks, mechs and dragons, and watch physics-driven battles unfold.",
+  "fus-xi": "Build a player career and take the pitch in 3D matches, or create your own clubs and leagues.",
+"ko":"Create a fighter and build a boxing career. Train, book bouts, and climb the rankings. On Mac, open Friendly Match to box a friend over Wi-Fi.",
+"afterburn-league":"Boost into car soccer in Afterburn League. Play the 3D Mac edition with keyboard controls, or the touch edition on iPhone.",
+"stowaway":"Aboard the starliner Halcyon, complete tasks, watch the crew, and vote out the impostors. Play offline with a simulated crew, or choose Play Online to invite 2–12 friends on the same Wi-Fi using a QR code. Move with WASD or the arrow keys; E or Space to use, R to report, and Shift to walk.",
+"kitchen-riot":"Fast, colorful 3D pickleball. Play the CPU on three difficulty levels or challenge a friend in local split screen on Mac. Move, aim, charge a powerful swing or drop a soft dink. On iPhone, play directly with the thumbstick and SWING / DINK buttons; landscape recommended. First to 11, win by 2.",
+"overdrive-v":"Walk or drive Downtown Burbank between Olive and Orange Grove. Run a courier route, beat a time trial and customize your cars.",
+"overdrive-iv":"Drive a new city inspired by New York, repair crash damage, and take a fishing boat out from Cargo Docks.",
+"overdrive-iii":"Drive across the city, store your cars at home, and fly the OS427 from the airport.",
+"overdrive":"Explore a coastal city, drive and customize cars, and take on streets, highways, and racetracks.",
+"tiny-hide-and-seek":"Hide as tiny people in a giant living room, then take turns searching under the couch, inside shoes, and around oversized furniture.",
+"slice-master":"Swipe through flying fruit, chain clean cuts and dodge bombs. Play Classic, Timed or Zen and unlock new blades and backdrops.",
+"highway-rush":"Change lanes, dodge traffic and collect gold on five highways. Tune and paint cars in the garage, then take on the daily challenge.",
+"color-switch":"Tap to hop through matching neon bars. Land and wait for your color, then collect prisms and diamonds in Endless, Level or Challenge mode.",
+"hole-city":"Explore five angled city districts with waterfronts, curved streets and tall buildings. Grow your hole and outscore five AI rivals.",
+"burger-rush":"Follow pictured order tickets, work the grill and serve burgers with sides. Earn tips, upgrade your restaurant and unlock new locations.",
+
+  "little-garden": "Grow flowers, customize your gardener, meet animal visitors, and try garden puzzles on iPhone or iPad.",
+  "pitchside": "Follow simulated football matches, make picks, and build your in-game bankroll.",
+  "eight-ball":"Rack up for 1-on-1 pool, pass-and-play, or solo practice. Earn levels and unlock new table finishes and cues.",
+  "world-conquest": "Choose any of 195 nations. Command armies, forge alliances, and conquer the world one region at a time.",
+  "traffic-jam-simulator": "Clear the rush-hour gridlock in Port Meridian by building roads and changing signs and signals.",
+  "president-simulator": "Build a presidential campaign, win the Electoral College, and govern through crises and midterms. Rebuild after a loss and shape your legacy across two elected terms.",
+  "alive": "Follow Pip, an AI-driven character living on a simulated island. Shape the surroundings, place objects, and see how Pip responds to the world. Connect an AI model to bring Pip to life.",
+  "world-forge": "Create a world from scratch, place kingdoms, and watch villages grow. Build roads and forests, change the terrain, or steer neighboring kingdoms toward war or peace.",
+  "estuary": "Build a city in a 3D valley. Lay roads, plan neighborhoods, and manage your budget as the city grows. You can also explore a working sample city before starting your own.",
+  "minecraft-kingdoms": "Survive in a block world and build a kingdom of your own. Start with a foothold and expand it as you explore and build.",
+  "motor-dynasty": "Design cars and run your own manufacturer. Build out your lineup and grow the company across generations in a timeline with no fixed ending year.",
+  "redwood": "Walk the orchard in first person and pick red apples by hand. Harvest across 16 plots and earn one coin for every apple you sell.",
+  "police-patrol-simulator": "Get behind the wheel of a patrol car and drive through Port Halden in third person. Respond to calls across the open city and build your police career.",
+  "blacktide": "Choose an operator and fight through the island to take back the coast. This version includes the Operators & Airlift update.",
+  "second-chance": "Buy damaged cars, salvage compatible parts, and repair the vehicles by hand. Sell the finished cars for a profit and put the money toward your next project.",
+  "apex-circuit": "Take to the track in a racing adventure with a story. Race the circuit and follow the journey home.",
+  "gp": "Open packs and build your Golden Pulls card collection. Chase rare cards, take on bosses, and spend your coins on the prize wheel.",
+  "armor-dynasty": "Design and assemble powered armor in a 3D workshop with ATLAS. Test your suit in combat, then repair it, research upgrades, and rebuild for the next fight.",
+  "fus": "Run your own football universe. Create clubs and leagues, then simulate seasons to see how the competition develops.",
+  "foamfall": "Drop onto the island, scavenge for weapons and gear, and fight to be the last one standing. Choose where to land and adapt to what you find.",
+  "ben10-open-world": "Explore an open world as Ben and use the Omnitrix to transform into aliens. Pick up your V34 adventure from your SG save."
+};
+function send(action,id){window.SGWeb?.send(action,id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fallbackArt(type){if(type==='garage')return `<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="garage"><stop stop-color="#174574"/><stop offset="1" stop-color="#08162b"/></radialGradient></defs><rect width="600" height="300" fill="url(#garage)"/><g opacity=".22" stroke="#4383bd"><path d="M0 50H600M0 100H600M0 150H600M0 200H600M0 250H600M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300M400 0V300M450 0V300M500 0V300M550 0V300"/></g><path d="M90 192l35-58 196-12 80 44 99 12 19 53H86z" fill="#102941" stroke="#93cfff" stroke-width="2"/><path d="M151 136l25-35h113l51 35z" fill="#143b63" stroke="#a0d8ff"/><path d="M180 106l-7 27m60-29v30m57-28 33 30M116 168l92-8 171 10 73 24" stroke="#62acdf" fill="none"/><circle cx="167" cy="221" r="31" fill="#061322" stroke="#5e9ac5" stroke-width="3"/><circle cx="427" cy="223" r="32" fill="#061322" stroke="#5e9ac5" stroke-width="3"/></svg>`;return `<svg viewBox="0 0 600 300" aria-hidden="true"><defs><radialGradient id="generic"><stop stop-color="#1f5797"/><stop offset="1" stop-color="#071327"/></radialGradient></defs><rect width="600" height="300" fill="url(#generic)"/><circle cx="300" cy="150" r="88" fill="none" stroke="#79bfff"/><ellipse cx="300" cy="150" rx="160" ry="48" transform="rotate(-24 300 150)" fill="none" stroke="#4d91d8"/></svg>`}
+function art(game){let src=game.cover||posters[game.art];return src?`<img class="${game.art==='clash'?'clash-cover':game.art==='fus-xi'?'fus-xi-cover':game.art==='ko'?'ko-cover':game.art==='afterburn-league'?'afterburn-league-cover':game.art==='little-garden'?'little-garden-cover':game.art==='eight-ball'?'eight-ball-cover':game.art==='world-conquest'?'world-conquest-cover':game.art==='traffic-jam-simulator'?'traffic-jam-cover':game.art==='motor-dynasty'?'motor-dynasty-cover':game.art==='foamfall'?'foamfall-cover':''}" decoding="async" loading="lazy" src="${src}" alt="">`:fallbackArt(game.art)}
+const $ = id => document.getElementById(id);
+const glyphs = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  grid: '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><rect x="14.5" y="14.5" width="6" height="6" rx="1"/>',
+  heart: '<path d="M20.8 5.9c-2.2-2.2-5.9-1.7-8.8 1.5-2.9-3.2-6.6-3.7-8.8-1.5-2.3 2.3-1.7 5.9.7 8.2L12 21l8.1-6.9c2.4-2.3 3-5.9.7-8.2Z"/>',
+  activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+  star: '<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  mac: '<rect x="5" y="5" width="14" height="11" rx="1.2"/><path d="M2.5 19h19"/>',
+  search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/>',
+  refresh: '<path d="M19.5 10A7.5 7.5 0 1 0 19 16m.5-11v5H15"/>',
+  left: '<path d="m14.5 6-6 6 6 6"/>',
+  right: '<path d="m9.5 6 6 6-6 6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+  external: '<path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>'
+};
+function icon(name) {
+  if (name === 'ssmu') return '<span class="icon icon-ssmu" aria-hidden="true"></span>';
+  return `<svg class="icon icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${glyphs[name]}</svg>`;
+}
+const navigation = [
+  {id:'home', label:'Home', icon:'home'},
+  {id:'all', label:'All Games', icon:'grid'},
+  {id:'favorites', label:'Favorites', icon:'heart'},
+  {id:'activity', label:'Activity', icon:'activity'},
+  {id:'ssmu', label:'SSMU', icon:'ssmu'}
+];
+const shelves = [
+  {id:'continue', label:'Continue Playing', empty:'Games you play on this Mac will appear here.'},
+  {id:'featured', label:'Featured Games', empty:'There are no featured games in your library yet.'},
+  {id:'favorites', label:'Favorites', empty:'Select the heart on any game to add it to this shelf.'},
+  {id:'updated', label:'Recently Updated', empty:'There are no recorded build updates in your library yet.'}
+];
+const featuredIds = ['fus-xi', 'ko', 'afterburn-league', 'stowaway', 'overdrive-iv', 'kitchen-riot'];
+const favoritesKey = 'sg-mac-favorites-v1';
+const activityKey = 'sg-mac-activity-v1';
+const historyLimit = 150;
+let favorites = new Set(readArray(favoritesKey));
+let activityLog = readArray(activityKey).filter(entry =>
+  entry && typeof entry.id === 'string' && Number.isFinite(entry.when) && entry.when > 0
+);
+let previousSessions = new Map();
+let receivedLibrary = false;
+let spotlightId = null;
+let heroKey = '';
+let returnTarget = null;
+let toastTimer;
+const dateTime = new Intl.DateTimeFormat(undefined, { dateStyle:'medium', timeStyle:'short' });
+const dateOnly = new Intl.DateTimeFormat(undefined, { dateStyle:'medium' });
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function readArray(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(value)) return value;
+  } catch {}
+  return [];
+}
+function saveList(key, list) {
+  try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
+}
+function showToast(message) {
+  clearTimeout(toastTimer);
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(() => toast.hidden = true, 4500);
+}
+function gameById(id) {
+  return games.find(game => game.id === id);
+}
+function canPlay(game) {
+  return game.available && game.kind !== 'mobile' && (game.id !== 'color-switch'||game.updatedGame);
+}
+function buildTime(game) {
+  const value = game.updatedAt ?? buildUpdates[game.id];
+  return typeof value === 'number' ? value : Date.parse(value) / 1000;
+}
+function dateLabel(seconds, formatter) {
+  return formatter.format(new Date(seconds * 1000));
+}
+function empty(message) {
+  return `<div class="empty">${esc(message)}</div>`;
+}
+function favoriteButton(game, className) {
+  const name = esc(game.name);
+  return `<button type="button" class="${className}" data-favorite="${esc(game.id)}" aria-label="Favorite ${name}" title="${favorites.has(game.id)?'Remove from Favorites':'Add to Favorites'}" aria-pressed="${favorites.has(game.id)}">${icon('heart')}</button>`;
+}
+function card(game, compact = false) {
+  const id = esc(game.id);
+  const name = esc(game.name);
+  const movement = compact ? `<div class="move-tools"><span class="drag-handle" aria-hidden="true">⠿ Move</span><button data-move="${id}" data-direction="-1" aria-label="Move ${name} earlier" title="Move earlier">←</button><button data-move="${id}" data-direction="1" aria-label="Move ${name} later" title="Move later">→</button></div>` : '';
+  return `<article data-game-id="${id}" class="game-card${compact?' compact':''}${panoramicCovers.has(game.id)?' arcade-card':''}">
+    <div class="card-tools"><button type="button" class="remove-game" data-remove="${id}" aria-label="Remove ${name} from SG" title="Remove from SG">${icon('close')}</button>${favoriteButton(game, 'favorite-game')}</div>
+    <button class="cover" data-details="${id}" aria-label="View ${name} details">${art(game)}</button>
+    <div class="card-copy">${movement}<h3 title="${name}">${name}</h3><p class="genre" title="${esc(game.subtitle)}">${esc(game.subtitle)}</p>
+    <div class="card-foot">${deviceSupport(game)}<button class="play-small" data-details="${id}">Details →</button></div></div>
+  </article>`;
+}
+function playAction(game, resume) {
+  if (game.id === 'color-switch'&&!game.updatedGame) return '<span class="phone-availability">Available on iPhone</span>';
+  if (game.id === 'little-garden'&&!game.updatedGame) return '<span class="phone-availability">Playable on iPhone and iPad</span>';
+  const available = canPlay(game);
+  const label = game.offlineReady ? (resume ? 'Continue' : 'Play offline') : 'Download & play';
+  return `<button class="primary" data-play="${esc(game.id)}" ${available?'':'disabled'}>${available ? icon(game.kind === 'native' ? 'external' : 'play') + label : 'Unavailable'}</button>`;
+}
+function currentGame(sections) {
+  return sections.continue[0] || games.filter(game => game.lastPlayed > 0).sort((a,b) => b.lastPlayed-a.lastPlayed)[0];
+}
+function heroSlides(sections) {
+  const current = currentGame(sections);
+  const featured = sections.featured.slice(0, 4);
+  if (!current) return featured;
+  return [current, ...featured.filter(game => game.id !== current.id)].slice(0, 4);
+}
+function renderHero(selected, slides, current) {
+  const hero = $('hero');
+  const game = selected || slides.find(entry => entry.id === spotlightId) || slides[0];
+  const isCurrent = !selected && game?.id === current?.id;
+  hero.hidden = !game;
+  if (!game) { heroKey = ''; return; }
+  const key = JSON.stringify([game.id, game.available, isCurrent, !!selected, slides.map(slide => slide.id)]);
+  if (key === heroKey) return;
+  heroKey = key;
+  const active = document.activeElement;
+  const activeStep = hero.contains(active) ? active.dataset.heroStep : undefined;
+  const activeSlide = hero.contains(active) ? active.dataset.spotlight : undefined;
+  const activeFavorite = hero.contains(active) && active.hasAttribute('data-favorite');
+  const activeDetails = hero.contains(active) && active.hasAttribute('data-details');
+  const description = Object.hasOwn(descriptions, game.id) ? descriptions[game.id] : '';
+  const showFullCover = selected && panoramicCovers.has(game.id);
+  hero.className = `hero ${selected?'game-detail':'home-hero'}${showFullCover?' arcade-hero':''}`;
+  hero.setAttribute('aria-label', selected ? 'Game details' : 'Game spotlight');
+  hero.removeAttribute('data-animate');
+  const carousel = !selected && slides.length > 1 ? `<div class="hero-footer" aria-label="Game spotlight controls">
+    <button type="button" class="hero-arrow" data-hero-step="-1" aria-label="Previous spotlight">${icon('left')}</button>
+    <div class="hero-indicators">${slides.map(slide => `<button type="button" data-spotlight="${esc(slide.id)}" aria-label="Show ${esc(slide.name)}" aria-current="${slide.id === game.id}"></button>`).join('')}</div>
+    <button type="button" class="hero-arrow" data-hero-step="1" aria-label="Next spotlight">${icon('right')}</button>
+  </div>` : '';
+  hero.innerHTML = `<div class="hero-light" aria-hidden="true">${art(game)}</div>
+    <div class="hero-media" aria-hidden="true">${art(game)}</div><div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="kicker">${selected?esc(game.subtitle):isCurrent?icon('clock')+'Currently Playing':icon('star')+'Featured Game'}</div>
+      <h1 tabindex="-1">${esc(game.name)}</h1>
+      ${!selected && description ? `<p>${esc(description)}</p>` : ''}
+      <div class="hero-actions">${selected?deviceSupport(game):''}${playAction(game, isCurrent)}
+        ${selected?'':`<button class="secondary" data-details="${esc(game.id)}">${icon('info')} Details</button>`}
+        ${favoriteButton(game,'hero-favorite')}
+      </div>
+    </div>${carousel}`;
+  if (!selected) hero.setAttribute('data-animate', '');
+  if (activeStep !== undefined) hero.querySelector(`[data-hero-step="${activeStep}"]`)?.focus({preventScroll:true});
+  if (activeSlide !== undefined) findControl(hero, 'spotlight', activeSlide)?.focus({preventScroll:true});
+  if (activeFavorite) hero.querySelector('[data-favorite]')?.focus({preventScroll:true});
+  if (activeDetails && !selected) hero.querySelector('[data-details]')?.focus({preventScroll:true});
+}
+function displayedSections() {
+  const availableFeatured = featuredIds.map(gameById).filter(game => game && canPlay(game));
+  const displayOrder = [...games].reverse();
+  return {
+    continue: games.filter(game => game.lastPlayed > 0 && canPlay(game)).sort((a,b) => b.lastPlayed - a.lastPlayed),
+    featured: availableFeatured.length ? availableFeatured : displayOrder.filter(canPlay).slice(0, 6),
+    favorites: displayOrder.filter(game => favorites.has(game.id)),
+    updated: games.filter(game => buildTime(game) > 0).sort((a,b) => buildTime(b) - buildTime(a))
+  };
+}
+function listActivity() {
+  const unique = new Map();
+  const byId = new Map(games.map(game => [game.id, game]));
+  for (const {id, when} of [...activityLog, ...games.map(game => ({id:game.id, when:game.lastPlayed}))]) {
+    if (byId.has(id) && when > 0) unique.set(id + ':' + when, {game:byId.get(id), when});
+  }
+  return [...unique.values()].sort((a,b) => b.when - a.when).slice(0, historyLimit);
+}
+function activityRow({game, when}) {
+  const date = new Date(when * 1000);
+  return `<button type="button" class="activity-entry" data-details="${esc(game.id)}">
+    <span class="activity-art" aria-hidden="true">${art(game)}</span>
+    <strong>${esc(game.name)}</strong><time datetime="${date.toISOString()}">${esc(dateLabel(when, dateTime))}</time>${icon('right')}
+  </button>`;
+}
+function updateRailControls(rail) {
+  const section = rail.parentElement;
+  const max = rail.scrollWidth - rail.clientWidth;
+  section.querySelector('[data-rail-step="-1"]').disabled = rail.scrollLeft < 2;
+  section.querySelector('[data-rail-step="1"]').disabled = max - rail.scrollLeft < 2;
+}
+function drawShelf(shelf, rows) {
+  const rail = $(shelf.id + '-grid');
+  const cards = rows.slice(0, shelf.id === 'updated' ? 12 : 10);
+  const position = rail.scrollLeft;
+  rail.innerHTML = cards.map(game => collectionCard(game, shelf.id)).join('') || empty(shelf.empty);
+  rail.scrollLeft = position;
+  rail.parentElement.querySelector('[data-open-view]').hidden = !rows.length;
+  updateRailControls(rail);
+}
+function collectionCard(game, shelf) {
+  if (shelf !== 'updated') return card(game);
+  const time = buildTime(game);
+  return `<div class="build-entry">${card(game)}<time class="build-date" datetime="${new Date(time * 1000).toISOString()}">${esc(dateLabel(time, dateOnly))}</time></div>`;
+}
+function render() {
+  const selected = gameById(selectedId);
+  if (!selected) selectedId = null;
+  const search = query.trim().toLowerCase();
+  const screen = search ? 'search' : view;
+  const ssmu = !selected && screen === 'ssmu';
+  send(ssmu ? 'showSSMU' : 'hideSSMU', String(document.querySelector('.sidebar').getBoundingClientRect().width));
+  $('search').closest('.search').hidden = ssmu;
+  const home = !selected && screen === 'home';
+  const all = !selected && (screen === 'all' || screen === 'search');
+  const sections = displayedSections();
+  const collection = !selected && shelves.find(shelf => shelf.id === screen);
+  const nav = navigation.find(entry => entry.id === screen);
+  const label = selected?.name || nav?.label || collection?.label || 'Search';
+  $('page-location').textContent = label;
+  for (const button of $('navigation').querySelectorAll('button')) {
+    const current = button.dataset.openView === screen || (screen === 'search' && button.dataset.openView === 'all');
+    button.classList.toggle('active', current);
+    if (current) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+
+  $('detail-nav').hidden = !selected;
+  $('game-about').hidden = !selected;
+  if (selected) {
+    $('about-title').textContent = 'About ' + selected.name;
+    $('about-description').textContent = Object.hasOwn(descriptions, selected.id) ? descriptions[selected.id] : 'This game is part of your local SG library.';
+  }
+  const slides = home ? heroSlides(sections) : [];
+  renderHero(selected, slides, currentGame(sections));
+
+  $('home-shelves').hidden = !home;
+  if (home) for (const shelf of shelves) drawShelf(shelf, sections[shelf.id]);
+
+  $('all-section').hidden = !all;
+  if (all) {
+    const matching = [...games].reverse().filter(game => game.name.toLowerCase().includes(search));
+    $('all-title').textContent = search ? 'Search Results' : 'All Games';
+    $('order-hint').hidden = !matching.length;
+    $('all-grid').innerHTML = matching.map(game => card(game,true)).join('') || empty(search ? 'No games match your search.' : 'Your library is empty.');
+  }
+
+  $('collection').hidden = !collection;
+  if (collection) {
+    $('collection-title').textContent = collection.label;
+    $('collection-grid').innerHTML = sections[screen].map(game => collectionCard(game, screen)).join('') || empty(collection.empty);
+  }
+
+  $('activity').hidden = !!selected || screen !== 'activity';
+  if (!$('activity').hidden) $('activity-list').innerHTML = listActivity().map(activityRow).join('') || empty('Your play history will appear here.');
+}
+function findControl(container, key, id) {
+  return [...container.querySelectorAll(`[data-${key}]`)].find(button => button.getAttribute('data-' + key) === id);
+}
+function rememberSessions(nextGames) {
+  if (receivedLibrary) {
+    const sessions = nextGames.filter(game => game.lastPlayed > (previousSessions.get(game.id) || 0));
+    if (sessions.length) {
+      const existing = new Map(activityLog.map(entry => [entry.id + ':' + entry.when, entry]));
+      for (const game of sessions) {
+        for (const when of [previousSessions.get(game.id), game.lastPlayed]) {
+          if (when > 0) existing.set(game.id + ':' + when, {id:game.id, when});
+        }
+      }
+      activityLog = [...existing.values()].sort((a,b) => b.when-a.when).slice(0, historyLimit);
+      saveList(activityKey, activityLog);
+    }
+  }
+  previousSessions = new Map(nextGames.map(game => [game.id, game.lastPlayed]));
+  receivedLibrary = true;
+}
+window.receiveLibrary = payload => {
+  const reload = $('refresh-hub');
+  reload.disabled = Boolean(payload.updating);
+  if (payload.updating) reload.setAttribute('aria-busy','true');
+  else reload.removeAttribute('aria-busy');
+  for (const game of payload.games) if (game.description) descriptions[game.id] = game.description;
+  if (!payload.games.some(game => game.id === 'ufc')) payload.games.push({id:'ufc',name:'UFC',subtitle:'MMA · CAREER & FIGHT SIMULATOR',description:'Build your fighter, train between bouts, and climb through a full UFC-style career.',art:'ufc',available:true,lastPlayed:0,kind:'web'});
+  const rush = payload.games.find(game => game.id === 'm5-vehicle-test');
+  if (rush) { rush.name = 'Rush'; rush.subtitle = 'DRAG RACING'; }
+  rememberSessions(payload.games);
+  games = applyDisplayOrder(payload.games);
+  render();
+  if (payload.message) showToast(payload.message);
+};
+function openDetails(id, trigger) {
+  if (!gameById(id)) return;
+  returnTarget = {
+    container: trigger?.closest('.rail, .collection-grid, .all-grid, .activity-list, .hero')?.id,
+    x: trigger?.closest('.rail')?.scrollLeft || 0,
+    y: window.scrollY
+  };
+  selectedId = id;
+  render();
+  window.scrollTo(0,0);
+  $('hero').querySelector('h1')?.focus({preventScroll:true});
+}
+function closeDetails() {
+  const id = selectedId;
+  selectedId = null;
+  render();
+  const section = returnTarget?.container ? $(returnTarget.container) : null;
+  if (section?.classList.contains('rail')) section.scrollLeft = returnTarget.x;
+  if (section) findControl(section, 'details', id)?.focus({preventScroll:true});
+  window.scrollTo(0, returnTarget?.y || 0);
+  returnTarget = null;
+}
+function changeView(next) {
+  view = next;
+  query = '';
+  $('search').value = '';
+  selectedId = null;
+  render();
+  window.scrollTo(0,0);
+}
+function toggleFavorite(button) {
+  const id = button.dataset.favorite;
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  saveList(favoritesKey, [...favorites]);
+  if (!selectedId && view === 'favorites' && !query.trim() && !favorites.has(id)) {
+    render();
+    ($('collection-grid').querySelector('[data-favorite]') || $('collection-title')).focus({preventScroll:true});
+    return;
+  }
+  for (const control of document.querySelectorAll('[data-favorite]')) {
+    if (control.dataset.favorite !== id) continue;
+    control.setAttribute('aria-pressed', favorites.has(id));
+    control.title = favorites.has(id) ? 'Remove from Favorites' : 'Add to Favorites';
+  }
+  if (!$('home-shelves').hidden) {
+    const fromFavoriteShelf = $('favorites-grid').contains(button);
+    drawShelf(shelves.find(shelf => shelf.id === 'favorites'), displayedSections().favorites);
+    if (fromFavoriteShelf) {
+      (findControl($('favorites-grid'), 'favorite', id) || $('favorites-title')).focus({preventScroll:true});
+    }
+  }
+}
+function shiftSpotlight(step) {
+  const sections = displayedSections();
+  const slides = heroSlides(sections);
+  if (!slides.length) return;
+  const active = slides.findIndex(slide => slide.id === (spotlightId || slides[0].id));
+  spotlightId = slides[(Math.max(0,active) + step + slides.length) % slides.length].id;
+  render();
+}
+function shiftRail(button) {
+  const rail = $(button.getAttribute('aria-controls'));
+  const distance = rail.querySelector('.game-card')?.offsetWidth || rail.clientWidth;
+  rail.scrollBy({left:Number(button.dataset.railStep) * (distance + 17), behavior:reducedMotion.matches?'instant':'smooth'});
+}
+function buildInterface() {
+  $('navigation').innerHTML = navigation.map(item => `<button type="button" data-open-view="${item.id}" aria-label="${item.label}" title="${item.label}">${icon(item.icon)}<span>${item.label}</span></button>`).join('');
+  $('platform').innerHTML = icon('mac') + '<span>SG for Mac</span>';
+  $('page-location').insertAdjacentHTML('beforebegin', icon('home'));
+  $('search').insertAdjacentHTML('beforebegin', icon('search'));
+  $('refresh-hub').innerHTML = icon('refresh');
+  $('detail-nav').querySelector('button').insertAdjacentHTML('afterbegin', icon('left'));
+  $('home-shelves').innerHTML = shelves.map(shelf => `<section class="section" aria-labelledby="${shelf.id}-title">
+    <div class="section-head"><h2 class="section-title" tabindex="-1" id="${shelf.id}-title">${shelf.label}</h2>
+    <div class="section-actions">
+      <button class="view-all" data-open-view="${shelf.id}" aria-label="View all ${shelf.label}">View all ${icon('right')}</button>
+      <button class="rail-arrow" data-rail-step="-1" aria-label="Scroll ${shelf.label} left" aria-controls="${shelf.id}-grid">${icon('left')}</button>
+      <button class="rail-arrow" data-rail-step="1" aria-label="Scroll ${shelf.label} right" aria-controls="${shelf.id}-grid">${icon('right')}</button>
+    </div></div>
+    <div class="rail" id="${shelf.id}-grid"></div>
+  </section>`).join('');
+  const observer = new ResizeObserver(entries => {
+    for (const entry of entries) updateRailControls(entry.target);
+  });
+  for (const rail of $('home-shelves').querySelectorAll('.rail')) {
+    rail.addEventListener('scroll', () => updateRailControls(rail), {passive:true});
+    observer.observe(rail);
+  }
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) {
+    const tile = event.target.closest('[data-game-id]');
+    if (tile && !ignoreCardClick) openDetails(tile.dataset.gameId, tile);
+    return;
+  }
+  const {details, move, direction, play, remove, openView, favorite, spotlight, heroStep, railStep} = button.dataset;
+  if (button.hasAttribute('data-back')) return closeDetails();
+  if (details) return openDetails(details, button);
+  if (move) return moveBy(move, Number(direction));
+  if (play) return send('play', play);
+  if (remove) return send('remove', remove);
+  if (favorite) return toggleFavorite(button);
+  if (heroStep) return shiftSpotlight(Number(heroStep));
+  if (spotlight) { spotlightId = spotlight; return render(); }
+  if (railStep) return shiftRail(button);
+  if (openView) {
+    changeView(openView);
+    if (!button.closest('#navigation')) document.querySelector('main > section:not([hidden]) h1')?.focus({preventScroll:true});
+  }
+});
+document.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && view !== 'ssmu') {
+    event.preventDefault();
+    $('search').focus();
+    $('search').select();
+  } else if (event.key === 'Escape' && selectedId) {
+    event.preventDefault();
+    closeDetails();
+  }
+});
+$('search').addEventListener('input', event => {
+  selectedId = null;
+  query = event.target.value;
+  render();
+  window.scrollTo(0,0);
+});
+$('refresh-hub').addEventListener('click', () => {
+  const button = $('refresh-hub');
+  button.disabled = true;
+  button.setAttribute('aria-busy','true');
+  showToast('Refreshing Game Hub…');
+  send('refresh');
+
+});
+buildInterface();
+render();
+function persistOrder(displayOrder){
+ savedDisplayOrder=displayOrder.map(game=>game.id);
+ try { localStorage.setItem(desktopOrderKey, JSON.stringify(savedDisplayOrder)); } catch {}
+ games=[...displayOrder].reverse();
+ window.webkit?.messageHandlers?.sg?.postMessage({action:'reorder',ids:JSON.stringify(games.map(g=>g.id))});
+ render();
+}
+function moveBy(id,delta){const order=[...games].reverse();const i=order.findIndex(g=>g.id===id),j=i+delta;if(i<0||j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];persistOrder(order);const button=[...document.querySelectorAll('[data-move]')].find(b=>b.dataset.move===id&&Number(b.dataset.direction)===delta);button?.focus()}
+let drag=null;
+const grid=document.getElementById('all-grid');
+grid.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;const card=e.target.closest('[data-game-id]');if(!card)return;drag={id:card.dataset.gameId,x:e.clientX,y:e.clientY,active:false,target:null};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.active=true;const source=[...grid.children].find(c=>c.dataset.gameId===drag.id);source?.classList.add('dragging');const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#all-grid [data-game-id]');drag.target=target?.dataset.gameId;grid.querySelectorAll('.drop-target').forEach(c=>c.classList.remove('drop-target'));if(target&&drag.target!==drag.id)target.classList.add('drop-target');if(e.clientY>innerHeight-55)window.scrollBy(0,16);if(e.clientY<120)window.scrollBy(0,-16)});
+function finishDrag(commit){const current=drag;drag=null;if(current?.active){ignoreCardClick=true;setTimeout(()=>ignoreCardClick=false,0)}grid.querySelectorAll('.dragging,.drop-target').forEach(c=>c.classList.remove('dragging','drop-target'));if(!commit||!current?.active||!current.target||current.id===current.target)return;const order=[...games].reverse();const from=order.findIndex(g=>g.id===current.id),to=order.findIndex(g=>g.id===current.target);if(from<0||to<0)return;const [moved]=order.splice(from,1);order.splice(to,0,moved);persistOrder(order)}
+document.addEventListener('pointerup',()=>finishDrag(true));document.addEventListener('pointercancel',()=>finishDrag(false));window.addEventListener('blur',()=>finishDrag(false));
+</script>
+<script src="./offline.js"></script>
+</body>
+</html>
+
+<style>.cover img[src="poster-tumble-rush.png"],.hero-media img[src="poster-tumble-rush.png"]{object-fit:contain;object-position:center;background:#198cdd}</style>
+
+<style>.cover img[src="poster-rush.png"],.hero-media img[src="poster-rush.png"]{object-fit:contain;object-position:center;background:#090909}</style>
+
+<script>new ResizeObserver(() => { if (view === 'ssmu' && !query.trim()) send('showSSMU', String(document.querySelector('.sidebar').getBoundingClientRect().width)); }).observe(document.querySelector('.sidebar'));</script>
+
+<style>.cover img[src="poster-multiverse-destruction-simulator.png"],.hero-media img[src="poster-multiverse-destruction-simulator.png"]{object-fit:contain;object-position:center;background:#0b041b}</style>
+
+<style>.cover img[src="poster-outbreak.png"],.hero-media img[src="poster-outbreak.png"]{object-fit:contain;object-position:center;background:#170c2c}</style>
+
+<style>.cover img[src="poster-colossus.png"],.hero-media img[src="poster-colossus.png"]{object-fit:contain;object-position:center;background:#100c20}</style>
