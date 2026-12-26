@@ -26,6 +26,7 @@ const SGUpdates = (() => {
     const catalogFile=sources[0].files.get('catalog.js');
     if(catalogFile){const response=await fetch(sources[0].base+'catalog.js');if(!response.ok)throw Error('The latest game catalog could not load.');const text=await response.text();catalog=JSON.parse(text.slice(text.indexOf('['),text.lastIndexOf(']')+1));}
     for(let i=0;i<next.games.length;i++){
+      if(next.games[i].webMacPinned)continue;
       const original=next.games[i],old=previous?.games.find(game=>game.id===original.id)||original;
       const web=catalog.find(game=>game.id===original.id);
       const external=original.id==='fus'?1:original.id==='gp'?2:0,source=sources[external];
