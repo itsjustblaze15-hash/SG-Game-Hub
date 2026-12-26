@@ -37,8 +37,8 @@ const SGUpdates = (() => {
         if(!candidate)continue;
         entry=prefix+candidate;
       }
-      const selected=[...source.files.keys()].filter(path=>allowed(path)&&(external || path.startsWith(root)||path.startsWith('games/mobile/')||path.startsWith('phone/')));
-      if(!external){for(const path of original.files)if(path.startsWith('published/assets/')&&source.files.has(path.slice(10)))selected.push(path.slice(10));}
+      const selected=[...source.files.keys()].filter(path=>allowed(path)&&(external || path.startsWith(root)||path.startsWith('games/mobile/')||path.startsWith('phone/')||['games/touch-controls.js','games/touch-controls.css','games/mobile-layout.js'].includes(path)));
+      if(!external){for(const path of original.files)if((path.startsWith('published/assets/')||path.includes('/vendor/'))&&source.files.has(path.slice(10)))selected.push(path.slice(10));}
       const paths=[...new Set(selected)].sort();
       if(!paths.some(path=>prefix+path===entry))continue;
       const updatedFiles={};
@@ -49,7 +49,7 @@ const SGUpdates = (() => {
         updatedFiles[key]={bytes:item.size,mime:mime(path),encoding:'gzip',sourceGitSha1:item.sha,parts:[{path,sourceBase:source.base,gitSha1:item.sha,sha256:hash,bytes:item.size}]};
       }
       // Keep the offline return page and artwork from the compressed release.
-      for(const path of original.files)if(path.startsWith('art/')||path==='published/index.html'||path.includes('/vendor/'))updatedFiles[path]=base.files[path];
+      for(const path of original.files)if(path.startsWith('art/')||path==='published/index.html'||path.includes('/vendor/'))if(!updatedFiles[path])updatedFiles[path]=base.files[path];
       const fileNames=Object.keys(updatedFiles).sort();
       const same=entry===old.entry&&fileNames.length===old.files.length&&fileNames.every(path=>old.files.includes(path)&&(previous?.files[path]||base.files[path])?.sourceGitSha1===updatedFiles[path].sourceGitSha1);
       const game={...original,entry,files:fileNames};
