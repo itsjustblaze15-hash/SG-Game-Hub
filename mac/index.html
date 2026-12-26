@@ -680,7 +680,8 @@ function playAction(game, resume) {
   if (game.id === 'color-switch'&&!game.updatedGame) return '<span class="phone-availability">Available on iPhone</span>';
   if (game.id === 'little-garden'&&!game.updatedGame) return '<span class="phone-availability">Playable on iPhone and iPad</span>';
   const available = canPlay(game);
-  const label = game.offlineReady ? (resume ? 'Continue' : 'Play offline') : 'Download & play';
+  const size = game.downloadBytes >= 1024**3 ? (game.downloadBytes/1024**3).toFixed(1)+' GB' : Math.max(.1,(game.downloadBytes||0)/1024**2).toFixed(1)+' MB';
+  const label = game.offlineReady ? (resume ? 'Continue offline' : 'Play offline') : 'Download & play · '+size;
   return `<button class="primary" data-play="${esc(game.id)}" ${available?'':'disabled'}>${available ? icon(game.kind === 'native' ? 'external' : 'play') + label : 'Unavailable'}</button>`;
 }
 function currentGame(sections) {
@@ -698,7 +699,7 @@ function renderHero(selected, slides, current) {
   const isCurrent = !selected && game?.id === current?.id;
   hero.hidden = !game;
   if (!game) { heroKey = ''; return; }
-  const key = JSON.stringify([game.id, game.available, isCurrent, !!selected, slides.map(slide => slide.id)]);
+  const key = JSON.stringify([game.id, game.available, game.offlineReady, game.downloadBytes, game.revision, game.cover, isCurrent, !!selected, slides.map(slide => slide.id)]);
   if (key === heroKey) return;
   heroKey = key;
   const active = document.activeElement;
