@@ -1,10 +1,12 @@
 'use strict';
 
 // Install the hub, current artwork and bundled arcade editions as one release.
-const BUILD = '2026122206';
+const BUILD = '20261226-colossus-lan';
 const CACHE = 'sg-mobile-arcade-' + BUILD;
 const scope = self.registration.scope;
 const paths = [
+  "mac/colossus-lan.html",
+  "assets/colossus-current.png",
   "games/m5-vehicle-test/rush-019-0.part",
   "games/m5-vehicle-test/rush-019-1.part",
   "games/m5-vehicle-test/rush-019-2.part",
@@ -144,3 +146,4 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+

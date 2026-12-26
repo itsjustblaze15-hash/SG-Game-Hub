@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-20261226-colossus';
+const BUILD = 'mac-web-20261226-colossus-lan';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -13,7 +13,7 @@ let queue = Promise.resolve();
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(SHELL);
-  await cache.addAll(['./','offline.js','storage.js','protocol.js','updates.js','manifest.webmanifest','ai-chatgpt.png','ai-claude.png','sg-logo.png','icon-192.png','icon-512.png'].map(path=>new Request(url(path),{cache:'reload'})));
+  await cache.addAll(['./','colossus-lan.html','colossus-lan.js','offline.js','storage.js','protocol.js','updates.js','manifest.webmanifest','ai-chatgpt.png','ai-claude.png','sg-logo.png','icon-192.png','icon-512.png'].map(path=>new Request(url(path),{cache:'reload'})));
   const manifest = await fetchManifest();
   await (await caches.open(META)).put(url('__manifest'), new Response(JSON.stringify(manifest)));
   await self.skipWaiting();
@@ -163,7 +163,8 @@ async function fileStream(receipt, file) {
 }
 function injectStorage(stream, id) {
   let buffer = '', injected = false;
-  const script = `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>`;
+  const lan = id === 'colossus' ? `<script src="${url('colossus-lan.js')}"></script>` : '';
+  const script = lan + `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>`;
   return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new TransformStream({
     transform(text, controller) {
       if (injected) { controller.enqueue(text); return; }

@@ -9,3 +9,5 @@ Install SG first, then open games inside the installed app and choose **Download
 The Mac library uses the original SG Mac layout. ALIVE's browser edition uses an explicitly labeled local reactive simulation rather than a cloud AI service.
 
 Offline assets are immutable, compressed, verified pieces on the `mac-offline-assets` branch. Game saves are scoped per game in browser storage and are excluded from this repository. The original iPhone website remains at the repository root.
+
+COLOSSUS local multiplayer: one Mac runs the updated local SG app as host. Choose Create room to generate the room code and QR. iPhone, iPad and web players open mac/colossus-lan.html, then scan the host QR or open its local address. This uses a shared local Wi-Fi/hotspot without internet; it is not remote internet matchmaking.

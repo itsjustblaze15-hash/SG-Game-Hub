@@ -720,7 +720,7 @@ function renderHero(selected, slides, current) {
       <div class="kicker">${selected?esc(game.subtitle):isCurrent?icon('clock')+'Currently Playing':icon('star')+'Featured Game'}</div>
       <h1 tabindex="-1">${esc(game.name)}</h1>
       ${!selected && description ? `<p>${esc(description)}</p>` : ''}
-      <div class="hero-actions">${selected?deviceSupport(game):''}${playAction(game, isCurrent)}
+      <div class="hero-actions">${selected?deviceSupport(game):''}${playAction(game, isCurrent)}${game.id==='colossus'?'<a class="secondary" href="./colossus-lan.html" target="_blank" rel="noopener">Local multiplayer</a>':''}
         ${selected?'':`<button class="secondary" data-details="${esc(game.id)}">${icon('info')} Details</button>`}
         ${favoriteButton(game,'hero-favorite')}
       </div>
