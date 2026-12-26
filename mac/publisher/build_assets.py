@@ -57,10 +57,16 @@ else:
     PAYLOAD.mkdir()
     with tarfile.open(archive,'r:gz') as stream: stream.extractall(PAYLOAD, filter='data')
     archive.unlink()
-    source_manifest = json.loads((PAYLOAD/'_transfer-manifest.json').read_text())
+    manifest_bytes=(PAYLOAD/'_transfer-manifest.json').read_bytes()
+    expected=os.environ.get('SG_APPROVED_MANIFEST_SHA256')
+    if not expected or hashlib.sha256(manifest_bytes).hexdigest()!=expected:raise RuntimeError('The transfer does not match the explicitly approved game-file list.')
+    source_manifest=json.loads(manifest_bytes)
+    expected_paths={item['path'] for item in source_manifest['files']}|{'_transfer-manifest.json'}
+    actual_paths={path.relative_to(PAYLOAD).as_posix() for path in PAYLOAD.rglob('*') if path.is_file()}
+    if expected_paths!=actual_paths:raise RuntimeError('The transfer includes an unexpected file or is incomplete.')
     native_games = source_manifest['games']
     for item in source_manifest['files']:
-        if not safe(item['path']): raise RuntimeError('Unsafe input path')
+        if not safe(item['path']) or (PAYLOAD/item['path']).is_symlink(): raise RuntimeError('Unsafe input path')
         path=PAYLOAD/item['path']
         digest=hashlib.sha256()
         with path.open('rb') as source:
