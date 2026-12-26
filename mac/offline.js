@@ -80,6 +80,7 @@
   }
   async function refresh() {
     if (updating) return;
+    await registration?.update().catch(()=>{});
     updating = true; publish('Checking for SG updates…');
     try {
       const result = await ask('UPDATE');

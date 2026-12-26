@@ -1,6 +1,6 @@
 'use strict';
-importScripts('./protocol.js');
-const BUILD = 'mac-web-20261225-1';
+importScripts('./protocol.js','./updates.js');
+const BUILD = 'mac-web-20261225-2';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -13,7 +13,7 @@ let queue = Promise.resolve();
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(SHELL);
-  await cache.addAll(['./','offline.js','storage.js','protocol.js','manifest.webmanifest','ssmu-icon.png','sg-logo.png','icon-192.png','icon-512.png'].map(url));
+  await cache.addAll(['./','offline.js','storage.js','protocol.js','updates.js','manifest.webmanifest','ssmu-icon.png','sg-logo.png','icon-192.png','icon-512.png'].map(url));
   const manifest = await fetchManifest();
   await (await caches.open(META)).put(url('__manifest'), new Response(JSON.stringify(manifest)));
   await self.skipWaiting();
@@ -50,12 +50,17 @@ async function notify(data) {
 async function verifiedPart(manifest, part, added) {
   const cache = await caches.open(DATA);
   if (await cache.match(key(part.sha256))) return;
-  const response = await fetch(new URL(part.path, manifest.assetBase), {cache:'no-store'});
+  const response = await fetch(new URL(part.path, part.sourceBase || manifest.assetBase), {cache:'no-store'});
   if (!response.ok) throw Error('A game file could not download. Connect and try again.');
   const buffer = await response.arrayBuffer();
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buffer))].map(v=>v.toString(16).padStart(2,'0')).join('');
-  if (buffer.byteLength !== part.bytes || hash !== part.sha256) throw Error('A game file was incomplete. Your previous download is kept.');
-  await cache.put(key(part.sha256), new Response(buffer));
+  const gitHash=part.gitSha1 ? [...new Uint8Array(await crypto.subtle.digest('SHA-1',await new Blob([new TextEncoder().encode(`blob ${buffer.byteLength}\0`),buffer]).arrayBuffer()))].map(v=>v.toString(16).padStart(2,'0')).join('') : null;
+  if (buffer.byteLength !== part.bytes || (part.gitSha1 ? gitHash !== part.gitSha1 : hash !== part.sha256)) throw Error('A game file was incomplete. Your previous download is kept.');
+  let body=buffer;
+  if(part.gitSha1){
+    body=await new Response(new Blob([body]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+  }
+  await cache.put(key(part.sha256), new Response(body));
   added.push(part.sha256);
 }
 async function download(id, manifest) {
@@ -113,7 +118,7 @@ async function handle(message) {
     return {removed:message.id};
   }
   if (message.type === 'UPDATE') {
-    const next = await fetchManifest();
+    const next = await SGUpdates.latest(await fetchManifest(),await currentManifest());
     const downloaded = await receipts();
     let count = 0;
     for (const receipt of downloaded) {
@@ -142,9 +147,10 @@ async function fileStream(receipt, file) {
       while (true) {
         if (!reader) {
           if (index >= file.parts.length) { controller.close(); return; }
-          const response = await data.match(key(file.parts[index++].sha256));
+          const part = file.parts[index++];
+          const response = await data.match(key(part.sha256));
           if (!response) { controller.error(Error('A downloaded game file is missing. Download this game again while online.')); return; }
-          reader = response.body.getReader();
+          reader = (part.offset === undefined ? response.body : new Blob([await response.arrayBuffer()]).slice(part.offset,part.offset+part.length).stream()).getReader();
         }
         const next = await reader.read();
         if (next.done) { reader = null; continue; }
@@ -200,7 +206,7 @@ async function artResponse(id) {
   const file = receipt?.files[path] || manifest.files[path];
   if (!file) return new Response('',{status:404});
   const art = await caches.open(ART);
-  const cacheKey = url(`__art/${file.parts[0].sha256}`);
+  const cacheKey = url(`__art/${id}/${file.parts[0].sha256}`);
   const cached = await art.match(cacheKey);
   if(cached)return cached;
   let stream;
@@ -214,7 +220,7 @@ async function artResponse(id) {
       const bytes=await response.arrayBuffer();
       const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(value=>value.toString(16).padStart(2,'0')).join('');
       if(hash!==part.sha256 || bytes.byteLength!==part.bytes)throw Error('Cover download was incomplete.');
-      buffers.push(bytes);
+      buffers.push(part.offset === undefined ? bytes : bytes.slice(part.offset,part.offset+part.length));
     }
     stream=new Blob(buffers).stream();
     if(file.encoding==='gzip')stream=stream.pipeThrough(new DecompressionStream('gzip'));

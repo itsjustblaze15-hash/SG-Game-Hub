@@ -14,8 +14,10 @@
       if (!safePath(path) || !Array.isArray(file.parts) || !file.parts.length || !Number.isSafeInteger(file.bytes) || file.bytes < 0
           || !['gzip', 'identity'].includes(file.encoding) || typeof file.mime !== 'string') throw Error('The SG file catalog is invalid.');
       for (const part of file.parts) {
-        if (!sha(part.sha256) || part.path !== `objects/${part.sha256}.bin` || !Number.isSafeInteger(part.bytes)
-            || part.bytes < 0 || part.bytes > 16 * 1024 * 1024) throw Error('An SG download entry is invalid.');
+        const git = /^[a-f0-9]{40}$/.test(part.gitSha1 || '')
+          && /^https:\/\/raw\.githubusercontent\.com\/itsjustblaze15-hash\/(SG-Game-Hub|Football-Universe-Simulator|Card-game)\/[a-f0-9]{40}\/$/.test(part.sourceBase || '') && safePath(part.path);
+        if (((part.sourceBase || part.gitSha1) && !git) || !sha(part.sha256) || (!git && part.path !== `objects/${part.sha256}.bin`) || !Number.isSafeInteger(part.bytes)
+            || part.bytes < 0 || part.bytes > (git ? 512 : 16) * 1024 * 1024 || (part.offset !== undefined && (!Number.isSafeInteger(part.offset) || !Number.isSafeInteger(part.length) || part.offset < 0 || part.length < 1 || part.offset + part.length > part.bytes))) throw Error('An SG download entry is invalid.');
       }
     }
     for (const game of manifest.games) {
