@@ -6,7 +6,7 @@
 <link rel="icon" href="./icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; frame-src 'self' https://sergo-spiderman-archive.itsjustbiaze.chatgpt.site">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; frame-src 'self'">
 <title>SG · Game Hub</title>
 <style>
 :root {
@@ -36,7 +36,6 @@ button, input { font: inherit; }
 button { border: 0; color: inherit; cursor: pointer; }
 button:disabled { cursor: default; }
 button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid #b0d4ff; outline-offset: 3px; }
-.icon-ssmu { width:20px; height:20px; flex:none; background:currentColor; -webkit-mask:url("./ssmu-icon.png") center/contain no-repeat; mask:url("./ssmu-icon.png") center/contain no-repeat; }
 svg.icon { width: 20px; height: 20px; flex: none; }
 .sidebar {
   position: fixed;
@@ -594,15 +593,13 @@ const glyphs = {
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>'
 };
 function icon(name) {
-  if (name === 'ssmu') return '<span class="icon icon-ssmu" aria-hidden="true"></span>';
   return `<svg class="icon icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${glyphs[name]}</svg>`;
 }
 const navigation = [
   {id:'home', label:'Home', icon:'home'},
   {id:'all', label:'All Games', icon:'grid'},
   {id:'favorites', label:'Favorites', icon:'heart'},
-  {id:'activity', label:'Activity', icon:'activity'},
-  {id:'ssmu', label:'SSMU', icon:'ssmu'}
+  {id:'activity', label:'Activity', icon:'activity'}
 ];
 const shelves = [
   {id:'continue', label:'Continue Playing', empty:'Games you play on this Mac will appear here.'},
@@ -784,9 +781,6 @@ function render() {
   if (!selected) selectedId = null;
   const search = query.trim().toLowerCase();
   const screen = search ? 'search' : view;
-  const ssmu = !selected && screen === 'ssmu';
-  send(ssmu ? 'showSSMU' : 'hideSSMU', String(document.querySelector('.sidebar').getBoundingClientRect().width));
-  $('search').closest('.search').hidden = ssmu;
   const home = !selected && screen === 'home';
   const all = !selected && (screen === 'all' || screen === 'search');
   const sections = displayedSections();
@@ -978,7 +972,7 @@ document.addEventListener('click', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && view !== 'ssmu') {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     $('search').focus();
     $('search').select();
@@ -1026,7 +1020,7 @@ document.addEventListener('pointerup',()=>finishDrag(true));document.addEventLis
 
 <style>.cover img[src="poster-rush.png"],.hero-media img[src="poster-rush.png"]{object-fit:contain;object-position:center;background:#090909}</style>
 
-<script>new ResizeObserver(() => { if (view === 'ssmu' && !query.trim()) send('showSSMU', String(document.querySelector('.sidebar').getBoundingClientRect().width)); }).observe(document.querySelector('.sidebar'));</script>
+
 
 <style>.cover img[src="poster-multiverse-destruction-simulator.png"],.hero-media img[src="poster-multiverse-destruction-simulator.png"]{object-fit:contain;object-position:center;background:#0b041b}</style>
 

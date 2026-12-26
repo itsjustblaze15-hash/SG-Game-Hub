@@ -109,12 +109,7 @@
     else if(action==='refresh')void refresh();
     else if(action==='remove') {
       removed.add(id);localStorage.setItem(removedKey,JSON.stringify([...removed]));publish('Hidden from the library. Downloads and saves are kept.');
-    } else if(action==='showSSMU') {
-      if(!navigator.onLine){toast('SSMU needs an internet connection.');return;}
-      frame.src='https://sergo-spiderman-archive.itsjustbiaze.chatgpt.site/';playerId='ssmu';
-      document.getElementById('sg-playing').textContent='SSMU';player.hidden=false;
-      document.getElementById('sg-game-state').textContent='Online';
-    } else if(action==='hideSSMU'&&playerId==='ssmu')back();
+    }
   }};
   window.addEventListener('online',()=>publish());
   window.addEventListener('offline',()=>publish('Offline mode · downloaded games are ready.'));

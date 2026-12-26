@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-20261225-5';
+const BUILD = 'mac-web-20261226-logos';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -13,7 +13,7 @@ let queue = Promise.resolve();
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(SHELL);
-  await cache.addAll(['./','offline.js','storage.js','protocol.js','updates.js','manifest.webmanifest','ssmu-icon.png','sg-logo.png','icon-192.png','icon-512.png'].map(path=>new Request(url(path),{cache:'reload'})));
+  await cache.addAll(['./','offline.js','storage.js','protocol.js','updates.js','manifest.webmanifest','ai-chatgpt.png','ai-claude.png','sg-logo.png','icon-192.png','icon-512.png'].map(path=>new Request(url(path),{cache:'reload'})));
   const manifest = await fetchManifest();
   await (await caches.open(META)).put(url('__manifest'), new Response(JSON.stringify(manifest)));
   await self.skipWaiting();
