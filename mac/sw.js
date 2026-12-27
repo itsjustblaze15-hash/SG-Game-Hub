@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-20261226-colossus-direct-1';
+const BUILD = 'mac-web-20261226-colossus-direct-2';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';

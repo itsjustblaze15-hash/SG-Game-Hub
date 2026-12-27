@@ -12,7 +12,8 @@ class RelayHost {
 if(typeof module!=='undefined')module.exports={RelayHost};
 if(typeof document==='undefined')return;
 let app,relay,guest,invite,dialog,stream,scanTimer,decodeReady;
-const textEncoder=new TextEncoder();
+window.addEventListener('pagehide',stopCamera);
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='SG_PAUSE')closeDialog();});
 function stopCamera(){clearTimeout(scanTimer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=dialog?.querySelector('video');if(v){v.srcObject=null;v.hidden=true;}}
 function say(message){const el=dialog?.querySelector('[data-status]');if(el)el.textContent=message;}
 function closeDialog(){stopCamera();dialog?.close();}
