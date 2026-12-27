@@ -14,7 +14,7 @@
   document.head.append(style);
   const player = document.createElement('section');
   player.className = 'sg-player'; player.hidden = true;
-  player.innerHTML = '<div class="sg-player-bar"><button type="button" id="sg-back">‹ Library</button><strong id="sg-playing"></strong><span id="sg-game-state">Ready offline</span><button type="button" id="sg-fullscreen">Full screen</button></div><iframe title="SG game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>';
+  player.innerHTML = '<div class="sg-player-bar"><button type="button" id="sg-back">‹ Library</button><strong id="sg-playing"></strong><span id="sg-game-state">Ready offline</span><button type="button" id="sg-fullscreen">Full screen</button></div><iframe title="SG game" allow="autoplay; fullscreen; camera; gamepad" allowfullscreen></iframe>';
   document.body.append(player);
   const frame = player.querySelector('iframe');
   const dialog = document.createElement('dialog'); dialog.className = 'sg-downloads';
