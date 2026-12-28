@@ -1,7 +1,7 @@
 'use strict';
 
 // Install the hub, current artwork and bundled arcade editions as one release.
-const BUILD = '20261227-colossus-rooms-1';
+const BUILD = '2026122801';
 const CACHE = 'sg-mobile-arcade-' + BUILD;
 const scope = self.registration.scope;
 const paths = [
@@ -108,7 +108,7 @@ const shell = new Set(['index.html','catalog.js','hub.js','hub.css','manifest.we
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(paths.map(path => new Request(new URL(path, scope), {cache:'reload'})));
+    await cache.addAll([...shell].map(path => new Request(new URL(path, scope), {cache:'reload'})));
     await self.skipWaiting();
   })());
 });
