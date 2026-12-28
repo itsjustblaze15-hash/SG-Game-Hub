@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-2026122801';
+const BUILD = 'mac-web-2026122802';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -164,7 +164,8 @@ async function fileStream(receipt, file) {
 function injectStorage(stream, id) {
   let buffer = '', injected = false;
   const lan = id === 'colossus' ? `<script src="${url('colossus-lan.js')}"></script>` : '';
-  const script = lan + `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>`;
+  const browserDefaults = id === 'colossus' ? `<script>try{const k="colossus.settings.v1";const p=JSON.parse(localStorage.getItem(k)||"{}");if(!p.quality){Object.assign(p,{quality:"medium",adaptive:true,res:0.75,shadows:1,crowd:0.5});localStorage.setItem(k,JSON.stringify(p));}}catch(e){}</script>` : '';
+  const script = lan + `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>` + browserDefaults;
   return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new TransformStream({
     transform(text, controller) {
       if (injected) { controller.enqueue(text); return; }
