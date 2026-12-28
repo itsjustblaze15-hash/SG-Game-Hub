@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-2026122802';
+const BUILD = 'mac-web-2026122804';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -150,7 +150,16 @@ async function fileStream(receipt, file) {
           const part = file.parts[index++];
           const response = await data.match(key(part.sha256));
           if (!response) { controller.error(Error('A downloaded game file is missing. Download this game again while online.')); return; }
-          reader = (part.offset === undefined ? response.body : new Blob([await response.arrayBuffer()]).slice(part.offset,part.offset+part.length).stream()).getReader();
+          // Git-backed object chunks are already gzip data before verifiedPart wraps them.
+          // Unwrap each cached transport layer before joining the game's gzip stream.
+          let body = response.body;
+          if (part.gitSha1 && part.path === `objects/${part.sha256}.bin`) {
+            body = body.pipeThrough(new DecompressionStream('gzip'));
+          }
+          if (part.offset !== undefined) {
+            body = new Blob([await new Response(body).arrayBuffer()]).slice(part.offset,part.offset+part.length).stream();
+          }
+          reader = body.getReader();
         }
         const next = await reader.read();
         if (next.done) { reader = null; continue; }
