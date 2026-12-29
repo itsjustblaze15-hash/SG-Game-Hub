@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-2026122805';
+const BUILD = 'mac-web-2026122901';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -174,7 +174,8 @@ function injectStorage(stream, id) {
   let buffer = '', injected = false;
   const lan = id === 'colossus' ? `<script src="${url('colossus-lan.js')}"></script>` : '';
   const browserDefaults = id === 'colossus' ? `<script>try{const k="colossus.settings.v1";const p=JSON.parse(localStorage.getItem(k)||"{}");if(!p.quality){Object.assign(p,{quality:"medium",adaptive:true,res:0.75,shadows:1,crowd:0.5});localStorage.setItem(k,JSON.stringify(p));}}catch(e){}</script>` : '';
-  const script = lan + `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>` + browserDefaults;
+  const worldsDefaults = id === 'colossus-worlds-collide' ? `<script>try{const k="worlds.settings.v1";const p=JSON.parse(localStorage.getItem(k)||"{}");if(!p.quality){Object.assign(p,{quality:"medium",adaptive:true,res:0.75,shadows:1});localStorage.setItem(k,JSON.stringify(p));}}catch(e){}</script>` : '';
+  const script = lan + `<script src="${url('storage.js')}?game=${encodeURIComponent(id)}"></script>` + browserDefaults + worldsDefaults;
   return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new TransformStream({
     transform(text, controller) {
       if (injected) { controller.enqueue(text); return; }
@@ -226,7 +227,7 @@ async function artResponse(id) {
   else {
     const buffers=[];
     for(const part of file.parts){
-      const response=await fetch(new URL(part.path,receipt?.assetBase || manifest.assetBase));
+      const response=await fetch(new URL(part.path,part.sourceBase || receipt?.assetBase || manifest.assetBase));
       if(!response.ok)throw Error('Cover image unavailable.');
       const bytes=await response.arrayBuffer();
       const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(value=>value.toString(16).padStart(2,'0')).join('');
