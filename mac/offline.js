@@ -57,7 +57,7 @@
     if (!game) return;
     if (updating) {toast('A download is already in progress.');return;}
     try {
-      if (!ready.has(id)) {
+      if (!ready.has(id) || ready.get(id).version !== (game.revision || manifest.version)) {
         if (!navigator.onLine) throw Error('Connect once and download this game before playing offline.');
         updating = true; publish(`Downloading ${game.name} · ${format(game.downloadBytes)}…`);
         await ask('DOWNLOAD',{id});
