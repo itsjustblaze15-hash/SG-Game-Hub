@@ -1,7 +1,7 @@
 'use strict';
 
 // Install the hub, current artwork and bundled arcade editions as one release.
-const BUILD = '2026123002-tumble2';
+const BUILD = '2026123102';
 const CACHE = 'sg-mobile-arcade-' + BUILD;
 const scope = self.registration.scope;
 const paths = [
