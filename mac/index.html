@@ -510,7 +510,7 @@ function applyDisplayOrder(nativeGames) {
   return [...byId.values(), ...placed].reverse();
 }
 
-const panoramicCovers = new Set(["impact","colossus-worlds-collide","colossus","outbreak","multiverse-destruction-simulator","echo", "kitchen-riot","slice-master", "highway-rush", "color-switch", "hole-city", "burger-rush"]);
+const panoramicCovers = new Set(["deadline","impact","colossus-worlds-collide","colossus","outbreak","multiverse-destruction-simulator","echo", "kitchen-riot","slice-master", "highway-rush", "color-switch", "hole-city", "burger-rush"]);
 const iphoneGames = new Set(['colossus','tumble-rush','m5-vehicle-test','clash','ko','afterburn-league','stowaway','kitchen-riot','tiny-hide-and-seek','slice-master','highway-rush','color-switch','hole-city','burger-rush','little-garden', 'pitchside', 'fus', 'gp', 'eight-ball', 'apex-circuit', 'second-chance', 'blacktide', 'redwood', 'president-simulator', 'motor-dynasty']);
 
 function deviceSupport(game) {
@@ -526,7 +526,7 @@ function deviceSupport(game) {
    '" title="' + label + '"><span class="device-icon device-icon-' + icon +
    '" aria-hidden="true"></span></span>';
  }).join('');
- const credits = {"impact":["claude"],"colossus-worlds-collide":["claude"],"colossus":["claude"],"outbreak":["claude"],"multiverse-destruction-simulator":["claude"],"m5-vehicle-test":["chatgpt","claude"],"tumble-rush":["chatgpt","claude"],"clash":["claude"],"overdrive-v":["chatgpt"],"echo":["claude"],"the-collector":["chatgpt"],"fus-xi":["chatgpt","claude"],"ko":["claude"],"afterburn-league":["claude"],"stowaway":["chatgpt","claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
+ const credits = {"deadline":["claude"],"impact":["claude"],"colossus-worlds-collide":["claude"],"colossus":["claude"],"outbreak":["claude"],"multiverse-destruction-simulator":["claude"],"m5-vehicle-test":["chatgpt","claude"],"tumble-rush":["chatgpt","claude"],"clash":["claude"],"overdrive-v":["chatgpt"],"echo":["claude"],"the-collector":["chatgpt"],"fus-xi":["chatgpt","claude"],"ko":["claude"],"afterburn-league":["claude"],"stowaway":["chatgpt","claude"],"alive":["chatgpt"],"world-forge":["chatgpt"],"estuary":["chatgpt"],"minecraft-kingdoms":["chatgpt","claude"],"traffic-jam-simulator":["chatgpt"],"overdrive-iv":["chatgpt","claude"],"color-switch":["chatgpt"],"highway-rush":["chatgpt"],"little-garden":["chatgpt"],"motor-dynasty":["chatgpt"],"world-conquest":["chatgpt"],"hole-city":["chatgpt"],"president-simulator":["chatgpt"],"kitchen-riot":["claude"],"slice-master":["chatgpt"],"burger-rush":["chatgpt"],"tiny-hide-and-seek":["chatgpt","claude"],"overdrive-ii":["chatgpt","claude"],"eight-ball":["chatgpt","claude"],"blacktide":["chatgpt"],"pitchside":["chatgpt","claude"],"second-chance":["chatgpt"],"apex-circuit":["chatgpt","claude"],"gp":["chatgpt"],"armor-dynasty":["claude"],"overdrive-iii":["chatgpt","claude"],"fus":["chatgpt"],"foamfall":["chatgpt","claude"],"ben10-open-world":["claude"],"overdrive":["chatgpt","claude"],"police-patrol-simulator":["claude"],"redwood":["chatgpt"]}[game.id] || [];
  if (game.id === 'ufc') credits.push('claude');
  const badges = credits.map(ai => {
   const name = ai === 'chatgpt' ? 'ChatGPT' : 'Claude';
@@ -535,7 +535,7 @@ function deviceSupport(game) {
  return '<span class="device-support">' + status + badges + '</span>';
 }
 
-const descriptions = {"impact":"Explore a city destruction sandbox with vehicles, weapons and disasters. Mouse and keyboard on Mac. Mac only.","colossus-worlds-collide":"Explore a superhero adventure across colliding worlds. Mouse and keyboard on Mac. Mac only.","colossus":"Choose a superpowered fighter and battle in 3D arenas. Play with mouse and keyboard on Mac or touch controls on iPhone.",
+const descriptions = {"deadline":"A native Mac driving game. Download the Mac app and open it in its own window. Mac only.","impact":"Explore a city destruction sandbox with vehicles, weapons and disasters. Mouse and keyboard on Mac. Mac only.","colossus-worlds-collide":"Explore a superhero adventure across colliding worlds. Mouse and keyboard on Mac. Mac only.","colossus":"Choose a superpowered fighter and battle in 3D arenas. Play with mouse and keyboard on Mac or touch controls on iPhone.",
   "outbreak": "Explore a 3D zombie outbreak and fight to survive. Available on Mac only.",
   "multiverse-destruction-simulator": "Fly a warship between 120 parallel Earths and unleash 20 weapons, from missiles to black holes. Explore a 3D space destruction sandbox with shields, hyperspace jumps and colliding worlds. Available on Mac only.",
   "m5-vehicle-test": "Hit the strip, nail your shifts, and race for the win.",
@@ -687,7 +687,7 @@ function playAction(game, resume) {
   if (game.id === 'little-garden'&&!game.updatedGame) return '<span class="phone-availability">Playable on iPhone and iPad</span>';
   const available = canPlay(game);
   const size = game.downloadBytes >= 1024**3 ? (game.downloadBytes/1024**3).toFixed(1)+' GB' : Math.max(.1,(game.downloadBytes||0)/1024**2).toFixed(1)+' MB';
-  const label = game.offlineReady ? (resume ? 'Continue offline' : 'Play offline') : 'Download & play · '+size;
+  const label = game.nativeDownload ? 'Download for Mac' : game.offlineReady ? (resume ? 'Continue offline' : 'Play offline') : 'Download & play · '+size;
   return `<button class="primary" data-play="${esc(game.id)}" ${available?'':'disabled'}>${available ? icon(game.kind === 'native' ? 'external' : 'play') + label : 'Unavailable'}</button>`;
 }
 function currentGame(sections) {
