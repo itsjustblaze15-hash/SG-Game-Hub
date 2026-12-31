@@ -55,6 +55,7 @@
   async function play(id) {
     const game = manifest.games.find(game=>game.id===id);
     if (!game) return;
+    if (game.nativeDownload) { location.assign(new URL(game.launchPage,base)); return; }
     if (updating) {toast('A download is already in progress.');return;}
     try {
       if (!ready.has(id) || ready.get(id).version !== (game.revision || manifest.version)) {
