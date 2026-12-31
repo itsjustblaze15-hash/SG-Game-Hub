@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-2026123001';
+const BUILD = 'mac-web-2026123002-tumble2';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
