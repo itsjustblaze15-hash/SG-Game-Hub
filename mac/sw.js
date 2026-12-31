@@ -1,6 +1,6 @@
 'use strict';
 importScripts('./protocol.js','./updates.js');
-const BUILD = 'mac-web-2026123101-recent';
+const BUILD = 'mac-web-2026123102';
 const SHELL = `sg-mac-shell-${BUILD}`;
 const DATA = 'sg-mac-game-data-v1';
 const META = 'sg-mac-downloads-v1';
@@ -153,7 +153,7 @@ async function fileStream(receipt, file) {
           // Git-backed object chunks are already gzip data before verifiedPart wraps them.
           // Unwrap each cached transport layer before joining the game's gzip stream.
           let body = response.body;
-          if (part.gitSha1 && part.path === `objects/${part.sha256}.bin`) {
+          if (part.gitSha1 && (part.path === `objects/${part.sha256}.bin` || file.encoding === 'identity')) {
             body = body.pipeThrough(new DecompressionStream('gzip'));
           }
           if (part.offset !== undefined) {
