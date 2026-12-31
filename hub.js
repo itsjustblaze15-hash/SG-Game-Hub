@@ -249,6 +249,7 @@ function canPlay(game) {
 
 function startGame(game) {
   if (!canPlay(game) || !player.hidden) return;
+  if (game.nativeDownload) { location.assign(new URL(game.macPlay,location.href)); return; }
   playingGame = game;
   syncPlayerOrientation();
   document.querySelector('#player-title').textContent = gameDisplayName(game);
@@ -400,6 +401,7 @@ function openGame(game) {
   const playable = canPlay(game);
   play.hidden = !playable;
   play.disabled = !playable;
+  play.textContent = game.nativeDownload ? 'Download for Mac' : 'Play';
   const availability = document.querySelector('#availability');
   availability.hidden = playable || !!game.arcade;
   availability.textContent = game.macSupported === false
